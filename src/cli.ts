@@ -80,7 +80,7 @@ ${bold("Quick Start:")}
   2. npx ${PACKAGE_NAME} setup
   3. ${dim("Restart your AI client — done!")}
 
-${bold("Docs:")} https://github.com/sar333/gmail-mcp-server
+${bold("Docs:")} https://github.com/neutral-Stage/gmail-mcp-server
 `);
 }
 

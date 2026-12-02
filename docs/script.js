@@ -37,17 +37,22 @@ function copyInstall() {
   }, 2000);
 }
 
-function copyText(text) {
+function copyText(text, btn) {
   navigator.clipboard.writeText(text);
+  if (btn) {
+    const prev = btn.innerText;
+    btn.innerText = "Copied!";
+    setTimeout(() => { btn.innerText = prev; }, 2000);
+  }
 }
 
 // Tabs
-function switchTab(tabId) {
+function switchTab(tabId, btn) {
   // Update buttons
-  document.querySelectorAll('.tab-btn').forEach(btn => {
-    btn.classList.remove('active');
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    b.classList.remove('active');
   });
-  event.target.classList.add('active');
+  if (btn) btn.classList.add('active');
 
   // Update content
   document.querySelectorAll('.tab-content').forEach(content => {

@@ -3,6 +3,9 @@ node_modules/
 
 # Build output
 dist/
+dist-skill/
+__pycache__/
+*.pyc
 
 # Credentials & tokens — NEVER commit these
 credentials.json
