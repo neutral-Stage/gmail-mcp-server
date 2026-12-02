@@ -118,7 +118,7 @@ codex mcp add gmail --env GMAIL_CREDENTIALS_PATH="$HOME/.gmail-mcp/credentials.j
 
 ## 5. Companion Agensi.io Skills Summary
 
-### Paid 5-Skill Pack: Gmail Command Center (`agensi-skill/gmail-command-center/`)
+### Paid 5-Skill Pack: Gmail Command Center (`https://www.agensi.io/skills/gmail-command-center`)
 1. `gmail-inbox-triage` — Metadata-first PII & prompt-injection defense (`privacy_screener.py`), nested labels, dry-run bulk cleanup.
 2. `gmail-sender-intel` — Sent-mail & search Inbox-to-CRM exporter (`crm_scorer.py`), 80+ company datapoints, Apollo person lookup, Google Maps & Trustpilot reputation briefs.
 3. `gmail-verified-outreach` — Prospecting -> Gmail dedupe -> email waterfall -> mandatory SMTP + BounceBan catch-all verification -> live review/news hooks -> deterministic 0–100 `deliverability_gate.py` -> staged Gmail Drafts.
