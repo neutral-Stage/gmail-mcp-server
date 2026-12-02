@@ -8,12 +8,23 @@
  * offline security hygiene, no hardcoded Agensi tool prices, and unit tests.
  */
 
-import { readdirSync, readFileSync, statSync, mkdirSync, rmSync, chmodSync, existsSync } from "fs";
+import {
+  readdirSync,
+  readFileSync,
+  statSync,
+  mkdirSync,
+  rmSync,
+  chmodSync,
+  existsSync,
+  writeFileSync,
+  copyFileSync,
+} from "fs";
 import { join, relative, extname, basename, dirname } from "path";
 import { execFileSync } from "child_process";
 
 const ROOT = process.cwd();
 const OUT_DIR = join(ROOT, "dist-skill");
+const WELL_KNOWN_SKILLS_DIR = join(ROOT, "docs", ".well-known", "skills");
 
 const PACKAGES = [
   {
@@ -21,13 +32,15 @@ const PACKAGES = [
     srcDir: join(ROOT, "agensi-skill", "gmail-command-center"),
     zipName: "gmail-command-center.zip",
     minSkills: 2,
+    publishWellKnown: false,
   },
   {
     label: "Free Lead-Magnet Skill (Gmail Privacy Shield)",
-    srcDir: join(ROOT, "agensi-skill", "gmail-privacy-shield"),
+    srcDir: join(ROOT, "skills", "gmail-privacy-shield"),
     zipName: "gmail-privacy-shield-free.zip",
     minSkills: 1,
     maxSkills: 1,
+    publishWellKnown: true,
   },
 ];
 
@@ -152,6 +165,8 @@ execFileSync("python3", ["-B", join(ROOT, "scripts", "test-agensi-skill.py")], {
 mkdirSync(OUT_DIR, { recursive: true });
 console.log("");
 
+const wellKnownEntries = [];
+
 for (const { pkg, files, skillFiles, pyFiles } of validated) {
   const outZip = join(OUT_DIR, pkg.zipName);
   if (existsSync(outZip)) rmSync(outZip);
@@ -169,4 +184,36 @@ for (const { pkg, files, skillFiles, pyFiles } of validated) {
   console.log(
     `✓ ${pkg.label}: ${skillFiles.length} skill(s), ${pyFiles.length} script(s) -> ${relative(ROOT, outZip)} (${(zipSize / 1024).toFixed(1)} KB, ${files.length} files)`
   );
+
+  if (pkg.publishWellKnown) {
+    const skillMdPath = skillFiles[0];
+    const fm = parseFrontmatter(readFileSync(skillMdPath, "utf8"));
+    const skillName = fm.name;
+    const destRoot = join(WELL_KNOWN_SKILLS_DIR, skillName);
+    if (existsSync(destRoot)) rmSync(destRoot, { recursive: true, force: true });
+    mkdirSync(destRoot, { recursive: true });
+
+    const relFiles = [];
+    for (const file of files) {
+      const rel = relative(pkg.srcDir, file).replace(/\\/g, "/");
+      const destFile = join(destRoot, rel);
+      mkdirSync(dirname(destFile), { recursive: true });
+      copyFileSync(file, destFile);
+      relFiles.push(rel);
+    }
+    relFiles.sort((a, b) => (a === "SKILL.md" ? -1 : b === "SKILL.md" ? 1 : a.localeCompare(b)));
+
+    wellKnownEntries.push({
+      name: skillName,
+      description: fm.description,
+      files: relFiles,
+    });
+  }
+}
+
+if (wellKnownEntries.length > 0) {
+  mkdirSync(WELL_KNOWN_SKILLS_DIR, { recursive: true });
+  const indexPath = join(WELL_KNOWN_SKILLS_DIR, "index.json");
+  writeFileSync(indexPath, JSON.stringify({ skills: wellKnownEntries }, null, 2) + "\n", "utf8");
+  console.log(`✓ Synced RFC 8615 well-known skills index -> ${relative(ROOT, indexPath)} (${wellKnownEntries.length} free skill)`);
 }

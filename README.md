@@ -17,12 +17,12 @@
   <a href="https://nodejs.org"><img src="https://img.shields.io/badge/node-%3E%3D18-brightgreen?style=flat-square" alt="Node.js >= 18" /></a>
   <a href="server.json"><img src="https://img.shields.io/badge/MCP_Registry-22_tools-purple?style=flat-square" alt="Official MCP Registry Compatible" /></a>
   <a href="https://www.agensi.io/skills/gmail-command-center"><img src="https://img.shields.io/badge/Agensi.io-5--Skill_Pack-00d4aa?style=flat-square" alt="Gmail Command Center on Agensi.io" /></a>
-  <a href="https://www.agensi.io/skills/gmail-privacy-shield"><img src="https://img.shields.io/badge/Agensi.io-Free_Privacy_Shield-3b82f6?style=flat-square" alt="Gmail Privacy Shield Free on Agensi.io" /></a>
+  <a href="https://skills.sh"><img src="https://img.shields.io/badge/skills.sh-Free_Privacy_Shield-3b82f6?style=flat-square" alt="Install free Gmail Privacy Shield via npx skills add" /></a>
 </p>
 
 <p align="center">
   <a href="#-quick-start">Quick Start</a> ·
-  <a href="#-companion-ai-agent-skills-on-agensiio">Agensi Skills</a> ·
+  <a href="#-companion-ai-agent-skills-free-via-skillssh--full-suite-on-agensiio">Agent Skills</a> ·
   <a href="#-tools-22-tools">22 Tools</a> ·
   <a href="#%EF%B8%8F-client-configuration-8-ai-clients">8 AI Clients</a> ·
   <a href="#-frequently-asked-questions">FAQ</a> ·
@@ -36,17 +36,22 @@
 
 ---
 
-## 🎯 Companion AI Agent Skills on Agensi.io
+## 🎯 Companion AI Agent Skills (Free via `skills.sh` + Full Suite on Agensi.io)
 
 **Gmail MCP Server** gives your AI agent 22 low-level Gmail tools for free.  
-Pair it with our official security-scanned `SKILL.md` skills on **Agensi.io** for turnkey, guardrailed workflows across 20+ AI agents:
+Pair it with our open-standard `SKILL.md` skills for turnkey, guardrailed workflows across Claude Code, Cursor, Codex CLI, Windsurf, Copilot, and Gemini CLI:
 
-| Skill on Agensi.io | Pricing | What It Adds |
-|---|---|---|
-| **[Gmail Command Center (5-Skill Pack)](https://www.agensi.io/skills/gmail-command-center)** | Paid one-time | **5 specialized skills** (`gmail-inbox-triage`, `gmail-sender-intel`, `gmail-verified-outreach`, `gmail-reply-copilot`, `gmail-setup-doctor`) + **3 offline Python guardrail scripts** + **9 live Agensi data tools** (work-email waterfall, SMTP & catch-all verification, 80+ company datapoints, Apollo profiles, Google Maps & Trustpilot reviews — **zero extra API keys**). |
-| **[Gmail Privacy Shield & MCP Setup Doctor](https://www.agensi.io/skills/gmail-privacy-shield)** | **Free ($0)** | Read-only offline metadata PII & prompt-injection scanner (`0–100` risk score, blocks OTPs/bank/medical alerts) + 3-minute guided local `gmail-mcp-server` setup & OAuth diagnostics. Zero paid tool calls. |
+```bash
+# Install the FREE Gmail Privacy Shield & MCP Setup Doctor skill in 1 command (skills.sh)
+npx skills add neutral-Stage/gmail-mcp-server
+```
 
-> **Build both Agensi Skill ZIPs locally:** `npm run package:skill` validates frontmatter, security hygiene, and Python unit tests, outputting `dist-skill/gmail-command-center.zip` and `dist-skill/gmail-privacy-shield-free.zip`.
+| Skill | Pricing | Install / Source | What It Adds |
+|---|---|---|---|
+| **[Gmail Privacy Shield & MCP Setup Doctor](skills/gmail-privacy-shield/SKILL.md)** | **Free ($0)** | `npx skills add neutral-Stage/gmail-mcp-server` or [Agensi.io](https://www.agensi.io/skills/gmail-privacy-shield) | Read-only offline metadata PII & prompt-injection scanner (`0–100` risk score, blocks OTPs/bank/medical alerts) + 3-minute guided local `gmail-mcp-server` setup & OAuth diagnostics. Zero paid tool calls. |
+| **[Gmail Command Center (5-Skill Pack)](https://www.agensi.io/skills/gmail-command-center)** | Paid one-time | [Agensi.io](https://www.agensi.io/skills/gmail-command-center) | **5 specialized skills** (`gmail-inbox-triage`, `gmail-sender-intel`, `gmail-verified-outreach`, `gmail-reply-copilot`, `gmail-setup-doctor`) + **3 offline Python guardrail scripts** + **9 live Agensi data tools** (work-email waterfall, SMTP & catch-all verification, 80+ company datapoints, Apollo profiles, Google Maps & Trustpilot reviews — **zero extra API keys**). |
+
+> **Build both Agensi Skill ZIPs & sync `.well-known/skills/index.json` locally:** `npm run package:skill` validates frontmatter, security hygiene, and Python unit tests, outputting `dist-skill/gmail-command-center.zip` and `dist-skill/gmail-privacy-shield-free.zip`.
 
 ---
 

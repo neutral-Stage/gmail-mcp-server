@@ -125,5 +125,6 @@ codex mcp add gmail --env GMAIL_CREDENTIALS_PATH="$HOME/.gmail-mcp/credentials.j
 4. `gmail-reply-copilot` — Full-thread replies, attachment awareness, 3–21d unanswered Follow-Up Radar, commitment check.
 5. `gmail-setup-doctor` — 3-minute guided local `gmail-mcp-server` onboarding & OAuth diagnostics.
 
-### Free Lead-Magnet Skill: Gmail Privacy Shield (`agensi-skill/gmail-privacy-shield/`)
+### Free Lead-Magnet Skill: Gmail Privacy Shield (`skills/gmail-privacy-shield/`)
+- Install in 1 command via Vercel `skills.sh`: `npx skills add neutral-Stage/gmail-mcp-server` (or via RFC 8615 well-known endpoint `https://neutral-Stage.github.io/gmail-mcp-server/.well-known/skills/index.json`).
 - Read-only offline PII, phishing, zero-width unicode, and prompt-injection auditor (`privacy_gate.py`, 0–100 risk score) + 3-minute local Gmail MCP setup doctor with zero paid tool calls.

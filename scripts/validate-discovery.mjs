@@ -30,9 +30,11 @@ const serverRaw = mustExist("server.json");
 const glamaRaw = mustExist("glama.json");
 const smitheryRaw = mustExist("smithery.yaml");
 const wellKnownRaw = mustExist("docs/.well-known/mcp.json");
+const wellKnownSkillsRaw = mustExist("docs/.well-known/skills/index.json");
 const indexHtml = mustExist("docs/index.html");
 
 for (const f of [
+  "skills/gmail-privacy-shield/SKILL.md",
   "llms.txt",
   "llms-full.txt",
   "docs/llms.txt",
@@ -92,6 +94,26 @@ if (wellKnownRaw) {
   }
 }
 
+if (wellKnownSkillsRaw) {
+  const skillsIdx = JSON.parse(wellKnownSkillsRaw);
+  if (!Array.isArray(skillsIdx.skills) || skillsIdx.skills.length === 0) {
+    errors.push("docs/.well-known/skills/index.json must declare at least one skill.");
+  } else {
+    for (const s of skillsIdx.skills) {
+      if (!s.name || !s.description || !Array.isArray(s.files) || !s.files.includes("SKILL.md")) {
+        errors.push(`Invalid skill entry in docs/.well-known/skills/index.json: ${JSON.stringify(s)}`);
+        continue;
+      }
+      for (const f of s.files) {
+        const synced = join(ROOT, "docs", ".well-known", "skills", s.name, f);
+        if (!existsSync(synced)) {
+          errors.push(`Missing well-known skill asset: docs/.well-known/skills/${s.name}/${f}`);
+        }
+      }
+    }
+  }
+}
+
 if (indexHtml) {
   const match = indexHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
   if (!match) {
@@ -113,4 +135,4 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log("✓ All MCP registry, AI bot, SEO/GEO/AEO, and community discovery manifests validated cleanly!");
+console.log("✓ All MCP registry, skills.sh, well-known, AI bot, SEO/GEO/AEO, and community discovery manifests validated cleanly!");

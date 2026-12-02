@@ -157,7 +157,7 @@ def test_crm_scorer() -> None:
 
 
 def test_free_privacy_gate() -> None:
-    free_script = ROOT / "agensi-skill" / "gmail-privacy-shield" / "scripts" / "privacy_gate.py"
+    free_script = ROOT / "skills" / "gmail-privacy-shield" / "scripts" / "privacy_gate.py"
     sample = {
         "messages": [
             {
