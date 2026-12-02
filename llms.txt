@@ -1,0 +1,30 @@
+# Gmail MCP Server (`neutral-Stage/gmail-mcp-server`)
+
+> An open-source (MIT), 100% local Model Context Protocol (MCP) server providing 22 Gmail API tools for AI agents (Claude Desktop, Claude Code, Cursor, Codex CLI, Windsurf, VS Code Copilot, Gemini CLI, Cline, Zed, OpenClaw), paired with the Gmail Command Center (5-skill paid pack) and Gmail Privacy Shield (free skill) on Agensi.io.
+
+## Machine-Readable Manifests
+
+- [Full LLM Reference (`llms-full.txt`)](https://neutral-Stage.github.io/gmail-mcp-server/llms-full.txt): Complete 22-tool parameter schemas, client configs, OAuth troubleshooting, and Agensi skill pack specs in one file.
+- [Official MCP Registry Manifest (`server.json`)](https://raw.githubusercontent.com/neutral-Stage/gmail-mcp-server/main/server.json): Conforms to `https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json` (`io.github.neutral-Stage/gmail-mcp-server`).
+- [MCP Discovery Card (`.well-known/mcp.json`)](https://neutral-Stage.github.io/gmail-mcp-server/.well-known/mcp.json): Structured JSON tool catalog and client compatibility list.
+- [Smithery Config (`smithery.yaml`)](https://raw.githubusercontent.com/neutral-Stage/gmail-mcp-server/main/smithery.yaml): Stdio installer config for Smithery.ai.
+- [Glama Ownership (`glama.json`)](https://raw.githubusercontent.com/neutral-Stage/gmail-mcp-server/main/glama.json): Glama.ai MCP directory manifest.
+
+## Core Documentation & Packages
+
+- [Homepage & Interactive Setup Guide](https://neutral-Stage.github.io/gmail-mcp-server/)
+- [GitHub Repository](https://github.com/neutral-Stage/gmail-mcp-server)
+- [npm Package (`gmail-mcp-server`)](https://www.npmjs.com/package/gmail-mcp-server)
+- [Security Policy (`SECURITY.md`)](https://github.com/neutral-Stage/gmail-mcp-server/blob/main/SECURITY.md)
+- [Changelog (`CHANGELOG.md`)](https://github.com/neutral-Stage/gmail-mcp-server/blob/main/CHANGELOG.md)
+
+## Companion AI Agent Skills on Agensi.io
+
+- [Gmail Command Center (Paid 5-Skill Pack)](https://www.agensi.io/skills/gmail-command-center): Privacy-first triage, Inbox-to-CRM CSV with 80+ company datapoints, SMTP & catch-all verified outreach with Google/Trustpilot hooks, Reply Copilot + Follow-Up Radar, and Setup Doctor.
+- [Gmail Privacy Shield & MCP Setup Doctor (Free)](https://www.agensi.io/skills/gmail-privacy-shield): Free read-only offline PII, phishing & prompt-injection scanner plus 3-minute local Gmail MCP onboarding.
+
+## Quick Install
+
+```bash
+npx gmail-mcp-server setup
+```

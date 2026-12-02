@@ -1,6 +1,7 @@
 {
   "name": "gmail-mcp-server",
   "version": "2.0.0",
+  "mcpName": "io.github.neutral-Stage/gmail-mcp-server",
   "description": "Open-source Gmail MCP server (22 tools) for AI agents — search, read, send, draft, and organize Gmail via Claude Desktop, Claude Code, Cursor, Codex, and Windsurf, plus the Agensi.io Gmail Command Center skill pack.",
   "type": "module",
   "main": "dist/index.js",
@@ -21,8 +22,9 @@
     "doctor": "node dist/index.js doctor",
     "test:skill": "python3 -B scripts/test-agensi-skill.py",
     "package:skill": "node scripts/package-agensi-skill.mjs",
+    "validate:discovery": "node scripts/validate-discovery.mjs",
     "prepare": "npm run build",
-    "deploy": "gh-pages -d docs"
+    "deploy": "gh-pages -d docs --dotfiles"
   },
   "keywords": [
     "mcp",

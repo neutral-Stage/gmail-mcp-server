@@ -1,0 +1,30 @@
+# Smithery.ai MCP configuration: https://smithery.ai/docs/config#smitheryyaml
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required: []
+    properties:
+      gmailCredentialsPath:
+        type: string
+        description: "Optional absolute path to your local Google Cloud Desktop OAuth credentials.json file."
+      gmailMcpDir:
+        type: string
+        description: "Optional base directory containing credentials.json when gmailCredentialsPath is not set."
+  commandFunction: |-
+    (config) => {
+      const env = {};
+      if (config && config.gmailCredentialsPath) {
+        env.GMAIL_CREDENTIALS_PATH = String(config.gmailCredentialsPath);
+      }
+      if (config && config.gmailMcpDir) {
+        env.GMAIL_MCP_DIR = String(config.gmailMcpDir);
+      }
+      return {
+        command: "npx",
+        args: ["-y", "gmail-mcp-server"],
+        env,
+      };
+    }
+  exampleConfig:
+    gmailCredentialsPath: "~/.gmail-mcp/credentials.json"

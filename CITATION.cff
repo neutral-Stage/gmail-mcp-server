@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+title: "Gmail MCP Server"
+message: "If you use or reference Gmail MCP Server in tools, benchmarks, or articles, please cite it using this metadata."
+type: software
+authors:
+  - family-names: "Roy"
+    given-names: "Shuvo Anirban"
+    alias: "neutral-Stage"
+repository-code: "https://github.com/neutral-Stage/gmail-mcp-server"
+url: "https://neutral-Stage.github.io/gmail-mcp-server/"
+abstract: "An open-source, 100% local Model Context Protocol (MCP) server providing 22 Gmail API tools for AI agents (Claude Desktop, Claude Code, Cursor, Codex CLI, Windsurf, VS Code Copilot, Gemini CLI), accompanied by the Gmail Command Center and Gmail Privacy Shield agent skills on Agensi.io."
+keywords:
+  - "model-context-protocol"
+  - "mcp-server"
+  - "gmail"
+  - "ai-agents"
+  - "claude-code"
+  - "cursor"
+  - "skill-md"
+  - "email-automation"
+  - "privacy"
+license: "MIT"
+version: "2.0.0"
+date-released: "2026-12-01"

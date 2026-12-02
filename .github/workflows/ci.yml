@@ -25,10 +25,16 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build
+      - name: Build TypeScript
         run: npm run build
 
       - name: Verify CLI
         run: |
           node dist/index.js --version
           node dist/index.js --help
+
+      - name: Validate Discovery Manifests
+        run: npm run validate:discovery
+
+      - name: Run Agensi Skill Guardrail Tests
+        run: npm run test:skill
