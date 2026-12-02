@@ -19,11 +19,11 @@
    - Save as `~/.gmail-mcp/credentials.json` (never commit inside a git repository).
 2. **Run Interactive Wizard (Requires Node.js >= 18):**
    ```bash
-   GMAIL_CREDENTIALS_PATH="$HOME/.gmail-mcp/credentials.json" npx -y gmail-mcp-server setup
+   GMAIL_CREDENTIALS_PATH="$HOME/.gmail-mcp/credentials.json" npx -y @sar333/gmail-mcp-server setup
    ```
 3. **Verify Health:**
    ```bash
-   GMAIL_CREDENTIALS_PATH="$HOME/.gmail-mcp/credentials.json" npx -y gmail-mcp-server doctor
+   GMAIL_CREDENTIALS_PATH="$HOME/.gmail-mcp/credentials.json" npx -y @sar333/gmail-mcp-server doctor
    ```
 
 ## Manual MCP JSON Snippet (Claude Desktop / Claude Code / Cursor / Windsurf)
@@ -33,7 +33,7 @@
   "mcpServers": {
     "gmail": {
       "command": "npx",
-      "args": ["-y", "gmail-mcp-server"],
+      "args": ["-y", "@sar333/gmail-mcp-server"],
       "env": {
         "GMAIL_CREDENTIALS_PATH": "/ABSOLUTE/PATH/TO/credentials.json"
       }
@@ -56,6 +56,6 @@
 |---|---|---|
 | `credentials.json not found` | Relative path breaks under GUI client working directory | Set absolute path via `env.GMAIL_CREDENTIALS_PATH` in MCP JSON config. |
 | `Error 403: access_denied` | User email not registered under OAuth Test Users | Add your exact Gmail address under OAuth consent screen -> Audience / Test users. |
-| `invalid_grant` / `401 Authentication expired` | Testing-mode refresh token expired (7 days) or revoked | Re-run `npx -y gmail-mcp-server auth` to refresh `~/.gmail-mcp/token.json`. |
+| `invalid_grant` / `401 Authentication expired` | Testing-mode refresh token expired (7 days) or revoked | Re-run `npx -y @sar333/gmail-mcp-server auth` to refresh `~/.gmail-mcp/token.json`. |
 | `EADDRINUSE` on port 3000 | Local app already listening on port 3000 | Pause the port 3000 process during `auth`, then restart it. |
-| `403 Permission denied` on actions | Token missing `gmail.modify` scope | Remove `~/.gmail-mcp/token.json` and re-run `npx -y gmail-mcp-server auth`. |
+| `403 Permission denied` on actions | Token missing `gmail.modify` scope | Remove `~/.gmail-mcp/token.json` and re-run `npx -y @sar333/gmail-mcp-server auth`. |

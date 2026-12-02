@@ -3,7 +3,7 @@
 > Canonical Reference for LLMs, AI Coding Agents, Search Crawlers, and MCP Directories.
 > Repository: https://github.com/neutral-Stage/gmail-mcp-server
 > Homepage: https://neutral-Stage.github.io/gmail-mcp-server/
-> npm Package: https://www.npmjs.com/package/gmail-mcp-server
+> npm Package: https://www.npmjs.com/package/@sar333/gmail-mcp-server
 > Official MCP Registry ID: `io.github.neutral-Stage/gmail-mcp-server`
 > License: MIT | Runtime: Node.js >= 18 | Transport: stdio | Scope: `https://www.googleapis.com/auth/gmail.modify`
 
@@ -22,12 +22,12 @@ For turnkey agent workflows, the author publishes two companion skills on **Agen
 ## 2. Installation & CLI Commands
 
 ```bash
-npx gmail-mcp-server setup      # Interactive setup wizard (detects OS & AI client, writes config, runs OAuth)
-npx gmail-mcp-server auth       # Run local OAuth2 browser consent flow (callback on localhost:3000)
-npx gmail-mcp-server serve      # Start MCP server over stdio transport (default command)
-npx gmail-mcp-server doctor     # Verify Node >= 18, credentials.json, token.json, MCP SDK, and googleapis
-npx gmail-mcp-server --version  # Print package version
-npx gmail-mcp-server --help     # Print usage summary
+npx @sar333/gmail-mcp-server setup      # Interactive setup wizard (detects OS & AI client, writes config, runs OAuth)
+npx @sar333/gmail-mcp-server auth       # Run local OAuth2 browser consent flow (callback on localhost:3000)
+npx @sar333/gmail-mcp-server serve      # Start MCP server over stdio transport (default command)
+npx @sar333/gmail-mcp-server doctor     # Verify Node >= 18, credentials.json, token.json, MCP SDK, and googleapis
+npx @sar333/gmail-mcp-server --version  # Print package version
+npx @sar333/gmail-mcp-server --help     # Print usage summary
 ```
 
 ### Environment Variables
@@ -46,7 +46,7 @@ Works in Claude Desktop, Claude Code (`~/.claude/mcp.json` or `.mcp.json`), Curs
   "mcpServers": {
     "gmail": {
       "command": "npx",
-      "args": ["-y", "gmail-mcp-server"],
+      "args": ["-y", "@sar333/gmail-mcp-server"],
       "env": {
         "GMAIL_CREDENTIALS_PATH": "/ABSOLUTE/PATH/TO/credentials.json"
       }
@@ -59,10 +59,10 @@ Works in Claude Desktop, Claude Code (`~/.claude/mcp.json` or `.mcp.json`), Curs
 
 ```bash
 # Claude Code
-claude mcp add gmail -e GMAIL_CREDENTIALS_PATH="$HOME/.gmail-mcp/credentials.json" -- npx -y gmail-mcp-server
+claude mcp add gmail -e GMAIL_CREDENTIALS_PATH="$HOME/.gmail-mcp/credentials.json" -- npx -y @sar333/gmail-mcp-server
 
 # OpenAI Codex CLI
-codex mcp add gmail --env GMAIL_CREDENTIALS_PATH="$HOME/.gmail-mcp/credentials.json" -- npx -y gmail-mcp-server
+codex mcp add gmail --env GMAIL_CREDENTIALS_PATH="$HOME/.gmail-mcp/credentials.json" -- npx -y @sar333/gmail-mcp-server
 ```
 
 ---
@@ -111,7 +111,7 @@ codex mcp add gmail --env GMAIL_CREDENTIALS_PATH="$HOME/.gmail-mcp/credentials.j
 |---|---|---|
 | `credentials.json not found` | Relative path differs when launched by desktop client | Set absolute path in MCP config `env.GMAIL_CREDENTIALS_PATH`. |
 | `Error 403: access_denied` | User not listed in OAuth Test Users | Add Gmail address under Google Cloud Console -> OAuth consent screen -> Audience / Test users. |
-| `invalid_grant` / `401` | Testing-mode token expired (7 days) or revoked | Re-run `npx gmail-mcp-server auth`. |
+| `invalid_grant` / `401` | Testing-mode token expired (7 days) or revoked | Re-run `npx @sar333/gmail-mcp-server auth`. |
 | `EADDRINUSE` on port 3000 | Local process bound to port 3000 | Stop the process temporarily during `auth`. |
 
 ---
