@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
- * Validates and packages all Agensi.io skill artifacts into clean, upload-ready ZIPs:
- *   1. dist-skill/gmail-command-center.zip       (Paid 5-Skill Pack)
- *   2. dist-skill/gmail-privacy-shield-free.zip  (Free Lead-Magnet Single Skill)
+ * Validates and packages the free Gmail Privacy Shield skill into:
+ *   dist-skill/gmail-privacy-shield-free.zip
+ * and syncs docs/.well-known/skills/index.json for RFC 8615 agent skill discovery.
  *
  * Enforces Agensi packaging rules, YAML frontmatter checks, script size limits (<20 KB),
  * offline security hygiene, no hardcoded Agensi tool prices, and unit tests.
@@ -27,13 +27,6 @@ const OUT_DIR = join(ROOT, "dist-skill");
 const WELL_KNOWN_SKILLS_DIR = join(ROOT, "docs", ".well-known", "skills");
 
 const PACKAGES = [
-  {
-    label: "Paid 5-Skill Pack (Gmail Command Center)",
-    srcDir: join(ROOT, "agensi-skill", "gmail-command-center"),
-    zipName: "gmail-command-center.zip",
-    minSkills: 2,
-    publishWellKnown: false,
-  },
   {
     label: "Free Lead-Magnet Skill (Gmail Privacy Shield)",
     srcDir: join(ROOT, "skills", "gmail-privacy-shield"),

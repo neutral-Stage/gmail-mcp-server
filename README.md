@@ -51,7 +51,7 @@ npx skills add neutral-Stage/gmail-mcp-server
 | **[Gmail Privacy Shield & MCP Setup Doctor](skills/gmail-privacy-shield/SKILL.md)** | **Free ($0)** | `npx skills add neutral-Stage/gmail-mcp-server` or [Agensi.io](https://www.agensi.io/skills/gmail-privacy-shield) | Read-only offline metadata PII & prompt-injection scanner (`0–100` risk score, blocks OTPs/bank/medical alerts) + 3-minute guided local `gmail-mcp-server` setup & OAuth diagnostics. Zero paid tool calls. |
 | **[Gmail Command Center (5-Skill Pack)](https://www.agensi.io/skills/gmail-command-center)** | Paid one-time | [Agensi.io](https://www.agensi.io/skills/gmail-command-center) | **5 specialized skills** (`gmail-inbox-triage`, `gmail-sender-intel`, `gmail-verified-outreach`, `gmail-reply-copilot`, `gmail-setup-doctor`) + **3 offline Python guardrail scripts** + **9 live Agensi data tools** (work-email waterfall, SMTP & catch-all verification, 80+ company datapoints, Apollo profiles, Google Maps & Trustpilot reviews — **zero extra API keys**). |
 
-> **Build both Agensi Skill ZIPs & sync `.well-known/skills/index.json` locally:** `npm run package:skill` validates frontmatter, security hygiene, and Python unit tests, outputting `dist-skill/gmail-command-center.zip` and `dist-skill/gmail-privacy-shield-free.zip`.
+> **Package the free Privacy Shield ZIP & sync `.well-known/skills/index.json` locally:** `npm run package:skill` validates frontmatter, security hygiene, and Python unit tests, outputting `dist-skill/gmail-privacy-shield-free.zip`.
 
 ---
 
