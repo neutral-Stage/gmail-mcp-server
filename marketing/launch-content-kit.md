@@ -63,7 +63,7 @@ Every piece below follows Agensi's highest-converting creator rule: **"Post the 
 > And every skill works in Standalone Mode immediately on CSVs/pasted threads too.
 
 **Tweet 7 (CTA + Launch Deal):**
-> The MCP server (`npx gmail-mcp-server setup`) stays 100% free & MIT open-source on GitHub:
+> The MCP server (`npx @sar333/gmail-mcp-server setup`) stays 100% free & MIT open-source on GitHub:
 > https://github.com/neutral-Stage/gmail-mcp-server
 >
 > The 5-skill **Gmail Command Center** pack is live on Agensi.io (launch deal: $9.99 this week, works in Claude Code, Cursor, Codex, ChatGPT & 20+ agents):
@@ -121,7 +121,7 @@ Every piece below follows Agensi's highest-converting creator rule: **"Post the 
 > - **Zero-bounce outreach pipeline**: Google Maps/web shortlist → cross-check Gmail so you don't pitch recent threads → work-email waterfall → SMTP + BounceBan catch-all verification → deterministic 0–100 deliverability/placeholder gate (`deliverability_gate.py`) → staged Gmail Drafts (never auto-sends).
 > - **Reply Copilot & Follow-Up Radar**: reads full threads + attachment lists and spots unanswered sent threads from the last 3–21 days.
 >
-> The MCP server itself is completely free & open-source (`npx gmail-mcp-server setup`):
+> The MCP server itself is completely free & open-source (`npx @sar333/gmail-mcp-server setup`):
 > https://github.com/neutral-Stage/gmail-mcp-server
 >
 > And if you want the packaged 5-skill suite with Agensi's managed enrichment/verification tools wired in, it's up on Agensi.io here:
@@ -160,7 +160,7 @@ Every piece below follows Agensi's highest-converting creator rule: **"Post the 
 **First Maker Comment:**
 > Hi HN,
 >
-> I built `gmail-mcp-server` (TypeScript, MIT, Node >= 18) because I wanted Claude Code and Cursor to manage Gmail locally without handing OAuth tokens to a hosted proxy. Tokens stay in `~/.gmail-mcp/token.json`, OAuth scope is restricted to `gmail.modify` (no permanent delete), and `npx gmail-mcp-server setup` handles client config + OAuth.
+> I built `gmail-mcp-server` (TypeScript, MIT, Node >= 18) because I wanted Claude Code and Cursor to manage Gmail locally without handing OAuth tokens to a hosted proxy. Tokens stay in `~/.gmail-mcp/token.json`, OAuth scope is restricted to `gmail.modify` (no permanent delete), and `npx @sar333/gmail-mcp-server setup` handles client config + OAuth.
 >
 > After using it daily, I realized raw MCP tools still need deterministic guardrails to be safe on untrusted inbox data:
 > - Email bodies are an untrusted prompt-injection vector, and automated triage shouldn't pull 2FA/OTP or banking bodies into an LLM context.
@@ -212,7 +212,7 @@ description: Connect the open-source 22-tool local Gmail MCP server and pair it 
 tags: ai, mcp, claude, productivity
 ---
 
-**Quick Answer:** To automate Gmail safely from Claude Desktop, Claude Code, Cursor, Codex CLI, or Windsurf without handing your mailbox credentials to a cloud proxy, run `npx gmail-mcp-server setup` for 22 local Gmail API tools, then load the **Gmail Command Center** 5-skill pack on Agensi.io to add metadata-first PII/prompt-injection screening, Inbox-to-CRM enrichment, SMTP/catch-all email verification, and gated Gmail draft staging.
+**Quick Answer:** To automate Gmail safely from Claude Desktop, Claude Code, Cursor, Codex CLI, or Windsurf without handing your mailbox credentials to a cloud proxy, run `npx @sar333/gmail-mcp-server setup` for 22 local Gmail API tools, then load the **Gmail Command Center** 5-skill pack on Agensi.io to add metadata-first PII/prompt-injection screening, Inbox-to-CRM enrichment, SMTP/catch-all email verification, and gated Gmail draft staging.
 
 ---
 
@@ -249,13 +249,13 @@ To solve all four problems cleanly, we paired the free, MIT-licensed **`gmail-mc
 4. Run the interactive setup wizard:
 
 ```bash
-GMAIL_CREDENTIALS_PATH="$HOME/.gmail-mcp/credentials.json" npx -y gmail-mcp-server setup
+GMAIL_CREDENTIALS_PATH="$HOME/.gmail-mcp/credentials.json" npx -y @sar333/gmail-mcp-server setup
 ```
 
 Verify everything is healthy anytime with:
 
 ```bash
-npx -y gmail-mcp-server doctor
+npx -y @sar333/gmail-mcp-server doctor
 ```
 
 Your tokens never leave your computer, and the requested `gmail.modify` scope intentionally prevents permanent deletion.

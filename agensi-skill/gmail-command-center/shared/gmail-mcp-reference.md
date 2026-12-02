@@ -1,6 +1,6 @@
 # Gmail MCP Server — Complete 22-Tool Reference & Query Cheatsheet
 
-This skill pack is purpose-built for the open-source **`gmail-mcp-server`** (`npx gmail-mcp-server`) and works cleanly with any MCP-compatible Gmail connector exposing equivalent tools.
+This skill pack is purpose-built for the open-source **`gmail-mcp-server`** (`npx @sar333/gmail-mcp-server`) and works cleanly with any MCP-compatible Gmail connector exposing equivalent tools.
 
 ## Tool Catalog (22 Tools)
 

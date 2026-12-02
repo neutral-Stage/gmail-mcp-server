@@ -3,7 +3,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const cmdElem = document.getElementById('cmd-1');
   const cursorElem = document.getElementById('cursor-1');
   const outElem = document.getElementById('term-out-1');
-  const fullText = "npx gmail-mcp-server setup";
+  const fullText = "npx @sar333/gmail-mcp-server setup";
   
   let i = 0;
   
@@ -25,7 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Copy button
 function copyInstall() {
-  const text = "npx gmail-mcp-server setup";
+  const text = "npx @sar333/gmail-mcp-server setup";
   navigator.clipboard.writeText(text);
   
   const span = document.getElementById('copy-text');

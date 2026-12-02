@@ -1,7 +1,7 @@
 import { OAuth2Client } from "google-auth-library";
 import { createServer } from "http";
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "fs";
-import { CREDENTIALS_PATH, TOKEN_DIR, TOKEN_PATH, SCOPES } from "./config.js";
+import { CREDENTIALS_PATH, PACKAGE_NAME, TOKEN_DIR, TOKEN_PATH, SCOPES } from "./config.js";
 import { openUrl } from "./utils/platform.js";
 
 // ─── Credential loading ────────────────────────────────────────────────────────
@@ -11,7 +11,7 @@ export function loadCredentials(): { client_id: string; client_secret: string; r
     throw new Error(
       `credentials.json not found at ${CREDENTIALS_PATH}.\n` +
       "Download it from Google Cloud Console → APIs & Services → Credentials.\n" +
-      "Run `npx gmail-mcp-server setup` for a guided walkthrough."
+      `Run \`npx ${PACKAGE_NAME} setup\` for a guided walkthrough.`
     );
   }
   const raw = JSON.parse(readFileSync(CREDENTIALS_PATH, "utf8"));
@@ -34,7 +34,7 @@ export function buildOAuth2Client(): OAuth2Client {
 export function getAuthClient(): OAuth2Client {
   if (!existsSync(TOKEN_PATH)) {
     throw new Error(
-      "Not authenticated. Run `npx gmail-mcp-server auth` to authorize this app."
+      `Not authenticated. Run \`npx ${PACKAGE_NAME} auth\` to authorize this app.`
     );
   }
   const client = buildOAuth2Client();

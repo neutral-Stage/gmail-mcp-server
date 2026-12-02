@@ -1,5 +1,5 @@
 import { existsSync } from "fs";
-import { CREDENTIALS_PATH, TOKEN_PATH, VERSION } from "./config.js";
+import { CREDENTIALS_PATH, PACKAGE_NAME, TOKEN_PATH, VERSION } from "./config.js";
 import { bold, green, red, yellow, dim } from "./utils/platform.js";
 
 /**
@@ -52,7 +52,7 @@ export async function runDoctor(): Promise<void> {
           if (token.refresh_token) {
             console.error(`  ${yellow("⚠")} Token expired but has refresh token (will auto-refresh)`);
           } else {
-            console.error(`  ${red("✗")} Token expired and no refresh token — run \`npx gmail-mcp-server auth\``);
+            console.error(`  ${red("✗")} Token expired and no refresh token — run \`npx ${PACKAGE_NAME} auth\``);
             allGood = false;
           }
         } else {
@@ -67,7 +67,7 @@ export async function runDoctor(): Promise<void> {
       allGood = false;
     }
   } else {
-    console.error(`  ${red("✗")} Not authenticated — run \`npx gmail-mcp-server auth\``);
+    console.error(`  ${red("✗")} Not authenticated — run \`npx ${PACKAGE_NAME} auth\``);
     allGood = false;
   }
 

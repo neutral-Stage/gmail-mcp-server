@@ -61,12 +61,15 @@ if (pkgRaw && serverRaw) {
   if (!srv.description || srv.description.length > 100) {
     errors.push(`server.json description must be <= 100 chars (got ${srv.description?.length ?? 0}).`);
   }
+  if (pkg.name.startsWith("@") && pkg.publishConfig?.access !== "public") {
+    errors.push(`Scoped package '${pkg.name}' should set publishConfig.access = "public" in package.json.`);
+  }
   if (!Array.isArray(srv.packages) || srv.packages.length === 0) {
     errors.push("server.json must declare at least one package entry.");
   } else {
     const first = srv.packages[0];
     if (first.registryType !== "npm" || first.identifier !== pkg.name) {
-      errors.push("server.json packages[0] must reference npm package 'gmail-mcp-server'.");
+      errors.push(`server.json packages[0] must reference npm package '${pkg.name}'.`);
     }
     if (first.transport?.type !== "stdio") {
       errors.push("server.json packages[0].transport.type must be 'stdio'.");

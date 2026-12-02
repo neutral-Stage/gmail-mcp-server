@@ -19,11 +19,11 @@ keywords:
   - connect gmail to claude
   - connect gmail to cursor
   - gmail oauth troubleshooting
-  - npx gmail-mcp-server
+  - npx @sar333/gmail-mcp-server
 use_cases:
   - Connect Gmail to Claude Code, Claude Desktop, Cursor, or Windsurf in under 5 minutes
   - Diagnose and repair expired Gmail OAuth tokens or missing credentials.json files
-  - Verify Node.js, credentials, and token health with npx gmail-mcp-server doctor
+  - Verify Node.js, credentials, and token health with npx @sar333/gmail-mcp-server doctor
   - Generate exact MCP JSON config blocks for macOS, Windows, and Linux clients
 ---
 
@@ -44,7 +44,7 @@ This skill helps users connect the free, open-source, 100% local **`gmail-mcp-se
 Ask before running local diagnostic commands:
 ```bash
 node -v
-npx -y gmail-mcp-server doctor
+npx -y @sar333/gmail-mcp-server doctor
 ```
 Requires **Node.js >= 18**.
 
@@ -60,7 +60,7 @@ If the user does not yet have `credentials.json`, walk them through these exact 
 ### Step 4: Configure the User's AI Client
 Recommend the interactive wizard first:
 ```bash
-GMAIL_CREDENTIALS_PATH="$HOME/.gmail-mcp/credentials.json" npx -y gmail-mcp-server setup
+GMAIL_CREDENTIALS_PATH="$HOME/.gmail-mcp/credentials.json" npx -y @sar333/gmail-mcp-server setup
 ```
 Or provide the exact client configuration block:
 
@@ -70,7 +70,7 @@ Or provide the exact client configuration block:
     "mcpServers": {
       "gmail": {
         "command": "npx",
-        "args": ["-y", "gmail-mcp-server"],
+        "args": ["-y", "@sar333/gmail-mcp-server"],
         "env": {
           "GMAIL_CREDENTIALS_PATH": "/ABSOLUTE/PATH/TO/credentials.json"
         }
@@ -81,8 +81,8 @@ Or provide the exact client configuration block:
 - **Claude Code** (`~/.claude/mcp.json` or `.mcp.json`), **Cursor** (`.cursor/mcp.json`), **Windsurf** (`~/.codeium/windsurf/mcp_config.json`): same `mcpServers.gmail` JSON object.
 - **Authenticate & Verify:**
   ```bash
-  GMAIL_CREDENTIALS_PATH="$HOME/.gmail-mcp/credentials.json" npx -y gmail-mcp-server auth
-  GMAIL_CREDENTIALS_PATH="$HOME/.gmail-mcp/credentials.json" npx -y gmail-mcp-server doctor
+  GMAIL_CREDENTIALS_PATH="$HOME/.gmail-mcp/credentials.json" npx -y @sar333/gmail-mcp-server auth
+  GMAIL_CREDENTIALS_PATH="$HOME/.gmail-mcp/credentials.json" npx -y @sar333/gmail-mcp-server doctor
   ```
   Then restart the AI client so it loads all 22 Gmail tools.
 
@@ -92,9 +92,9 @@ Or provide the exact client configuration block:
 |---|---|---|
 | `credentials.json not found` | Relative path differs when launched by AI client | Set absolute path via `env.GMAIL_CREDENTIALS_PATH` in MCP config. |
 | `Error 403: access_denied` during browser OAuth | Gmail account not added to OAuth Test Users | Google Cloud Console -> OAuth consent screen -> Audience/Test users -> add your exact Gmail address. |
-| `invalid_grant` or `401 Authentication expired` | Testing-mode refresh tokens expire after 7 days or token revoked | Run `npx -y gmail-mcp-server auth` to re-authorize and refresh `~/.gmail-mcp/token.json`. |
+| `invalid_grant` or `401 Authentication expired` | Testing-mode refresh tokens expire after 7 days or token revoked | Run `npx -y @sar333/gmail-mcp-server auth` to re-authorize and refresh `~/.gmail-mcp/token.json`. |
 | `EADDRINUSE` on port `3000` | Another local dev server is listening on port 3000 | Stop the process on port 3000 temporarily while running `auth`, then restart it. |
-| `403 Permission denied` on send/label | OAuth token missing `gmail.modify` scope | Delete `~/.gmail-mcp/token.json` and re-run `npx -y gmail-mcp-server auth`, ensuring all requested checkboxes are ticked. |
+| `403 Permission denied` on send/label | OAuth token missing `gmail.modify` scope | Delete `~/.gmail-mcp/token.json` and re-run `npx -y @sar333/gmail-mcp-server auth`, ensuring all requested checkboxes are ticked. |
 | Tools don't appear in client | Client hasn't reloaded MCP config or JSON syntax error | Validate JSON config syntax, confirm Node >= 18 is on PATH, and fully restart the AI client. |
 
 ## Hard Boundaries

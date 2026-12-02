@@ -4,22 +4,19 @@ Everything in this checklist costs **$0 upfront** — no paid domains, no ad spe
 
 ---
 
-## 🚨 Priority 0: Fix the npm Package Name Collision ($0, 2 Minutes)
+## ✅ Priority 0: Publish `@sar333/gmail-mcp-server` to npm ($0, 1 Minute)
 
-> **Critical Discovery:** The unscoped npm package name `gmail-mcp-server` on npmjs.org is currently owned by another developer (`uhbarp-ayis`, v1.0.30 for SIYA) — **NOT** `neutral-Stage`.
->
-> Right now, anyone running `npx gmail-mcp-server setup` installs someone else's package instead of yours!
+> **Done in Code:** Because unscoped `gmail-mcp-server` on npm belongs to another developer, this repo is now cleanly configured as **`@sar333/gmail-mcp-server`** (`publishConfig.access = "public"` — 100% free on npm).
 
-**Free Fix (publish under your own npm scope — 100% free on npmjs.com):**
+**Run these 3 commands on your local machine to go live on npm + Official MCP Registry:**
 
-1. Create a free npm account (or check your username with `npm whoami`).
-2. Rename `"name"` in `package.json` to `@<your-npm-username>/gmail-mcp-server` (e.g., `@neutral-stage/gmail-mcp-server`), and update `server.json`, `smithery.yaml`, `README.md`, and `docs/index.html` to match.
-3. Publish for free:
-   ```bash
-   npm run build
-   npm publish --access public
-   ```
-4. Immediately after publishing, publish to the **Official MCP Registry** for free (`mcp-publisher publish` — `server.json` and `mcpName` are already configured!).
+```bash
+git pull origin main
+npm login              # sign in as sar333
+npm run build && npm publish
+```
+
+Right after publishing, register for free on the **Official MCP Registry** (`mcp-publisher publish` — `server.json` and `mcpName` are already configured!).
 
 ---
 

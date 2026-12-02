@@ -22,7 +22,7 @@ startCommand:
       }
       return {
         command: "npx",
-        args: ["-y", "gmail-mcp-server"],
+        args: ["-y", "@sar333/gmail-mcp-server"],
         env,
       };
     }

@@ -46,7 +46,7 @@
         "softwareVersion": "2.0.0",
         "license": "https://opensource.org/licenses/MIT",
         "url": "https://neutral-Stage.github.io/gmail-mcp-server/",
-        "downloadUrl": "https://www.npmjs.com/package/gmail-mcp-server",
+        "downloadUrl": "https://www.npmjs.com/package/@sar333/gmail-mcp-server",
         "codeRepository": "https://github.com/neutral-Stage/gmail-mcp-server",
         "description": "Open-source Model Context Protocol (MCP) server providing 22 local Gmail API tools for Claude Desktop, Claude Code, Cursor, Codex CLI, Windsurf, and Gemini CLI.",
         "offers": {
@@ -56,7 +56,7 @@
         },
         "featureList": [
           "22 Gmail MCP tools across search, read, attachments, compose, labels, bulk organize, extract, and profile",
-          "One-command setup wizard (npx gmail-mcp-server setup)",
+          "One-command setup wizard (npx @sar333/gmail-mcp-server setup)",
           "100% local OAuth token storage with gmail.modify scope only",
           "Dry-run bulk email filtering and up to 1,000-message batch modifications"
         ]
@@ -96,8 +96,8 @@
           {
             "@type": "HowToStep",
             "position": 3,
-            "name": "Run npx gmail-mcp-server setup",
-            "text": "Run npx gmail-mcp-server setup in your terminal to auto-configure your AI client, authorize Gmail locally, and restart your client."
+            "name": "Run npx @sar333/gmail-mcp-server setup",
+            "text": "Run npx @sar333/gmail-mcp-server setup in your terminal to auto-configure your AI client, authorize Gmail locally, and restart your client."
           }
         ]
       },
@@ -109,7 +109,7 @@
             "name": "How do I connect Gmail to Claude Desktop, Claude Code, or Cursor?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Install Node.js 18 or higher, download a Desktop OAuth credentials.json from Google Cloud Console with the Gmail API enabled, and run npx gmail-mcp-server setup. The wizard automatically configures Claude Desktop, Claude Code, Cursor, or Windsurf and completes local OAuth authentication."
+              "text": "Install Node.js 18 or higher, download a Desktop OAuth credentials.json from Google Cloud Console with the Gmail API enabled, and run npx @sar333/gmail-mcp-server setup. The wizard automatically configures Claude Desktop, Claude Code, Cursor, or Windsurf and completes local OAuth authentication."
             }
           },
           {
@@ -224,7 +224,7 @@
         <a href="https://www.agensi.io/skills/gmail-command-center" target="_blank" rel="noopener"
           class="btn btn-accent">Get 5-Skill Pack on Agensi.io →</a>
         <button class="btn btn-primary" onclick="copyInstall()" id="copy-btn">
-          <span id="copy-text">npx gmail-mcp-server setup</span>
+          <span id="copy-text">npx @sar333/gmail-mcp-server setup</span>
           <svg class="copy-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
             stroke-width="2" aria-hidden="true">
             <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
@@ -312,7 +312,7 @@
         <article class="skill-card">
           <div class="skill-tag">05 · Fast Onboarding</div>
           <h3>gmail-setup-doctor</h3>
-          <p>Guides brand-new buyers through <code>npx gmail-mcp-server setup</code>, Google Cloud Test Users, OAuth
+          <p>Guides brand-new buyers through <code>npx @sar333/gmail-mcp-server setup</code>, Google Cloud Test Users, OAuth
             diagnostics, and MCP JSON configs across macOS, Windows, and Linux in under 3 minutes.</p>
         </article>
       </div>
@@ -552,11 +552,11 @@
           <div class="step-content">
             <h3>Run the Setup Wizard</h3>
             <div class="step-code">
-              <code>npx gmail-mcp-server setup</code>
-              <button class="copy-small" onclick="copyText('npx gmail-mcp-server setup', this)">Copy</button>
+              <code>npx @sar333/gmail-mcp-server setup</code>
+              <button class="copy-small" onclick="copyText('npx @sar333/gmail-mcp-server setup', this)">Copy</button>
             </div>
             <p>Choose your AI client — the wizard auto-configures everything, runs local OAuth, and checks health via
-              <code>npx gmail-mcp-server doctor</code>.</p>
+              <code>npx @sar333/gmail-mcp-server doctor</code>.</p>
           </div>
         </div>
       </div>
@@ -574,7 +574,7 @@
   "mcpServers": {
     "gmail": {
       "command": "npx",
-      "args": ["-y", "gmail-mcp-server"]
+      "args": ["-y", "@sar333/gmail-mcp-server"]
     }
   }
 }</code></pre>
@@ -585,7 +585,7 @@
   "mcpServers": {
     "gmail": {
       "command": "npx",
-      "args": ["-y", "gmail-mcp-server"]
+      "args": ["-y", "@sar333/gmail-mcp-server"]
     }
   }
 }</code></pre>
@@ -596,7 +596,7 @@
   "mcpServers": {
     "gmail": {
       "command": "npx",
-      "args": ["-y", "gmail-mcp-server"]
+      "args": ["-y", "@sar333/gmail-mcp-server"]
     }
   }
 }</code></pre>
@@ -615,7 +615,7 @@
         <details class="faq-item" open>
           <summary>How do I connect Gmail to Claude Desktop, Claude Code, or Cursor?</summary>
           <p>Install Node.js 18+, download a Desktop OAuth <code>credentials.json</code> from Google Cloud Console with
-            the Gmail API enabled (adding yourself as a Test User), and run <code>npx gmail-mcp-server setup</code>. The
+            the Gmail API enabled (adding yourself as a Test User), and run <code>npx @sar333/gmail-mcp-server setup</code>. The
             wizard writes the client config and completes local OAuth automatically.</p>
         </details>
         <details class="faq-item">
@@ -668,7 +668,7 @@
         <div class="footer-right">
           <a href="https://www.agensi.io/skills/gmail-command-center" target="_blank" rel="noopener">Agensi.io Skill Pack</a>
           <a href="https://github.com/neutral-Stage/gmail-mcp-server" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://www.npmjs.com/package/gmail-mcp-server" target="_blank" rel="noopener">npm</a>
+          <a href="https://www.npmjs.com/package/@sar333/gmail-mcp-server" target="_blank" rel="noopener">npm</a>
           <a href="llms.txt">llms.txt</a>
           <a href="llms-full.txt">llms-full.txt</a>
           <a href=".well-known/mcp.json">mcp.json</a>

@@ -116,7 +116,7 @@ async function runSetup() {
 
     if (!existsSync(process.env.GMAIL_CREDENTIALS_PATH ?? CREDENTIALS_PATH)) {
       console.error(`\n  ${red("✗")} Still can't find credentials.json. Please download it first.`);
-      console.error(`    Then run ${cyan("npx gmail-mcp-server setup")} again.\n`);
+      console.error(`    Then run ${cyan(`npx ${PACKAGE_NAME} setup`)} again.\n`);
       rl.close();
       process.exit(1);
     }
@@ -172,7 +172,7 @@ async function runSetup() {
         rl.close();
         await runAuthFlow();
       } else {
-        console.error(`\n  Run ${cyan("npx gmail-mcp-server auth")} when ready.\n`);
+        console.error(`\n  Run ${cyan(`npx ${PACKAGE_NAME} auth`)} when ready.\n`);
         rl.close();
       }
       return;
@@ -216,7 +216,7 @@ async function runSetup() {
     await runAuthFlow();
     console.error(`\n${green("🎉 Setup complete!")} Restart your AI client to start using Gmail tools.\n`);
   } else {
-    console.error(`\n  Run ${cyan("npx gmail-mcp-server auth")} when you're ready.`);
+    console.error(`\n  Run ${cyan(`npx ${PACKAGE_NAME} auth`)} when you're ready.`);
     console.error(`  Then restart your AI client.\n`);
     rl.close();
   }

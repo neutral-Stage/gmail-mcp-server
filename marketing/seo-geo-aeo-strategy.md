@@ -13,7 +13,7 @@ This playbook aligns **Traditional SEO (Google/Bing)**, **AEO (Answer Engine Opt
   Free Discovery Layer (High Trust, High Search Volume)
   • GitHub Repo (neutral-Stage/gmail-mcp-server)
   • Docs Site (neutral-Stage.github.io/gmail-mcp-server/ + llms.txt + JSON-LD)
-  • npm Registry (gmail-mcp-server)
+  • npm Registry (@sar333/gmail-mcp-server)
   • Optional Free Agensi Lead-Magnet Skill ("Gmail Setup & Privacy Triage Free")
         │
         ▼

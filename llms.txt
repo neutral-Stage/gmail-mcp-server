@@ -31,5 +31,5 @@
 npx skills add neutral-Stage/gmail-mcp-server
 
 # Run local Gmail MCP server setup
-npx gmail-mcp-server setup
+npx @sar333/gmail-mcp-server setup
 ```

@@ -79,7 +79,7 @@ Giving an AI agent access to Gmail is powerful — until it pulls a 2FA code, ba
 
 - **Metadata-First Privacy Shield (`scripts/privacy_gate.py`)** — Deterministically screens email metadata *before* body retrieval using offline stdlib Python 3. Automatically blocks OTP/2FA codes, password resets, bank/card/wire alerts, medical notices, and tax/government ID emails (`BLOCK_SENSITIVE`).
 - **Phishing & Prompt-Injection Detection** — Flags brand impersonation on free webmail, raw-IP/shortened verification links, hidden zero-width/bidi unicode characters, and prompt-injection payloads (`QUARANTINE_THREAT`) with a 0–100 risk score.
-- **3-Minute Local `gmail-mcp-server` Setup Doctor** — Guides you step-by-step through Google Cloud Desktop OAuth setup, `npx gmail-mcp-server setup`, client JSON configs (Claude Desktop, Claude Code, Cursor, Windsurf, Codex CLI, Gemini CLI), and instant OAuth troubleshooting.
+- **3-Minute Local `gmail-mcp-server` Setup Doctor** — Guides you step-by-step through Google Cloud Desktop OAuth setup, `npx @sar333/gmail-mcp-server setup`, client JSON configs (Claude Desktop, Claude Code, Cursor, Windsurf, Codex CLI, Gemini CLI), and instant OAuth troubleshooting.
 - **Read-Only By Design** — Never sends, replies, labels, archives, or deletes a single email.
 
 ---
@@ -133,7 +133,7 @@ Screened 20 unread messages from `in:inbox is:unread newer_than:7d` using offlin
 
 ### Next Steps
 - 13 `SAFE_STANDARD` messages are cleared for safe triage or reply drafting.
-- Run `npx gmail-mcp-server doctor` anytime if you need OAuth or credential diagnostics.
+- Run `npx @sar333/gmail-mcp-server doctor` anytime if you need OAuth or credential diagnostics.
 ```
 
 ---

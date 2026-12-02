@@ -1,5 +1,6 @@
 import { google, gmail_v1 } from "googleapis";
 import { getAuthClient } from "./auth.js";
+import { PACKAGE_NAME } from "./config.js";
 
 /**
  * Get an authenticated Gmail API client instance.
@@ -26,7 +27,7 @@ export async function safeGmailCall<T>(
 
     if (code === 401) {
       throw new Error(
-        `Authentication expired. Run \`npx gmail-mcp-server auth\` to re-authorize.\nOriginal error: ${message}`
+        `Authentication expired. Run \`npx ${PACKAGE_NAME} auth\` to re-authorize.\nOriginal error: ${message}`
       );
     }
     if (code === 403) {

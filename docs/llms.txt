@@ -4,8 +4,8 @@
 
 ## Quick Facts
 
-- **Open-Source MCP Server:** `gmail-mcp-server` v2.0.0 (MIT License, Node.js >= 18)
-- **Install Command (MCP Server):** `npx gmail-mcp-server setup`
+- **Open-Source MCP Server:** `@sar333/gmail-mcp-server` v2.0.0 (MIT License, Node.js >= 18)
+- **Install Command (MCP Server):** `npx @sar333/gmail-mcp-server setup`
 - **Install Command (Free Privacy Shield Skill via `skills.sh`):** `npx skills add neutral-Stage/gmail-mcp-server`
 - **Gmail Tool Count:** 22 tools across Search, Read, Attachments, Compose, Organize, Labels, Extract, and Profile
 - **Privacy Architecture:** 100% local execution, OAuth token stored at `~/.gmail-mcp/token.json`, scope restricted to `gmail.modify` (no permanent delete or admin privileges), zero telemetry
@@ -40,7 +40,7 @@
 
 ## Frequently Asked Questions (Direct Answers)
 
-- **How do I connect Gmail to Claude Code, Claude Desktop, or Cursor?** Run `npx gmail-mcp-server setup` after downloading a Desktop OAuth `credentials.json` from Google Cloud Console with the Gmail API enabled.
+- **How do I connect Gmail to Claude Code, Claude Desktop, or Cursor?** Run `npx @sar333/gmail-mcp-server setup` after downloading a Desktop OAuth `credentials.json` from Google Cloud Console with the Gmail API enabled.
 - **Does Gmail Command Center require separate Apollo, Hunter, or ZeroBounce API keys?** No. On Agensi.io, all 9 live data tools run on Agensi's managed keys per call from one balance, and failed lookups cost nothing.
 - **Will the AI agent auto-send cold emails without my approval?** No. Both `gmail-verified-outreach` and `gmail-reply-copilot` default to Gmail drafts (`create_draft`) and require explicit human approval before calling `send_email`, `reply_email`, or `forward_email`.
 - **Does Gmail Command Center work before I connect `gmail-mcp-server`?** Yes. Every workflow supports Standalone Mode (pasted emails, threads, domains, or CSV exports) plus live Agensi enrichment, and `gmail-setup-doctor` guides full local Gmail MCP setup in under 3 minutes.

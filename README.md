@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/gmail-mcp-server"><img src="https://img.shields.io/npm/v/gmail-mcp-server?color=%2300d4aa&style=flat-square" alt="npm version" /></a>
+  <a href="https://www.npmjs.com/package/@sar333/gmail-mcp-server"><img src="https://img.shields.io/npm/v/@sar333/gmail-mcp-server?color=%2300d4aa&style=flat-square" alt="npm version" /></a>
   <a href="https://github.com/neutral-Stage/gmail-mcp-server/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/neutral-Stage/gmail-mcp-server/ci.yml?branch=main&style=flat-square&label=CI" alt="CI Status" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="MIT License" /></a>
   <a href="https://nodejs.org"><img src="https://img.shields.io/badge/node-%3E%3D18-brightgreen?style=flat-square" alt="Node.js >= 18" /></a>
@@ -59,14 +59,14 @@ npx skills add neutral-Stage/gmail-mcp-server
 
 ```bash
 # One-command interactive setup — detects OS, configures your AI client, runs local OAuth
-npx gmail-mcp-server setup
+npx @sar333/gmail-mcp-server setup
 ```
 
 The wizard will:
 1. Verify your Google Cloud Desktop OAuth `credentials.json`
 2. Configure Claude Desktop, Claude Code, Cursor, Windsurf, or print JSON for any MCP client
 3. Run the local OAuth2 consent flow (`~/.gmail-mcp/token.json`)
-4. Validate setup health via `npx gmail-mcp-server doctor`
+4. Validate setup health via `npx @sar333/gmail-mcp-server doctor`
 
 ---
 
@@ -78,7 +78,7 @@ The wizard will:
 | **OAuth safety scope** | Often full mailbox/admin | Read-only or broad | **`gmail.modify` only (no permanent delete)** |
 | **Agent-ready bulk actions** | Manual rules | Single-message only | **Dry-run `advanced_filter` + 1,000-msg `batch_modify_emails`** |
 | **CRM & contact extraction** | Paid add-on | Not included | **Built-in `extract_addresses` & `get_frequent_contacts`** |
-| **Client setup** | Manual JSON paths | Manual | **One-command `npx gmail-mcp-server setup` + `doctor`** |
+| **Client setup** | Manual JSON paths | Manual | **One-command `npx @sar333/gmail-mcp-server setup` + `doctor`** |
 | **Live enrichment & verification** | Separate API keys | None | **Native pairing with Agensi.io Gmail Command Center** |
 
 ---
@@ -120,7 +120,7 @@ The wizard will:
 4. **Add Test Users (important):** Under **Test users** (or Audience) → **+ ADD USERS** → add your Gmail address → **Save**.
 5. Go to **Credentials → + CREATE CREDENTIALS → OAuth client ID → Application type: Desktop app**.
 6. Download the JSON file and store it privately at `~/.gmail-mcp/credentials.json` (never inside a Git repo).
-7. Run `GMAIL_CREDENTIALS_PATH="$HOME/.gmail-mcp/credentials.json" npx -y gmail-mcp-server setup`.
+7. Run `GMAIL_CREDENTIALS_PATH="$HOME/.gmail-mcp/credentials.json" npx -y @sar333/gmail-mcp-server setup`.
 
 ---
 
@@ -133,7 +133,7 @@ The wizard will:
   "mcpServers": {
     "gmail": {
       "command": "npx",
-      "args": ["-y", "gmail-mcp-server"],
+      "args": ["-y", "@sar333/gmail-mcp-server"],
       "env": {
         "GMAIL_CREDENTIALS_PATH": "/ABSOLUTE/PATH/TO/credentials.json"
       }
@@ -147,8 +147,8 @@ The wizard will:
 | **Claude Desktop (macOS)** | `~/Library/Application Support/Claude/claude_desktop_config.json` |
 | **Claude Desktop (Windows)** | `%APPDATA%\Claude\claude_desktop_config.json` |
 | **Claude Desktop (Linux)** | `~/.config/claude/claude_desktop_config.json` |
-| **Claude Code (CLI)** | `claude mcp add gmail -e GMAIL_CREDENTIALS_PATH="$HOME/.gmail-mcp/credentials.json" -- npx -y gmail-mcp-server` |
-| **OpenAI Codex CLI** | `codex mcp add gmail --env GMAIL_CREDENTIALS_PATH="$HOME/.gmail-mcp/credentials.json" -- npx -y gmail-mcp-server` |
+| **Claude Code (CLI)** | `claude mcp add gmail -e GMAIL_CREDENTIALS_PATH="$HOME/.gmail-mcp/credentials.json" -- npx -y @sar333/gmail-mcp-server` |
+| **OpenAI Codex CLI** | `codex mcp add gmail --env GMAIL_CREDENTIALS_PATH="$HOME/.gmail-mcp/credentials.json" -- npx -y @sar333/gmail-mcp-server` |
 | **Cursor** | `.cursor/mcp.json` |
 | **Windsurf** | `~/.codeium/windsurf/mcp_config.json` |
 | **VS Code (GitHub Copilot)** | `.vscode/mcp.json` (use `"servers"` key with `"type": "stdio"`) |
@@ -160,18 +160,18 @@ The wizard will:
 ## 🛠️ CLI Commands & Troubleshooting
 
 ```bash
-npx gmail-mcp-server setup      # Interactive setup wizard
-npx gmail-mcp-server auth       # Run local OAuth2 consent flow
-npx gmail-mcp-server serve      # Start MCP server over stdio (default)
-npx gmail-mcp-server doctor     # Diagnose Node, credentials, token, and SDK health
-npx gmail-mcp-server --help     # Show CLI help
-npx gmail-mcp-server --version  # Print version
+npx @sar333/gmail-mcp-server setup      # Interactive setup wizard
+npx @sar333/gmail-mcp-server auth       # Run local OAuth2 consent flow
+npx @sar333/gmail-mcp-server serve      # Start MCP server over stdio (default)
+npx @sar333/gmail-mcp-server doctor     # Diagnose Node, credentials, token, and SDK health
+npx @sar333/gmail-mcp-server --help     # Show CLI help
+npx @sar333/gmail-mcp-server --version  # Print version
 ```
 
-- **Run `npx gmail-mcp-server doctor`** first for instant diagnostics.
+- **Run `npx @sar333/gmail-mcp-server doctor`** first for instant diagnostics.
 - **Error 403 `access_denied`**: Add your Gmail address under **Test users** in Google Cloud Console → OAuth consent screen.
 - **Missing `credentials.json`**: Always pass an absolute path via `env.GMAIL_CREDENTIALS_PATH`.
-- **`invalid_grant` / expired token**: Re-run `npx gmail-mcp-server auth` to refresh `~/.gmail-mcp/token.json`.
+- **`invalid_grant` / expired token**: Re-run `npx @sar333/gmail-mcp-server auth` to refresh `~/.gmail-mcp/token.json`.
 - **Port 3000 busy**: Temporarily stop any local app bound to port `3000` while running `auth`.
 
 ---
@@ -179,7 +179,7 @@ npx gmail-mcp-server --version  # Print version
 ## ❓ Frequently Asked Questions
 
 ### How do I connect Gmail to Claude Desktop, Claude Code, Cursor, or Codex CLI?
-Install Node.js 18+, download a Desktop OAuth `credentials.json` from Google Cloud Console with the Gmail API enabled (adding yourself as a Test User), and run `npx gmail-mcp-server setup`.
+Install Node.js 18+, download a Desktop OAuth `credentials.json` from Google Cloud Console with the Gmail API enabled (adding yourself as a Test User), and run `npx @sar333/gmail-mcp-server setup`.
 
 ### Is `gmail-mcp-server` safe and private?
 Yes. It executes 100% locally with zero third-party proxy servers or telemetry, stores auto-refreshing tokens in `~/.gmail-mcp/token.json`, and restricts OAuth to `gmail.modify` (permanent deletion and admin APIs are never requested). See [SECURITY.md](SECURITY.md).

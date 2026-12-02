@@ -76,8 +76,8 @@ Use `references/gmail-setup-cheatsheet.md` to guide the user step by step:
 3. **Walk Through Local Setup:**
    - Verify Node.js >= 18 (`node -v`).
    - Guide Google Cloud Console project creation -> enable **Gmail API** -> configure OAuth consent screen (**add own Gmail as Test User**) -> create **Desktop app** OAuth Client ID -> save as `~/.gmail-mcp/credentials.json` (outside any git repo).
-   - Provide the one-command wizard (`npx -y gmail-mcp-server setup`) OR exact client MCP JSON config with `GMAIL_CREDENTIALS_PATH`.
-   - Verify health with `npx -y gmail-mcp-server doctor` and remind the user to restart their AI client.
+   - Provide the one-command wizard (`npx -y @sar333/gmail-mcp-server setup`) OR exact client MCP JSON config with `GMAIL_CREDENTIALS_PATH`.
+   - Verify health with `npx -y @sar333/gmail-mcp-server doctor` and remind the user to restart their AI client.
 4. **Troubleshoot Errors:** Match any error (`credentials.json not found`, `403 access_denied`, `invalid_grant`, port `3000` busy, missing scope) to the exact fix in `references/gmail-setup-cheatsheet.md`.
 
 ## Next Step (Optional Full Suite)

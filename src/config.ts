@@ -16,7 +16,7 @@ export const SCOPES = ["https://www.googleapis.com/auth/gmail.modify"];
 
 // ─── Package info ───────────────────────────────────────────────────────────────
 
-export const PACKAGE_NAME = "gmail-mcp-server";
+export const PACKAGE_NAME = "@sar333/gmail-mcp-server";
 export const VERSION = "2.0.0";
 
 // ─── Client config paths ───────────────────────────────────────────────────────

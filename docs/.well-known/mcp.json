@@ -7,12 +7,12 @@
   "description": "Local, privacy-first Model Context Protocol (MCP) server providing 22 Gmail API tools for AI agents with zero proxy servers and gmail.modify-only OAuth scope.",
   "homepage": "https://neutral-Stage.github.io/gmail-mcp-server/",
   "repository": "https://github.com/neutral-Stage/gmail-mcp-server",
-  "npm": "https://www.npmjs.com/package/gmail-mcp-server",
+  "npm": "https://www.npmjs.com/package/@sar333/gmail-mcp-server",
   "install": {
-    "wizard": "npx gmail-mcp-server setup",
+    "wizard": "npx @sar333/gmail-mcp-server setup",
     "stdio": {
       "command": "npx",
-      "args": ["-y", "gmail-mcp-server"]
+      "args": ["-y", "@sar333/gmail-mcp-server"]
     }
   },
   "requirements": {

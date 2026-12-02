@@ -16,6 +16,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - **Community & Trust Standards:** Added `SECURITY.md`, `CODE_OF_CONDUCT.md`, `CHANGELOG.md`, and `.github/PULL_REQUEST_TEMPLATE.md`.
 
 ### Fixed
+- Renamed npm package from unscoped `gmail-mcp-server` to scoped `@sar333/gmail-mcp-server` (`publishConfig.access: "public"`) across CLI, setup wizard, MCP manifests, skills, and docs to avoid npm name collision.
 - Updated outdated repository URL in `src/cli.ts` `--help` output to `https://github.com/neutral-Stage/gmail-mcp-server`.
 - Corrected tool count across README and documentation from 20 to 22 (explicitly listing `extract_addresses` and `format_emails`).
 
@@ -23,6 +24,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Added
 - Modular TypeScript architecture across `src/tools/` (22 MCP tools with Zod schema validation).
-- Interactive CLI wizard (`npx gmail-mcp-server setup`), local OAuth flow (`auth`), and diagnostic checks (`doctor`).
+- Interactive CLI wizard (`npx @sar333/gmail-mcp-server setup`), local OAuth flow (`auth`), and diagnostic checks (`doctor`).
 - Dry-run-first `advanced_filter`, 1,000-message `batch_modify_emails`, `extract_addresses`, `format_emails`, and `get_frequent_contacts`.
 - GitHub Pages landing page (`docs/`) and automated GitHub Actions CI.

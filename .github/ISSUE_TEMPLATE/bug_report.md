@@ -23,7 +23,7 @@ What actually happened. Include error messages if any.
 ## Environment
 - **OS**: macOS / Windows / Linux
 - **Node.js version**: (run `node -v`)
-- **Package version**: (run `npx gmail-mcp-server --version`)
+- **Package version**: (run `npx @sar333/gmail-mcp-server --version`)
 - **Client**: Claude Desktop / Claude Code / Cursor / Other
 
 ## Additional Context

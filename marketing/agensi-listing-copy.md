@@ -115,7 +115,7 @@ No Apollo, Hunter, ZeroBounce, BounceBan, or SERP API accounts required.
    - Flags binding financial/legal commitments and unfilled placeholders before staging or sending.
 
 5. **`gmail-setup-doctor` — 3-Minute Local Gmail MCP Setup & OAuth Diagnostics**
-   - Walks you through connecting the free MIT-licensed `gmail-mcp-server` (`npx gmail-mcp-server setup`) across Claude Desktop, Claude Code, Cursor, Windsurf, Codex CLI, and Gemini CLI, with an instant troubleshooting matrix for OAuth and credentials.
+   - Walks you through connecting the free MIT-licensed `gmail-mcp-server` (`npx @sar333/gmail-mcp-server setup`) across Claude Desktop, Claude Code, Cursor, Windsurf, Codex CLI, and Gemini CLI, with an instant troubleshooting matrix for OAuth and credentials.
 
 ---
 
@@ -157,7 +157,7 @@ No Apollo, Hunter, ZeroBounce, BounceBan, or SERP API accounts required.
 - **Never auto-sends cold outreach or sensitive replies.** Outbound outreach defaults to Gmail Drafts (`create_draft`); sending always requires explicit human confirmation.
 - **Does not bypass Google Workspace/Gmail daily sending limits** or act as a high-volume mass email blaster (capped cleanly at 50 prospects per outreach run for deliverability and quality).
 - **Does not pull personal consumer emails or phone numbers** for B2B cold outreach.
-- **Local `gmail-mcp-server` is a separate free open-source install** (`npx gmail-mcp-server setup`); Agensi does not host your Gmail OAuth token, keeping your inbox 100% local and private.
+- **Local `gmail-mcp-server` is a separate free open-source install** (`npx @sar333/gmail-mcp-server setup`); Agensi does not host your Gmail OAuth token, keeping your inbox 100% local and private.
 ```
 
 ---
@@ -251,7 +251,7 @@ When you upload `dist-skill/gmail-command-center.zip`, Agensi will auto-detect t
 
 ## 13. Known Limitations (Copy into Limitations Field)
 
-- Live Gmail actions (reading inbox, applying labels, staging drafts) require installing the free local `gmail-mcp-server` companion (`npx gmail-mcp-server setup`); Standalone Mode works without it on pasted content, domains, and CSVs.
+- Live Gmail actions (reading inbox, applying labels, staging drafts) require installing the free local `gmail-mcp-server` companion (`npx @sar333/gmail-mcp-server setup`); Standalone Mode works without it on pasted content, domains, and CSVs.
 - Automatic sending is disabled by default; cold outreach stages as Gmail Drafts and replies require explicit user confirmation before sending.
 - Cold outreach runs are capped at 50 prospects per run to preserve research quality and protect Gmail sender deliverability.
 - Work-email lookups target B2B professional roles only and do not retrieve personal consumer addresses or mobile phone numbers.

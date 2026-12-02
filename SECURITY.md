@@ -18,7 +18,7 @@ Never commit `credentials.json`, `token.json`, `.env`, or `*.pem` files to Git. 
 | Version | Supported |
 |---|---|
 | `2.x` | Yes |
-| `< 2.0` | No (please upgrade via `npx gmail-mcp-server@latest`) |
+| `< 2.0` | No (please upgrade via `npx @sar333/gmail-mcp-server@latest`) |
 
 ## Reporting a Vulnerability
 
