@@ -17,7 +17,8 @@
   <a href="https://nodejs.org"><img src="https://img.shields.io/badge/node-%3E%3D18-brightgreen?style=flat-square" alt="Node.js >= 18" /></a>
   <a href="server.json"><img src="https://img.shields.io/badge/MCP_Registry-22_tools-purple?style=flat-square" alt="Official MCP Registry Compatible" /></a>
   <a href="https://www.agensi.io/skills/gmail-command-center"><img src="https://img.shields.io/badge/Agensi.io-5--Skill_Pack-00d4aa?style=flat-square" alt="Gmail Command Center on Agensi.io" /></a>
-  <a href="https://skills.sh"><img src="https://img.shields.io/badge/skills.sh-Free_Privacy_Shield-3b82f6?style=flat-square" alt="Install free Gmail Privacy Shield via npx skills add" /></a>
+  <a href="https://skills.sh/neutral-stage/gmail-mcp-server/gmail-privacy-shield"><img src="https://img.shields.io/badge/skills.sh-Free_Privacy_Shield-3b82f6?style=flat-square" alt="Install free Gmail Privacy Shield via npx skills add" /></a>
+  <a href="https://glama.ai/mcp/servers/neutral-Stage/gmail-mcp-server"><img src="https://glama.ai/mcp/servers/neutral-Stage/gmail-mcp-server/badges/score.svg" alt="Glama MCP Server Quality Score" /></a>
 </p>
 
 <p align="center">
@@ -198,8 +199,17 @@ This repository publishes standard discovery manifests so MCP registries, coding
 - [`glama.json`](glama.json) — Glama.ai MCP directory ownership manifest
 - [`llms.txt`](llms.txt) & [`llms-full.txt`](llms-full.txt) — Concise and complete LLM-readable documentation indexes
 - [`docs/.well-known/mcp.json`](docs/.well-known/mcp.json) — Machine-readable 22-tool server discovery card
+- [`docs/.well-known/skills/index.json`](docs/.well-known/skills/index.json) — RFC 8615 Agent Skills discovery index
 - [`CITATION.cff`](CITATION.cff) — Structured software citation metadata
 - [`SECURITY.md`](SECURITY.md) · [`CHANGELOG.md`](CHANGELOG.md) · [`CONTRIBUTING.md`](CONTRIBUTING.md) · [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md)
+
+### Glama MCP Server Listing
+
+[![Gmail MCP Server on Glama](https://glama.ai/mcp/servers/neutral-Stage/gmail-mcp-server/badge)](https://glama.ai/mcp/servers/neutral-Stage/gmail-mcp-server)
+
+Visit the [Glama.ai MCP Server listing for `neutral-Stage/gmail-mcp-server`](https://glama.ai/mcp/servers/neutral-Stage/gmail-mcp-server) to:
+- browse all 22 Gmail tools and check the live server quality & security score
+- test the server online before installing using [MCP Inspector](https://glama.ai/mcp/inspector)
 
 ---
 
