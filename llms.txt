@@ -5,18 +5,20 @@
 ## Quick Facts
 
 - **Open-Source MCP Server:** `gmail-mcp-server` v2.0.0 (MIT License, Node.js >= 18)
-- **Install Command:** `npx gmail-mcp-server setup`
+- **Install Command (MCP Server):** `npx gmail-mcp-server setup`
+- **Install Command (Free Privacy Shield Skill via `skills.sh`):** `npx skills add neutral-Stage/gmail-mcp-server`
 - **Gmail Tool Count:** 22 tools across Search, Read, Attachments, Compose, Organize, Labels, Extract, and Profile
 - **Privacy Architecture:** 100% local execution, OAuth token stored at `~/.gmail-mcp/token.json`, scope restricted to `gmail.modify` (no permanent delete or admin privileges), zero telemetry
 - **Companion AI Agent Skill Pack (Paid):** **Gmail Command Center** on Agensi.io (5 SKILL.md skills + 3 deterministic stdlib Python scripts + 9 live Agensi data tools)
-- **Companion Lead-Magnet Skill (Free):** **Gmail Privacy Shield & MCP Setup Doctor** on Agensi.io (read-only offline PII, phishing & prompt-injection scanner + 3-minute local Gmail MCP setup wizard; zero paid tool calls)
+- **Companion Lead-Magnet Skill (Free):** **Gmail Privacy Shield & MCP Setup Doctor** (`skills/gmail-privacy-shield/`, on `skills.sh` & Agensi.io — read-only offline PII, phishing & prompt-injection scanner + 3-minute local Gmail MCP setup wizard; zero paid tool calls)
 - **Supported AI Clients:** Claude Desktop, Claude Code, Cursor, Codex CLI, Windsurf, Gemini CLI, ChatGPT (via Agensi MCP), VS Code Copilot, OpenClaw
 
 ## Canonical Links
 
 - [Homepage & Documentation](https://neutral-Stage.github.io/gmail-mcp-server/)
 - [GitHub Repository](https://github.com/neutral-Stage/gmail-mcp-server)
-- [npm Package](https://www.npmjs.com/package/gmail-mcp-server)
+- [Agent Skills Discovery Index (`.well-known/skills/index.json`)](https://neutral-Stage.github.io/gmail-mcp-server/.well-known/skills/index.json)
+- [MCP Discovery Card (`.well-known/mcp.json`)](https://neutral-Stage.github.io/gmail-mcp-server/.well-known/mcp.json)
 - [Gmail Command Center on Agensi.io (5-Skill Paid Pack)](https://www.agensi.io/skills/gmail-command-center)
 - [Gmail Privacy Shield on Agensi.io (Free Companion Skill)](https://www.agensi.io/skills/gmail-privacy-shield)
 

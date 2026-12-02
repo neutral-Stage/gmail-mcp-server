@@ -1,0 +1,13 @@
+{
+  "skills": [
+    {
+      "name": "gmail-privacy-shield",
+      "description": "Free metadata-first Gmail privacy audit, phishing and prompt-injection scanner, and 3-minute local gmail-mcp-server setup doctor for Claude Desktop, Claude Code, Cursor, Codex CLI, Windsurf, and Gemini CLI. Use when the user asks to check emails for phishing or prompt injections, audit Gmail safely without exposing OTPs or bank alerts, or connect and troubleshoot gmail-mcp-server.",
+      "files": [
+        "SKILL.md",
+        "references/gmail-setup-cheatsheet.md",
+        "scripts/privacy_gate.py"
+      ]
+    }
+  ]
+}
