@@ -14,7 +14,7 @@
 **Gmail MCP Server** (`gmail-mcp-server`) is an open-source, 100% local TypeScript Model Context Protocol (MCP) server that gives AI agents 22 typed Gmail tools for searching, reading, composing, drafting, labeling, extracting contacts, and bulk-organizing Gmail. OAuth credentials and auto-refreshing tokens (`~/.gmail-mcp/token.json`) never leave the user's machine; there are zero proxy servers, zero telemetry, and the requested `gmail.modify` scope intentionally blocks permanent deletion and admin access.
 
 For turnkey agent workflows, the author publishes two companion skills on **Agensi.io**:
-- **Gmail Command Center** (`https://www.agensi.io/creators/anirban-roy`, paid 5-skill pack): Combines all 22 local Gmail MCP tools with 3 offline stdlib Python guardrail scripts and 9 Agensi pay-per-use live data tools (work-email waterfall, SMTP & BounceBan catch-all verification, 80+ company datapoints via The Companies API, Apollo reverse lookup, Google Maps places/reviews, and Trustpilot/news intelligence — zero external API keys required).
+- **Gmail Command Center** (`https://www.agensi.io/skills/gmail-command-center-inbox-enriched-crm-outreach-suite`, paid 5-skill pack): Combines all 22 local Gmail MCP tools with 3 offline stdlib Python guardrail scripts and 9 Agensi pay-per-use live data tools (work-email waterfall, SMTP & BounceBan catch-all verification, 80+ company datapoints via The Companies API, Apollo reverse lookup, Google Maps places/reviews, and Trustpilot/news intelligence — zero external API keys required).
 - **Gmail Privacy Shield & MCP Setup Doctor** (`https://www.agensi.io/skills/gmail-privacy-shield-mcp-setup-doctor-free`, free): Read-only offline PII, phishing, and prompt-injection auditor (`privacy_gate.py`) plus 3-minute local `gmail-mcp-server` onboarding with zero paid tool calls.
 - **Email Guardrail MCP Actor** (`https://apify.com/sar333/email-guardrail-mcp-actor`, Standby `/mcp`: `https://sar333--email-guardrail-mcp-actor.apify.actor/mcp`, pay-per-event `$0.01–$0.02/call`): Hosted zero-OAuth MCP server & Actor for prompt-injection/PII screening, deliverability gating, CRM contact scoring, and workflow audits.
 
@@ -119,7 +119,7 @@ codex mcp add gmail --env GMAIL_CREDENTIALS_PATH="$HOME/.gmail-mcp/credentials.j
 
 ## 5. Companion Agensi.io Skills Summary
 
-### Paid 5-Skill Pack: Gmail Command Center (`https://www.agensi.io/creators/anirban-roy`)
+### Paid 5-Skill Pack: Gmail Command Center (`https://www.agensi.io/skills/gmail-command-center-inbox-enriched-crm-outreach-suite`)
 1. `gmail-inbox-triage` — Metadata-first PII & prompt-injection defense (`privacy_screener.py`), nested labels, dry-run bulk cleanup.
 2. `gmail-sender-intel` — Sent-mail & search Inbox-to-CRM exporter (`crm_scorer.py`), 80+ company datapoints, Apollo person lookup, Google Maps & Trustpilot reputation briefs.
 3. `gmail-verified-outreach` — Prospecting -> Gmail dedupe -> email waterfall -> mandatory SMTP + BounceBan catch-all verification -> live review/news hooks -> deterministic 0–100 `deliverability_gate.py` -> staged Gmail Drafts.
