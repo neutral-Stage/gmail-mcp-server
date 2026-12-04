@@ -16,6 +16,8 @@
 ## Canonical Links
 
 - [Homepage & Documentation](https://neutral-Stage.github.io/gmail-mcp-server/)
+- [Gmail Prompt-Injection Shield & PII Filter Guide](https://neutral-Stage.github.io/gmail-mcp-server/gmail-prompt-injection-shield.html)
+- [Verified Cold Outreach & CRM Enrichment Guide](https://neutral-Stage.github.io/gmail-mcp-server/gmail-cold-outreach-mcp.html)
 - [GitHub Repository](https://github.com/neutral-Stage/gmail-mcp-server)
 - [Agent Skills Discovery Index (`.well-known/skills/index.json`)](https://neutral-Stage.github.io/gmail-mcp-server/.well-known/skills/index.json)
 - [MCP Discovery Card (`.well-known/mcp.json`)](https://neutral-Stage.github.io/gmail-mcp-server/.well-known/mcp.json)
