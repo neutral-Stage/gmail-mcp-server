@@ -14,6 +14,8 @@
 ## Core Documentation & Packages
 
 - [Homepage & Interactive Setup Guide](https://neutral-Stage.github.io/gmail-mcp-server/)
+- [Gmail Prompt-Injection Shield & PII Filter Guide](https://neutral-Stage.github.io/gmail-mcp-server/gmail-prompt-injection-shield.html)
+- [Verified Cold Outreach & CRM Enrichment Guide](https://neutral-Stage.github.io/gmail-mcp-server/gmail-cold-outreach-mcp.html)
 - [GitHub Repository](https://github.com/neutral-Stage/gmail-mcp-server)
 - [Free Agent Skill (`skills/gmail-privacy-shield/SKILL.md`)](https://github.com/neutral-Stage/gmail-mcp-server/blob/main/skills/gmail-privacy-shield/SKILL.md)
 - [Security Policy (`SECURITY.md`)](https://github.com/neutral-Stage/gmail-mcp-server/blob/main/SECURITY.md)

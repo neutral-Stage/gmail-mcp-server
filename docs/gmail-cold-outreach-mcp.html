@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verified Cold Outreach &amp; CRM Enrichment with Gmail MCP + Agensi.io</title>
+  <meta name="description"
+    content="Turn Claude, Cursor, or Codex into a zero-bounce AI SDR inside your own Gmail. Waterfall work-email discovery, mandatory SMTP + catch-all verification, 80+ company datapoints, and a 0-100 deliverability gate without Apollo or ZeroBounce subscriptions.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://neutral-Stage.github.io/gmail-mcp-server/gmail-cold-outreach-mcp.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Verified Cold Outreach &amp; CRM Enrichment with Gmail MCP + Agensi.io">
+  <meta property="og:description"
+    content="6-step zero-bounce pipeline: ICP search, waterfall email finding, SMTP + catch-all verification, live Google/Trustpilot hooks, 0-100 deliverability gate, and draft-first Gmail staging.">
+  <meta property="og:url" content="https://neutral-Stage.github.io/gmail-mcp-server/gmail-cold-outreach-mcp.html">
+  <meta property="og:image" content="https://neutral-Stage.github.io/gmail-mcp-server/assets/og-banner.jpg">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Verified Cold Outreach &amp; CRM Enrichment with Gmail MCP + Agensi.io">
+  <meta name="twitter:description"
+    content="Replace $150+/mo Apollo + Hunter + ZeroBounce seats with Gmail Command Center ($8.49 launch deal) + 22 local Gmail MCP tools.">
+  <meta name="twitter:image" content="https://neutral-Stage.github.io/gmail-mcp-server/assets/og-banner.jpg">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "HowTo",
+        "name": "How to Run Zero-Bounce Verified Cold Outreach from Gmail MCP",
+        "description": "Use local @sar333/gmail-mcp-server paired with the Gmail Command Center skill pack on Agensi.io to find, verify, personalize, gate, and draft cold outreach directly in Gmail.",
+        "totalTime": "PT5M",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Target ICP Accounts & Existing Warm Contacts",
+            "text": "Start from a domain/ICP list in Standalone Mode or pull real relationships from your sent history via extract_addresses and get_frequent_contacts."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Waterfall Work-Email Discovery",
+            "text": "Run agensi:people.email.find first and fall back to hunter.people.email.find on misses using Agensi managed keys — no separate subscriptions needed."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Mandatory SMTP & Catch-All Verification",
+            "text": "Verify every candidate address through orbisearch.people.email.verify and BounceBan to filter invalid and risky catch-all domains before writing drafts."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 4,
+            "name": "Pull Live Company, Google Maps & Trustpilot Hooks",
+            "text": "Enrich prospects with 80+ company datapoints (The Companies API), Apollo person profiles, and real Google Maps or Trustpilot customer review evidence."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 5,
+            "name": "Pass Deterministic 0-100 Deliverability Gate",
+            "text": "Score every draft (SEND_READY, REVISE, or HOLD) to catch unfilled {{placeholders}}, spam triggers, deceptive Re:/Fwd: prefixes, AI slop, and accidental pricing/legal commitments."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 6,
+            "name": "Stage Human-Reviewed Drafts in Gmail",
+            "text": "Save approved outreach safely into Gmail via create_draft in local @sar333/gmail-mcp-server — nothing is ever auto-sent without your final approval."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can AI agents send cold outreach from Gmail without bouncing or needing Apollo and ZeroBounce keys?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Pairing @sar333/gmail-mcp-server (22 local Gmail tools) with Gmail Command Center on Agensi.io runs work-email waterfalls, mandatory SMTP + catch-all verification, 80+ company datapoints, and a deterministic SEND_READY/REVISE/HOLD deliverability gate before saving human-reviewed drafts in Gmail — all without external SaaS API keys."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will Gmail Command Center auto-send cold emails without my review?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Never. Both gmail-verified-outreach and gmail-reply-copilot default strictly to create_draft after passing the deliverability gate, requiring explicit human confirmation before send_email or reply_email can run."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use the deliverability gate and CRM contact scorer in n8n, Make, or Zapier?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Point any workflow tool or MCP client at https://sar333--email-guardrail-mcp-actor.apify.actor/mcp to run check_email_deliverability ($0.01/batch), score_crm_contacts ($0.015/list), or audit_email_workflow ($0.02) without sharing mailbox OAuth credentials."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does the $8.49 Gmail Command Center launch deal include?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You get all 5 open-standard SKILL.md workflows (gmail-inbox-triage, gmail-sender-intel, gmail-verified-outreach, gmail-reply-copilot, gmail-setup-doctor), 3 deterministic offline Python guardrail scripts, and 9 pre-wired live Agensi enrichment and verification tools at 15% off $9.99."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- ══════════════════ NAV ══════════════════ -->
+  <nav class="nav" id="nav" aria-label="Primary navigation">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">📧 Gmail MCP</a>
+      <div class="nav-links">
+        <a href="#pipeline">6-Step Pipeline</a>
+        <a href="#compare">SaaS Savings</a>
+        <a href="#apify-mcp">Apify /mcp</a>
+        <a href="gmail-prompt-injection-shield.html">Privacy Shield</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://github.com/neutral-Stage/gmail-mcp-server" target="_blank" rel="noopener" class="nav-github">
+          ⭐ Star on GitHub
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ══════════════════ HERO ══════════════════ -->
+  <header class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <div class="hero-badge">Zero Extra API Keys · Draft-First Safety · 15% Off Launch Deal ($8.49)</div>
+      <h1>Verified Cold Outreach Inside <span class="gradient-text">Local Gmail MCP</span></h1>
+      <p class="hero-subtitle">Turn Claude, Cursor, Codex, and OpenClaw into a zero-bounce AI SDR — combining
+        waterfall email finding, mandatory SMTP + catch-all verification, 80+ company datapoints, and live Google/Trustpilot
+        review hooks before saving drafts in your own Gmail.</p>
+
+      <div class="hero-actions">
+        <a href="https://www.agensi.io/r/ANIRBANROY?to=/skills/gmail-command-center-inbox-enriched-crm-outreach-suite&utm_source=seo_outreach"
+          target="_blank" rel="noopener" class="btn btn-accent">
+          Get Gmail Command Center — $8.49 Deal →
+        </a>
+        <a href="https://www.agensi.io/r/ANIRBANROY?to=/skills/gmail-privacy-shield-mcp-setup-doctor-free&utm_source=seo_outreach"
+          target="_blank" rel="noopener" class="btn btn-primary">
+          Try Free Privacy Shield First
+        </a>
+        <a href="https://apify.com/sar333/email-guardrail-mcp-actor" target="_blank" rel="noopener"
+          class="btn btn-secondary">
+          Hosted Apify Deliverability /mcp
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ══════════════════ AEO QUICK ANSWER ══════════════════ -->
+  <section class="quick-answer-section">
+    <div class="container">
+      <div class="quick-answer-card">
+        <div class="qa-pill">Zero-Bounce Architecture</div>
+        <h2>How do AI agents run personalized Gmail outreach without burning domain reputation?</h2>
+        <p><strong>Gmail Command Center</strong> + <strong><code>@sar333/gmail-mcp-server</code></strong> connects
+          Agensi's waterfall email finder, mandatory SMTP + catch-all verification, live company &amp; review intelligence,
+          and a deterministic <code>SEND_READY / REVISE / HOLD</code> deliverability gate directly to Gmail
+          <code>create_draft</code> — keeping OAuth tokens on your machine with zero monthly SaaS seats.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ DEMO GIF ══════════════════ -->
+  <section class="agensi-section" id="demo">
+    <div class="container">
+      <div class="agensi-header">
+        <div class="hero-badge">Deterministic Outbound Gate · Placeholder &amp; Spam Blocker</div>
+        <h2 class="section-title">Catch bad drafts before they ever touch Gmail</h2>
+        <p class="section-subtitle">See the deterministic deliverability gate hold unfilled placeholders and score
+          clean verified outreach as <code>SEND_READY</code>.</p>
+      </div>
+      <div class="agensi-banner-wrap">
+        <img src="assets/demo-guardrails.gif"
+          alt="Live demo of Gmail Command Center privacy shield and deliverability gate scoring outreach drafts"
+          class="agensi-banner">
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ 6-STEP PIPELINE ══════════════════ -->
+  <section class="setup-section" id="pipeline">
+    <div class="container">
+      <h2 class="section-title">The 6-step zero-bounce outreach pipeline</h2>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <h3>Target ICP Accounts or Warm Sent Contacts</h3>
+            <p>Pull real relationship signals from sent history with <code>get_frequent_contacts</code> and
+              <code>extract_addresses</code>, or feed target domains and CSVs directly in Standalone Mode.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <h3>Waterfall Work-Email Discovery (Managed Agensi Keys)</h3>
+            <p>Queries <code>agensi:people.email.find</code> first and falls back to <code>hunter.people.email.find</code>
+              on misses — charged pay-per-hit only on successful finds with zero external API subscriptions.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <h3>Mandatory SMTP &amp; Catch-All Verification</h3>
+            <p>Validates every recipient via <code>orbisearch.people.email.verify</code> and BounceBan before any
+              draft is written, stopping invalid addresses and risky catch-all domains from causing hard bounces.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">4</div>
+          <div class="step-content">
+            <h3>80+ Company Datapoints &amp; Live Review Hooks</h3>
+            <p>Grounds personalization in verified facts — The Companies API attributes, Apollo profiles, Google Maps
+              feedback, and Trustpilot reviews — eliminating hallucinated "Congrats on your funding" openers.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">5</div>
+          <div class="step-content">
+            <h3>Deterministic 0–100 Deliverability Gate</h3>
+            <p>Scores every draft as <code>SEND_READY</code>, <code>REVISE</code>, or <code>HOLD</code> while blocking
+              unfilled <code>{{placeholders}}</code>, deceptive <code>Re:/Fwd:</code> prefixes, spam triggers, AI slop,
+              and unauthorized commitments.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">6</div>
+          <div class="step-content">
+            <h3>Human-Reviewed Drafts in Your Local Gmail</h3>
+            <p>Writes clean outreach to <code>create_draft</code> via <code>@sar333/gmail-mcp-server</code> (plus
+              Follow-Up Radar inside <code>gmail-reply-copilot</code>). Nothing auto-sends without explicit human sign-off.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ COMPARISON TABLE ══════════════════ -->
+  <section class="compare-section" id="compare">
+    <div class="container">
+      <h2 class="section-title">Replace $150–$400+/mo in fragmented outreach tools</h2>
+      <p class="section-subtitle">One $8.49 launch-deal skill pack + pay-per-hit Agensi data tools + free local Gmail MCP.</p>
+
+      <div class="table-scroll">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Workflow Step</th>
+              <th>Fragmented SaaS Stack<br><small>(Apollo + Hunter + BounceBan + Sequencer)</small></th>
+              <th>Generic ChatGPT Prompts</th>
+              <th class="highlight-col">Gmail MCP + Command Center ($8.49)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Email finding &amp; waterfall fallback</td>
+              <td>2–3 monthly seat subscriptions</td>
+              <td>Guesses <code>first@domain</code></td>
+              <td class="highlight-col"><strong>Built-in Agensi + Hunter waterfall</strong></td>
+            </tr>
+            <tr>
+              <td>SMTP &amp; catch-all bounce defense</td>
+              <td>Separate verification credits</td>
+              <td>None — risks sender domain burn</td>
+              <td class="highlight-col"><strong>Mandatory Orbisearch + BounceBan gate</strong></td>
+            </tr>
+            <tr>
+              <td>Company &amp; review personalization</td>
+              <td>Manual tab switching &amp; scraping</td>
+              <td>Hallucinates company milestones</td>
+              <td class="highlight-col"><strong>80+ datapoints, Google Maps &amp; Trustpilot</strong></td>
+            </tr>
+            <tr>
+              <td>Pre-send placeholder &amp; spam audit</td>
+              <td>Manual eye check</td>
+              <td>Inconsistent prompt reminders</td>
+              <td class="highlight-col"><strong>Deterministic <code>SEND_READY/REVISE/HOLD</code></strong></td>
+            </tr>
+            <tr>
+              <td>Inbox draft staging &amp; Follow-Up Radar</td>
+              <td>Cloud OAuth proxy required</td>
+              <td>Copy-paste per email</td>
+              <td class="highlight-col"><strong>Direct local <code>create_draft</code> in Gmail</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ APIFY MCP + UPGRADE BAR ══════════════════ -->
+  <section class="setup-section" id="apify-mcp">
+    <div class="container">
+      <div class="agensi-cta-bar">
+        <div>
+          <strong>Using n8n, Make, Zapier, or autonomous agents?</strong>
+          <p>Run <code>check_email_deliverability</code> (<code>$0.01</code>), <code>score_crm_contacts</code>
+            (<code>$0.015</code>), and <code>audit_email_workflow</code> (<code>$0.02</code>) statelessly over Apify
+            Streamable HTTP at <code>https://sar333--email-guardrail-mcp-actor.apify.actor/mcp</code>.</p>
+        </div>
+        <div class="cta-btn-group">
+          <a href="https://www.agensi.io/r/ANIRBANROY?to=/skills/gmail-command-center-inbox-enriched-crm-outreach-suite&utm_source=seo_outreach"
+            target="_blank" rel="noopener" class="btn btn-accent">
+            Claim $8.49 Launch Deal on Agensi.io →
+          </a>
+          <a href="https://apify.com/sar333/email-guardrail-mcp-actor" target="_blank" rel="noopener"
+            class="btn btn-secondary">
+            Inspect Apify MCP Actor
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ FAQ (AEO) ══════════════════ -->
+  <section class="faq-section" id="faq">
+    <div class="container">
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <p class="section-subtitle">How verified outreach, deliverability gating, and Agensi live tools work together.</p>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Can AI agents send cold outreach from Gmail without bouncing or needing Apollo and ZeroBounce keys?</summary>
+          <p>Yes. Pairing <code>@sar333/gmail-mcp-server</code> with <strong>Gmail Command Center</strong> on Agensi.io
+            executes work-email waterfalls, mandatory SMTP + catch-all verification, company &amp; review enrichment, and a
+            deterministic deliverability gate using Agensi's managed keys — zero external SaaS keys needed.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Will Gmail Command Center auto-send cold emails without my review?</summary>
+          <p>Never. Both <code>gmail-verified-outreach</code> and <code>gmail-reply-copilot</code> default strictly to
+            <code>create_draft</code> so every email sits in your Gmail Drafts for final approval before sending.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I use the deliverability gate and CRM contact scorer in n8n, Make, or Zapier?</summary>
+          <p>Yes. Point any MCP client or automation runner to
+            <code>https://sar333--email-guardrail-mcp-actor.apify.actor/mcp</code> and call
+            <code>check_email_deliverability</code> (<code>$0.01</code>) or <code>score_crm_contacts</code>
+            (<code>$0.015</code>) without exposing Gmail OAuth credentials.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What does the $8.49 Gmail Command Center launch deal include?</summary>
+          <p>You unlock all 5 coordinated skills (<code>gmail-inbox-triage</code>, <code>gmail-sender-intel</code>,
+            <code>gmail-verified-outreach</code>, <code>gmail-reply-copilot</code>, <code>gmail-setup-doctor</code>), 3
+            offline Python guardrail scripts, and 9 exact Agensi enrichment/verification tools at 15% off $9.99.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ FOOTER ══════════════════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-left">
+          <span class="footer-logo">📧 Gmail MCP Server</span>
+          <span class="footer-copy">Built by <a href="https://github.com/neutral-Stage" target="_blank" rel="noopener"
+              style="color: inherit; text-decoration: underline; text-underline-offset: 4px;">neutral-Stage</a> · MIT
+            License · Open Source</span>
+        </div>
+        <div class="footer-right">
+          <a href="index.html">Home</a>
+          <a href="gmail-prompt-injection-shield.html">Privacy Shield Guide</a>
+          <a href="gmail-cold-outreach-mcp.html">Verified Outreach Guide</a>
+          <a href="https://www.agensi.io/r/ANIRBANROY?to=/skills/gmail-command-center-inbox-enriched-crm-outreach-suite&utm_source=docs"
+            target="_blank" rel="noopener">Agensi.io Skill Pack</a>
+          <a href="https://apify.com/sar333/email-guardrail-mcp-actor" target="_blank" rel="noopener">Apify Guardrail
+            MCP</a>
+          <a href="https://github.com/neutral-Stage/gmail-mcp-server" target="_blank" rel="noopener">GitHub</a>
+          <a href="llms.txt">llms.txt</a>
+          <a href=".well-known/mcp.json">mcp.json</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
