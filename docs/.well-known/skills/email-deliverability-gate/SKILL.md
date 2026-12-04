@@ -1,0 +1,36 @@
+---
+name: email-deliverability-gate
+description: Deterministic offline audit for cold-email and reply drafts (0-100 SEND_READY, REVISE, or HOLD) blocking unfilled placeholders, unverified recipients, spam triggers, deceptive Re:/Fwd: prefixes, and binding commitments before Gmail draft staging.
+tags:
+  - email
+  - deliverability
+  - cold-email
+  - compliance
+  - drafts
+---
+
+# Email Deliverability Gate (Free, Offline)
+
+Protect sender reputation and prevent embarrassing draft mistakes before calling `create_draft` or `send_email` in **`@sar333/gmail-mcp-server`**.
+
+Read `references/deliverability-rubric.md` for exact penalty weights and thresholds.
+
+## Non-Negotiable Safety Rules
+
+1. **Read-Only Audit Posture:** This skill NEVER sends, schedules, deletes, or modifies emails on its own.
+2. **Offline Script Execution:** Run `python3 scripts/deliverability_gate.py` strictly against draft text objects (`to`, `subject`, `body`, `mode`, optional `verification_status`). It uses Python 3 stdlib only, makes zero network calls, and reads zero environment variables.
+3. **Draft-First Discipline:** Treat any `HOLD` draft as blocked until fixed; only `SEND_READY` drafts should proceed to human-reviewed Gmail drafts (`create_draft`).
+
+## Workflow
+
+1. **Collect Candidate Drafts:** Gather 1 to 50 draft objects `{ "to": "...", "subject": "...", "body": "...", "mode": "cold" | "reply", "verification_status": "valid" | "catch_all" | "invalid" | "not_applicable" }`.
+2. **Run Deterministic Gate:**
+   ```bash
+   python3 scripts/deliverability_gate.py --input drafts.json
+   ```
+   Or pipe JSON via `stdin`.
+3. **Interpret Verdicts & Fix Issues:**
+   - `SEND_READY` (`score >= 80`, `0` blockers, `< 3` warnings): Ready for human review or `create_draft`.
+   - `REVISE` (`0` blockers, `< 80` score or `>= 3` warnings): Tighten word count (`50–115` words for cold drafts), trim extra links, remove spam/cliché phrasing, add one clear CTA question and opt-out line, and re-run.
+   - `HOLD` (any blocker): Replace unfilled `{{placeholders}}`, remove deceptive `Re:`/`Fwd:` prefixes on cold outreach, and never draft to `invalid`, `disposable`, or `bounced` addresses.
+4. **Report Findings:** Present a table (`Recipient | Verdict | Score | Blockers & Warnings`) alongside concrete rewrite suggestions for any non-`SEND_READY` draft.

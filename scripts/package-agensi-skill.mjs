@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
- * Validates and packages the free Gmail Privacy Shield skill into:
+ * Validates and packages the free companion skills into:
  *   dist-skill/gmail-privacy-shield-free.zip
+ *   dist-skill/email-deliverability-gate-free.zip
  * and syncs docs/.well-known/skills/index.json for RFC 8615 agent skill discovery.
  *
  * Enforces Agensi packaging rules, YAML frontmatter checks, script size limits (<20 KB),
@@ -31,6 +32,14 @@ const PACKAGES = [
     label: "Free Lead-Magnet Skill (Gmail Privacy Shield)",
     srcDir: join(ROOT, "skills", "gmail-privacy-shield"),
     zipName: "gmail-privacy-shield-free.zip",
+    minSkills: 1,
+    maxSkills: 1,
+    publishWellKnown: true,
+  },
+  {
+    label: "Free Deliverability Skill (Email Deliverability Gate)",
+    srcDir: join(ROOT, "skills", "email-deliverability-gate"),
+    zipName: "email-deliverability-gate-free.zip",
     minSkills: 1,
     maxSkills: 1,
     publishWellKnown: true,
@@ -208,5 +217,5 @@ if (wellKnownEntries.length > 0) {
   mkdirSync(WELL_KNOWN_SKILLS_DIR, { recursive: true });
   const indexPath = join(WELL_KNOWN_SKILLS_DIR, "index.json");
   writeFileSync(indexPath, JSON.stringify({ skills: wellKnownEntries }, null, 2) + "\n", "utf8");
-  console.log(`✓ Synced RFC 8615 well-known skills index -> ${relative(ROOT, indexPath)} (${wellKnownEntries.length} free skill)`);
+  console.log(`✓ Synced RFC 8615 well-known skills index -> ${relative(ROOT, indexPath)} (${wellKnownEntries.length} free skills)`);
 }

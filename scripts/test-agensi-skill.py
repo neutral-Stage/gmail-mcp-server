@@ -62,6 +62,49 @@ def test_free_privacy_gate() -> None:
     print("✓ skills/gmail-privacy-shield/scripts/privacy_gate.py passed all assertions")
 
 
+def test_free_deliverability_gate() -> None:
+    gate_script = ROOT / "skills" / "email-deliverability-gate" / "scripts" / "deliverability_gate.py"
+    clean_body = (
+        "Hi Jordan, noticed your Austin clinic has forty new patient reviews mentioning weekend "
+        "scheduling wait times. We automate intake confirmation reminders directly inside teams' "
+        "existing calendars without replacing front-desk workflows. Worth a quick ten-minute look "
+        "this week? Not relevant right now? Just reply and I won't follow up."
+    )
+    sample = [
+        {
+            "to": "jordan@austindental.example",
+            "subject": "weekend scheduling wait times",
+            "body": clean_body,
+            "mode": "cold",
+            "verification_status": "valid",
+        },
+        {
+            "to": "bounce@bad-domain.example",
+            "subject": "Re: Quick question for {{company}}",
+            "body": "Hi {{name}}, guaranteed 100% free growth opportunity. Act now!",
+            "mode": "cold",
+            "verification_status": "invalid",
+        },
+    ]
+    proc = subprocess.run(
+        [sys.executable, "-B", str(gate_script)],
+        input=json.dumps(sample),
+        text=True,
+        capture_output=True,
+        check=True,
+    )
+    res = json.loads(proc.stdout)
+    assert res["send_ready"] == 1, res
+    assert res["hold"] == 1, res
+    clean_res, held_res = res["results"][0], res["results"][1]
+    assert clean_res["verdict"] == "SEND_READY", clean_res
+    assert clean_res["score"] >= 80, clean_res
+    blocker_rules = {b["rule"] for b in held_res["blockers"]}
+    assert {"invalid_email", "unfilled_placeholder", "deceptive_prefix"} <= blocker_rules, held_res
+    print("✓ skills/email-deliverability-gate/scripts/deliverability_gate.py passed all assertions")
+
+
 if __name__ == "__main__":
     test_free_privacy_gate()
-    print("\nAll open-source Gmail Privacy Shield skill tests passed!")
+    test_free_deliverability_gate()
+    print("\nAll open-source companion skill tests passed!")
