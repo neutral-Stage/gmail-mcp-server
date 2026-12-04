@@ -11,6 +11,7 @@
     content="Gmail MCP server, Gmail AI agent skill, Agensi.io skill pack, Claude Desktop Gmail, Claude Code Gmail, Cursor MCP Gmail, email verification MCP, company enrichment AI agent, Gmail inbox triage, verified cold outreach">
   <meta name="author" content="neutral-Stage">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="canonical" href="https://neutral-Stage.github.io/gmail-mcp-server/">
   <link rel="alternate" type="text/plain" href="llms.txt" title="LLM Documentation Index">
   <link rel="alternate" type="text/plain" href="llms-full.txt" title="Complete Machine-Readable LLM Documentation">
@@ -161,518 +162,586 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-  <!-- ══════════════════ NAV ══════════════════ -->
-  <nav class="nav" id="nav" aria-label="Primary navigation">
-    <div class="nav-inner">
-      <a href="#" class="nav-logo">📧 Gmail MCP</a>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <!-- Fluid Island Navigation -->
+  <div class="nav-wrap">
+    <nav class="nav" id="nav" aria-label="Primary navigation">
+      <a href="#" class="nav-logo">
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#111419" />
+          <path d="M13 20.5C13 18.8431 14.3431 17.5 16 17.5H27.5V46.5H16C14.3431 46.5 13 45.1569 13 43.5V20.5Z" fill="#F5F6F7" />
+          <path d="M36.5 17.5H48C49.6569 17.5 51 18.8431 51 20.5V43.5C51 45.1569 49.6569 46.5 48 46.5H36.5V17.5Z" fill="#F5F6F7" fill-opacity="0.9" />
+          <path d="M13 21.5L27.5 31.8V36.4L13 26.1V21.5Z" fill="#111419" />
+          <path d="M51 21.5L36.5 31.8V36.4L51 26.1V21.5Z" fill="#111419" />
+          <rect x="30" y="13" width="4" height="38" rx="1" fill="#C93B2B" />
+        </svg>
+        <span>Gmail MCP</span>
+      </a>
+
       <div class="nav-links">
-        <a href="#agensi-pack">Agensi Skill Pack</a>
-        <a href="#features">Features</a>
+        <a href="#agensi-pack">Skill Pack</a>
+        <a href="#features">Capabilities</a>
         <a href="#tools">22 Tools</a>
         <a href="#compare">Compare</a>
         <a href="#setup">Setup</a>
         <a href="#faq">FAQ</a>
+      </div>
+
+      <div class="nav-actions-right">
         <a href="https://github.com/neutral-Stage/gmail-mcp-server" target="_blank" rel="noopener" class="nav-github">
-          ⭐ Star on <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path
-              d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
           </svg>
+          <span>GitHub</span>
         </a>
-      </div>
-    </div>
-  </nav>
-
-  <!-- ══════════════════ HERO ══════════════════ -->
-  <header class="hero">
-    <div class="hero-glow"></div>
-    <div class="hero-content">
-      <div class="hero-badge">Open Source · MIT License · 22 MCP Tools · Now on Agensi.io</div>
-      <h1>Gmail meets <span class="gradient-text">AI Agents</span></h1>
-      <p class="hero-subtitle">The local, privacy-first Gmail MCP server with 22 agent tools — now supercharged with
-        <strong>Gmail Command Center</strong> on Agensi.io for verified work emails, 80+ company datapoints, and live
-        Google &amp; Trustpilot review intelligence.</p>
-
-      <div class="hero-terminal" id="terminal">
-        <div class="terminal-header">
-          <span class="terminal-dot red"></span>
-          <span class="terminal-dot yellow"></span>
-          <span class="terminal-dot green"></span>
-          <span class="terminal-title">Terminal</span>
-        </div>
-        <div class="terminal-body">
-          <div class="terminal-line" id="term-line-1">
-            <span class="terminal-prompt">$</span>
-            <span class="terminal-cmd" id="cmd-1"></span>
-            <span class="terminal-cursor" id="cursor-1">▋</span>
-          </div>
-          <div class="terminal-line terminal-output hidden" id="term-out-1">
-            <span class="terminal-success">✓</span> credentials.json found<br>
-            <span class="terminal-success">✓</span> Config written to claude_desktop_config.json<br>
-            <span class="terminal-success">✓</span> OAuth authentication successful (22 tools ready)<br>
-            <span class="terminal-success">🎉</span> Setup complete! Restart your AI client.
-          </div>
-        </div>
-      </div>
-
-      <div class="hero-actions">
-        <a href="https://www.agensi.io/r/ANIRBANROY?to=/skills/gmail-command-center-inbox-enriched-crm-outreach-suite&utm_source=docs" target="_blank" rel="noopener"
-          class="btn btn-accent">Get 5-Skill Pack — $8.49 Launch Deal →</a>
-        <button class="btn btn-primary" onclick="copyInstall()" id="copy-btn">
-          <span id="copy-text">npx @sar333/gmail-mcp-server setup</span>
-          <svg class="copy-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            stroke-width="2" aria-hidden="true">
-            <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
-            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
           </svg>
         </button>
-        <a href="https://github.com/neutral-Stage/gmail-mcp-server" target="_blank" rel="noopener"
-          class="btn btn-secondary">View on GitHub</a>
       </div>
+    </nav>
+
+    <div class="mobile-drawer" id="mobile-drawer">
+      <a href="#agensi-pack">Agensi Skill Pack</a>
+      <a href="#features">Capabilities</a>
+      <a href="#tools">22 MCP Tools</a>
+      <a href="#compare">Compare Stack</a>
+      <a href="#setup">3-Step Setup</a>
+      <a href="#faq">FAQ</a>
+      <a href="gmail-prompt-injection-shield.html">Privacy Shield Guide</a>
+      <a href="gmail-cold-outreach-mcp.html">Verified Outreach Guide</a>
     </div>
-  </header>
+  </div>
 
-  <!-- ══════════════════ CLIENTS ══════════════════ -->
-  <section class="clients" aria-label="Supported AI clients">
-    <div class="container">
-      <p class="clients-label">Works seamlessly with</p>
-      <div class="client-logos">
-        <div class="client-item">Claude Desktop</div>
-        <div class="client-item">Claude Code</div>
-        <div class="client-item">Cursor</div>
-        <div class="client-item">Codex CLI</div>
-        <div class="client-item">Windsurf</div>
-        <div class="client-item">Gemini CLI</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══════════════════ QUICK ANSWER (AEO / GEO) ══════════════════ -->
-  <section class="quick-answer-section" aria-label="Quick answer summary">
-    <div class="container">
-      <div class="quick-answer-card">
-        <span class="qa-pill">Quick Answer</span>
-        <h2>What is Gmail MCP Server + Gmail Command Center?</h2>
-        <p><strong>Gmail MCP Server</strong> is a free, open-source (MIT) local Model Context Protocol server that
-          connects Claude, Cursor, Codex, and Windsurf directly to your Gmail account with 22 tools and zero third-party
-          proxies. <strong>Gmail Command Center</strong> is its official 5-skill AI agent pack on
-          <strong>Agensi.io</strong> that adds privacy &amp; prompt-injection screening, deterministic deliverability
-          gating, Inbox-to-CRM scoring, and live Agensi tools for email finding, SMTP/catch-all verification, 80+
-          company datapoints, and Google/Trustpilot reviews — with no extra API keys.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══════════════════ AGENSI SKILL PACK ══════════════════ -->
-  <section class="agensi-section" id="agensi-pack">
-    <div class="container">
-      <div class="agensi-header">
-        <div class="hero-badge">Official Agensi.io Release · 5 Skills · 3 Python Guardrail Scripts · 9 Live Data Tools</div>
-        <h2 class="section-title">Gmail Command Center for AI Agents</h2>
-        <p class="section-subtitle">Go beyond raw Gmail API calls. Give your agent battle-tested inbox triage,
-          enriched relationship CRM, and verified cold outreach — with zero Apollo, Hunter, or ZeroBounce accounts.</p>
-      </div>
-
-      <div class="agensi-banner-wrap">
-        <img src="assets/og-banner.jpg"
-          alt="Gmail Command Center 5-Skill AI Agent Pack connecting 22 Gmail MCP tools with verified work emails, 80+ company datapoints, and Google and Trustpilot reviews"
-          class="agensi-banner" loading="lazy">
-      </div>
-
-      <div class="agensi-banner-wrap" style="margin-top: 20px;">
-        <img src="assets/demo-guardrails.gif"
-          alt="Live walkthrough of Gmail Privacy Shield blocking phishing and OTPs and Deliverability Gate scoring outreach drafts"
-          class="agensi-banner" loading="lazy">
-      </div>
-
-      <div class="skill-pack-grid">
-        <article class="skill-card">
-          <div class="skill-tag">01 · Privacy Shield</div>
-          <h3>gmail-inbox-triage</h3>
-          <p>Metadata-first screening blocks OTPs, banking, and medical PII before reading bodies. Detects phishing and
-            prompt injections, builds nested labels, and enforces dry-run previews before bulk cleanup.</p>
-        </article>
-        <article class="skill-card">
-          <div class="skill-tag">02 · Enriched CRM</div>
-          <h3>gmail-sender-intel</h3>
-          <p>Turns sent mail or search results into a scored <code>crm_contacts.csv</code> (bots &amp; noreply stripped)
-            and builds pre-meeting briefs with 80+ company datapoints, titles, and Google/Trustpilot reviews.</p>
-        </article>
-        <article class="skill-card skill-card-highlight">
-          <div class="skill-tag">03 · Zero-Bounce Outreach</div>
-          <h3>gmail-verified-outreach</h3>
-          <p>Finds ICP prospects, waterfalls work emails, runs mandatory SMTP + catch-all verification, pulls live
-            Google Maps, Trustpilot, or news hooks, scores deliverability, and stages ready Gmail drafts.</p>
-        </article>
-        <article class="skill-card">
-          <div class="skill-tag">04 · Thread Context</div>
-          <h3>gmail-reply-copilot</h3>
-          <p>Reads full threads and attachment lists, finds unanswered sent threads with Follow-Up Radar, gates drafts
-            for tone and accidental commitments, and saves in-thread drafts for human approval.</p>
-        </article>
-        <article class="skill-card">
-          <div class="skill-tag">05 · Fast Onboarding</div>
-          <h3>gmail-setup-doctor</h3>
-          <p>Guides brand-new buyers through <code>npx @sar333/gmail-mcp-server setup</code>, Google Cloud Test Users, OAuth
-            diagnostics, and MCP JSON configs across macOS, Windows, and Linux in under 3 minutes.</p>
-        </article>
-      </div>
-
-      <div class="agensi-cta-bar">
+  <main id="main-content">
+    <!-- Asymmetric Split Hero -->
+    <header class="hero">
+      <div class="container hero-grid">
         <div>
-          <strong>One-time purchase · Always the latest version via Agensi MCP · Money-back guarantee</strong>
-          <p>Works in Standalone Mode immediately (CSV, pasted threads, live Agensi tools) and unlocks full Gmail
-            automation when paired with free <code>gmail-mcp-server</code>. Want to test our offline PII &amp;
-            prompt-injection shield at $0 first? Install it in 1 command via
-            <code>npx skills add neutral-Stage/gmail-mcp-server</code> or grab it free on Agensi.</p>
-        </div>
-        <div class="cta-btn-group">
-          <a href="https://www.agensi.io/r/ANIRBANROY?to=/skills/gmail-command-center-inbox-enriched-crm-outreach-suite&utm_source=docs" target="_blank" rel="noopener"
-            class="btn btn-accent">Get 5-Skill Pack ($8.49 Deal) →</a>
-          <a href="https://www.agensi.io/r/ANIRBANROY?to=/skills/gmail-privacy-shield-mcp-setup-doctor-free&utm_source=docs" target="_blank" rel="noopener"
-            class="btn btn-secondary">Try Privacy Shield Free</a>
-          <a href="https://apify.com/sar333/email-guardrail-mcp-actor" target="_blank" rel="noopener"
-            class="btn btn-secondary">Apify Guardrail MCP</a>
-        </div>
-      </div>
-    </div>
-  </section>
+          <div class="eyebrow">
+            <span class="eyebrow-bar" aria-hidden="true"></span>
+            <span>Open Source &middot; MIT &middot; 22 Local MCP Tools</span>
+          </div>
+          <h1>Gmail meets <span class="hero-accent-mark">AI agents.</span></h1>
+          <p class="hero-subtitle">Local, zero-proxy Gmail MCP control paired with verified work emails, 80+ company datapoints, and live Google &amp; Trustpilot intelligence.</p>
 
-  <!-- ══════════════════ WHY CHOOSE US ══════════════════ -->
-  <section class="features" style="background: #09090b; padding-bottom: 0;" id="why-us">
-    <div class="container">
-      <h2 class="section-title">Why choose this MCP?</h2>
-      <p class="section-subtitle">Explicitly built for autonomous AI agents, not just simple queries.</p>
+          <div class="hero-actions">
+            <a href="https://www.agensi.io/r/ANIRBANROY?to=/skills/gmail-command-center-inbox-enriched-crm-outreach-suite&utm_source=docs" target="_blank" rel="noopener" class="btn btn-accent">
+              <span>Get 5-Skill Pack &mdash; $8.49</span>
+              <span class="btn-chip" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </span>
+            </a>
 
-      <div class="feature-grid">
-        <div class="feature-card" style="border-color: var(--primary);">
-          <div class="feature-icon">✨</div>
-          <h3 style="color: var(--primary);">Zero-Config Setup</h3>
-          <p>No manual path mapping. The <code>npx</code> wizard detects your OS and AI client, automatically
-            configuring your local JSON.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">🤖</div>
-          <h3>Agent-First Tools</h3>
-          <p>Features like dry-run <code>advanced_filter</code>, <code>extract_addresses</code>, and bulk
-            <code>batch_modify_emails</code> let agents safely manage thousands of emails.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">🏠</div>
-          <h3>100% Local &amp; Private</h3>
-          <p>Bring-your-own Google OAuth credentials. No third-party proxy servers, no telemetry, and
-            <code>gmail.modify</code> scope only (no permanent delete).</p>
-        </div>
-      </div>
-    </div>
-  </section>
+            <button class="btn btn-copy-cmd" onclick="copyInstall()" id="copy-btn" type="button">
+              <span id="copy-text">npx @sar333/gmail-mcp-server setup</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+            </button>
+          </div>
 
-  <!-- ══════════════════ FEATURES ══════════════════ -->
-  <section class="features" id="features">
-    <div class="container">
-      <h2 class="section-title">Everything your AI agent needs</h2>
-      <p class="section-subtitle">22 powerful Gmail tools organized into clean categories. From simple searches to
-        complex inbox automation and CRM extraction.</p>
-
-      <div class="feature-grid">
-        <div class="feature-card">
-          <div class="feature-icon">🔍</div>
-          <h3>Smart Search</h3>
-          <p>Full Gmail query syntax — search by sender, subject, labels, date range, attachments, and pagination.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">📖</div>
-          <h3>Read &amp; Thread</h3>
-          <p>Get full email content with headers, body, and attachment metadata. Navigate entire conversation threads.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">✉️</div>
-          <h3>Compose &amp; Draft</h3>
-          <p>Save thread-attached drafts, send new emails, reply (or reply-all), and forward messages with proper
-            threading headers.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">🏷️</div>
-          <h3>Labels &amp; Organize</h3>
-          <p>Create nested labels, delete user labels, archive, trash, star, and mark as read/unread in bulk.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">⚡</div>
-          <h3>Dry-Run Bulk Actions</h3>
-          <p><code>advanced_filter</code> defaults to <code>dryRun: true</code> so agents preview exact counts before
-            applying rules to up to 1,000 messages.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">📎</div>
-          <h3>Attachments</h3>
-          <p>Download attachment payloads on demand so your AI agent can inspect invoices, receipts, and contracts.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">👤</div>
-          <h3>Contacts &amp; CRM Extract</h3>
-          <p>Extract deduplicated addresses from any search query and rank your top frequent contacts from sent mail.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">🔒</div>
-          <h3>Secure &amp; Local</h3>
-          <p>All Gmail data stays on your machine. OAuth tokens auto-refresh in <code>~/.gmail-mcp/token.json</code>.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══════════════════ TOOLS TABLE (ALL 22 TOOLS) ══════════════════ -->
-  <section class="tools-section" id="tools">
-    <div class="container">
-      <h2 class="section-title">22 tools at your fingertips</h2>
-      <p class="section-subtitle">Every tool uses Zod validation, returns structured JSON, and includes actionable error
-        messages.</p>
-
-      <div class="tools-grid">
-        <div class="tool-group">
-          <h3 class="tool-group-title">Search &amp; Read (4)</h3>
-          <div class="tool-item"><code>search_emails</code><span>Gmail query search with pagination</span></div>
-          <div class="tool-item"><code>get_email</code><span>Full email with headers, body &amp; attachments</span></div>
-          <div class="tool-item"><code>get_thread</code><span>All messages in a conversation thread</span></div>
-          <div class="tool-item"><code>get_attachment</code><span>Download base64 attachment payload</span></div>
-        </div>
-        <div class="tool-group">
-          <h3 class="tool-group-title">Compose &amp; Drafts (4)</h3>
-          <div class="tool-item"><code>create_draft</code><span>Save draft (optionally inside a thread)</span></div>
-          <div class="tool-item"><code>send_email</code><span>Send new plain-text or HTML email</span></div>
-          <div class="tool-item"><code>reply_email</code><span>Reply or reply-all keeping thread headers</span></div>
-          <div class="tool-item"><code>forward_email</code><span>Forward with optional prepended note</span></div>
-        </div>
-        <div class="tool-group">
-          <h3 class="tool-group-title">Organize &amp; Bulk (7)</h3>
-          <div class="tool-item"><code>modify_email</code><span>Add/remove system or custom label IDs</span></div>
-          <div class="tool-item"><code>batch_modify_emails</code><span>Bulk modify up to 1,000 messages</span></div>
-          <div class="tool-item"><code>advanced_filter</code><span>Search + bulk action with dry-run default</span></div>
-          <div class="tool-item"><code>trash_email</code><span>Move to Trash (30-day recoverable)</span></div>
-          <div class="tool-item"><code>untrash_email</code><span>Restore message from Trash</span></div>
-          <div class="tool-item"><code>batch_trash_emails</code><span>Bulk trash up to 1,000 messages</span></div>
-          <div class="tool-item"><code>mark_spam</code><span>Move message(s) to Spam</span></div>
-        </div>
-        <div class="tool-group">
-          <h3 class="tool-group-title">Labels, Extract &amp; Profile (7)</h3>
-          <div class="tool-item"><code>list_labels</code><span>All labels with IDs &amp; unread counts</span></div>
-          <div class="tool-item"><code>create_label</code><span>Create label (supports <code>/</code> nesting)</span></div>
-          <div class="tool-item"><code>delete_label</code><span>Delete user-created label</span></div>
-          <div class="tool-item"><code>extract_addresses</code><span>Extract unique addresses from queries</span></div>
-          <div class="tool-item"><code>format_emails</code><span>Filter, sort &amp; format as JSON/table/summary</span></div>
-          <div class="tool-item"><code>get_profile</code><span>Email address, total messages &amp; threads</span></div>
-          <div class="tool-item"><code>get_frequent_contacts</code><span>Top 50 contacts ranked from sent mail</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══════════════════ COMPARISON TABLE (AEO / GEO) ══════════════════ -->
-  <section class="compare-section" id="compare">
-    <div class="container">
-      <h2 class="section-title">How it compares</h2>
-      <p class="section-subtitle">Why pairing local Gmail MCP with Agensi's live data tools beats generic prompt packs
-        and fragmented SaaS subscriptions.</p>
-
-      <div class="table-scroll">
-        <table class="compare-table">
-          <thead>
-            <tr>
-              <th>Capability</th>
-              <th>Fragmented SaaS Stack<br><small>(Apollo + Hunter + ZeroBounce + Gmail)</small></th>
-              <th>Generic Email Prompt Skills</th>
-              <th class="highlight-col">Gmail MCP + Agensi Command Center</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Direct Gmail reading, labeling &amp; draft staging</td>
-              <td>Manual copy-paste or cloud OAuth proxy</td>
-              <td>No — text chat only</td>
-              <td class="highlight-col"><strong>Yes — 22 local MCP tools</strong></td>
-            </tr>
-            <tr>
-              <td>Work-email waterfall + SMTP &amp; catch-all verify</td>
-              <td>3+ paid subscriptions &amp; API keys</td>
-              <td>No — guesses addresses</td>
-              <td class="highlight-col"><strong>Built-in via Agensi (zero API keys)</strong></td>
-            </tr>
-            <tr>
-              <td>Company enrichment (80+ datapoints) &amp; reviews</td>
-              <td>Separate enrichment &amp; scraping plans</td>
-              <td>Hallucinates company news</td>
-              <td class="highlight-col"><strong>Live Companies API, Google &amp; Trustpilot</strong></td>
-            </tr>
-            <tr>
-              <td>PII privacy shield &amp; prompt-injection defense</td>
-              <td>Not built for AI agents</td>
-              <td>Prompt-only (non-deterministic)</td>
-              <td class="highlight-col"><strong>Deterministic Python pre-screener</strong></td>
-            </tr>
-            <tr>
-              <td>Pre-send deliverability &amp; placeholder gate</td>
-              <td>Manual checks</td>
-              <td>Ad-hoc LLM judgment</td>
-              <td class="highlight-col"><strong>Deterministic 0–100 SEND/REVISE/HOLD gate</strong></td>
-            </tr>
-            <tr>
-              <td>Cost model</td>
-              <td>$150–$400+/month recurring seats</td>
-              <td>One-time prompt text</td>
-              <td class="highlight-col"><strong>Free local MCP + one-time skill + pay-per-hit data</strong></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══════════════════ SETUP ══════════════════ -->
-  <section class="setup-section" id="setup">
-    <div class="container">
-      <h2 class="section-title">Set up in 3 steps</h2>
-
-      <div class="steps">
-        <div class="step">
-          <div class="step-number">1</div>
-          <div class="step-content">
-            <h3>Google Cloud Setup</h3>
-            <p>Go to <a href="https://console.cloud.google.com/" target="_blank" rel="noopener">Google Cloud Console</a>,
-              create a project, enable <strong>Gmail API</strong>, and configure your OAuth consent screen with your
-              email as a "Test User".</p>
+          <div class="hero-subline-links">
+            <a href="gmail-prompt-injection-shield.html">Privacy Shield Guide</a>
+            <a href="gmail-cold-outreach-mcp.html">Verified Outreach Pipeline</a>
+            <a href="https://apify.com/sar333/email-guardrail-mcp-actor" target="_blank" rel="noopener">Hosted Apify /mcp</a>
           </div>
         </div>
-        <div class="step">
-          <div class="step-number">2</div>
-          <div class="step-content">
-            <h3>Download Credentials</h3>
-            <p>Create an <strong>OAuth Client ID</strong> for "Desktop app". Download the JSON and save it as
-              <code>credentials.json</code> in a private local folder (e.g., <code>~/.gmail-mcp/credentials.json</code>).</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-number">3</div>
-          <div class="step-content">
-            <h3>Run the Setup Wizard</h3>
-            <div class="step-code">
-              <code>npx @sar333/gmail-mcp-server setup</code>
-              <button class="copy-small" onclick="copyText('npx @sar333/gmail-mcp-server setup', this)">Copy</button>
+
+        <div class="bezel-outer hero-terminal-shell" id="terminal">
+          <div class="bezel-inner-dark">
+            <div class="terminal-header">
+              <div class="terminal-leds" aria-hidden="true">
+                <span class="terminal-led active"></span>
+                <span class="terminal-led"></span>
+                <span class="terminal-led"></span>
+              </div>
+              <span class="terminal-title">zsh &mdash; local-mcp-setup</span>
             </div>
-            <p>Choose your AI client — the wizard auto-configures everything, runs local OAuth, and checks health via
-              <code>npx @sar333/gmail-mcp-server doctor</code>.</p>
+            <div class="terminal-body">
+              <div class="terminal-line" id="term-line-1">
+                <span class="terminal-prompt">$</span>
+                <span class="terminal-cmd" id="cmd-1"></span>
+                <span class="terminal-cursor" id="cursor-1">&#9610;</span>
+              </div>
+              <div class="terminal-line terminal-output hidden" id="term-out-1">
+                <div><span class="terminal-success">[OK]</span> credentials.json verified locally</div>
+                <div><span class="terminal-success">[OK]</span> Client config written to claude_desktop_config.json</div>
+                <div><span class="terminal-success">[OK]</span> OAuth2 token bound (22 Gmail tools active)</div>
+                <div><span class="terminal-warn">[GATE]</span> gmail.modify scope enforced &mdash; zero external proxy</div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
+    </header>
 
-      <!-- Config tabs -->
-      <div class="config-tabs">
-        <div class="tab-buttons">
-          <button class="tab-btn active" onclick="switchTab('claude-desktop', this)">Claude Desktop</button>
-          <button class="tab-btn" onclick="switchTab('claude-code', this)">Claude Code</button>
-          <button class="tab-btn" onclick="switchTab('cursor', this)">Cursor</button>
-        </div>
-        <div class="tab-content" id="tab-claude-desktop">
-          <div class="config-path">~/Library/Application Support/Claude/claude_desktop_config.json</div>
-          <pre><code>{
-  "mcpServers": {
-    "gmail": {
-      "command": "npx",
-      "args": ["-y", "@sar333/gmail-mcp-server"]
-    }
-  }
-}</code></pre>
-        </div>
-        <div class="tab-content hidden" id="tab-claude-code">
-          <div class="config-path">~/.claude/mcp.json</div>
-          <pre><code>{
-  "mcpServers": {
-    "gmail": {
-      "command": "npx",
-      "args": ["-y", "@sar333/gmail-mcp-server"]
-    }
-  }
-}</code></pre>
-        </div>
-        <div class="tab-content hidden" id="tab-cursor">
-          <div class="config-path">.cursor/mcp.json</div>
-          <pre><code>{
-  "mcpServers": {
-    "gmail": {
-      "command": "npx",
-      "args": ["-y", "@sar333/gmail-mcp-server"]
-    }
-  }
-}</code></pre>
+    <!-- Supported Clients Strip -->
+    <section class="clients" aria-label="Supported AI clients">
+      <div class="container clients-inner">
+        <span class="clients-label">Native MCP Clients</span>
+        <div class="client-logos">
+          <span class="client-item">Claude Desktop</span>
+          <span class="client-item">Claude Code</span>
+          <span class="client-item">Cursor</span>
+          <span class="client-item">Codex CLI</span>
+          <span class="client-item">Windsurf</span>
+          <span class="client-item">Gemini CLI</span>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ══════════════════ FAQ (AEO) ══════════════════ -->
-  <section class="faq-section" id="faq">
-    <div class="container">
-      <h2 class="section-title">Frequently Asked Questions</h2>
-      <p class="section-subtitle">Direct answers about local privacy, Agensi.io live tools, and supported AI agents.</p>
-
-      <div class="faq-list">
-        <details class="faq-item" open>
-          <summary>How do I connect Gmail to Claude Desktop, Claude Code, or Cursor?</summary>
-          <p>Install Node.js 18+, download a Desktop OAuth <code>credentials.json</code> from Google Cloud Console with
-            the Gmail API enabled (adding yourself as a Test User), and run <code>npx @sar333/gmail-mcp-server setup</code>. The
-            wizard writes the client config and completes local OAuth automatically.</p>
-        </details>
-        <details class="faq-item">
-          <summary>What is the difference between Gmail MCP Server and the Gmail Command Center skill pack on Agensi.io?</summary>
-          <p><strong>Gmail MCP Server</strong> is the free MIT-licensed MCP server exposing 22 Gmail API tools.
-            <strong>Gmail Command Center</strong> on Agensi.io is a 5-skill AI agent pack + 3 deterministic Python
-            guardrail scripts that orchestrate inbox triage, enriched Inbox-to-CRM exports, verified cold outreach, and
-            thread replies using both your local Gmail MCP and Agensi's managed live data tools.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Do I need separate Apollo, Hunter, ZeroBounce, or BounceBan API keys?</summary>
-          <p>No. When you run Gmail Command Center through Agensi.io, all email-finding, SMTP/catch-all verification,
-            company enrichment, and Google/Trustpilot lookup tools run on Agensi's keys per call from one balance, and
-            failed lookups cost nothing.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Is Gmail MCP Server safe and private? Does it ever auto-send emails?</summary>
-          <p>Yes. Gmail MCP Server runs 100% locally with zero third-party proxy servers or telemetry, stores tokens at
-            <code>~/.gmail-mcp/token.json</code>, and uses only <code>gmail.modify</code> scope (no permanent delete).
-            Gmail Command Center adds deterministic metadata-first PII/prompt-injection screening, dry-run bulk
-            previews, and draft-first outreach so no email is ever sent without explicit user approval.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Can I use Gmail Command Center before connecting local Gmail MCP?</summary>
-          <p>Yes. Every skill supports Standalone Mode on pasted messages, threads, domain lists, or CSV exports with
-            full Agensi enrichment and deterministic scoring — and includes <code>gmail-setup-doctor</code> to wire up
-            local Gmail MCP in under 3 minutes whenever you're ready.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Which AI agents and coding assistants are supported?</summary>
-          <p>Gmail MCP Server supports Claude Desktop, Claude Code, Cursor, Windsurf, Codex CLI, Gemini CLI, and any
-            standard MCP client. Gmail Command Center follows the open <code>SKILL.md</code> format and runs across 20+
-            agents connected to Agensi MCP including Claude, ChatGPT, Cursor, Claude Code, Codex CLI, Gemini CLI, and
-            OpenClaw.</p>
-        </details>
+    <!-- Quick Answer Editorial Band (AEO / GEO) -->
+    <section class="quick-answer-section" aria-label="Quick answer summary">
+      <div class="container">
+        <div class="quick-answer-card" data-reveal>
+          <div>
+            <span class="qa-label">Architecture Overview</span>
+            <h2>What is Gmail MCP Server + Gmail Command Center?</h2>
+          </div>
+          <p><strong>Gmail MCP Server</strong> is a free, MIT-licensed local Model Context Protocol server connecting Claude, Cursor, Codex, and Windsurf directly to your Gmail account via 22 structured tools with zero proxy servers. <strong>Gmail Command Center</strong> is its official 5-skill AI agent pack on <strong>Agensi.io</strong>, adding deterministic privacy and prompt-injection screening, deliverability gating, Inbox-to-CRM CSV enrichment, work-email discovery, SMTP/catch-all verification, 80+ company datapoints, and live Google/Trustpilot review intelligence without extra SaaS API keys.</p>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ══════════════════ FOOTER ══════════════════ -->
+    <!-- Agensi Skill Pack Showcase -->
+    <section class="section" id="agensi-pack">
+      <div class="container">
+        <div class="section-header-split" data-reveal>
+          <div>
+            <div class="eyebrow">
+              <span class="eyebrow-bar" aria-hidden="true"></span>
+              <span>Agensi.io Suite &middot; 5 Skills &middot; 3 Scripts &middot; 9 Data Tools</span>
+            </div>
+            <h2 class="section-title">Gmail Command Center for AI Agents</h2>
+          </div>
+          <p class="section-subtitle">Go beyond raw Gmail API endpoints. Equip your agent with deterministic triage, enriched CRM scoring, and zero-bounce cold outreach without Apollo, Hunter, or ZeroBounce seats.</p>
+        </div>
+
+        <div class="media-duo-grid" data-reveal>
+          <div class="bezel-outer">
+            <div class="bezel-inner-light media-frame">
+              <img src="assets/og-banner.jpg" alt="Gmail Command Center connecting local Gmail MCP tools with verified work emails, 80+ company datapoints, and Google and Trustpilot reviews" loading="lazy">
+              <div class="media-caption">
+                <span>COMMAND CENTER ARCHITECTURE</span>
+                <span>22 LOCAL + 9 AGENSI TOOLS</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bezel-outer">
+            <div class="bezel-inner-dark media-frame">
+              <img src="assets/demo-guardrails.gif" alt="Live walkthrough of Gmail Privacy Shield blocking prompt injections and OTP emails and Deliverability Gate scoring outreach drafts" loading="lazy">
+              <div class="media-caption" style="background: var(--obsidian-elevated); color: var(--ink-on-dark-muted); border-color: var(--line-dark);">
+                <span>GUARDRAIL RUNTIME SPECIMEN</span>
+                <span>24S WALKTHROUGH</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="skill-pack-grid" data-reveal>
+          <article class="skill-card skill-card-dark">
+            <span class="skill-tag">01 &middot; Privacy Shield</span>
+            <h3>gmail-inbox-triage</h3>
+            <p>Metadata-first screening blocks OTPs, banking alerts, and medical PII before reading message bodies. Neutralizes hidden prompt injections, builds nested labels, and mandates dry-run previews before bulk actions.</p>
+          </article>
+
+          <article class="skill-card skill-card-wide">
+            <span class="skill-tag">02 &middot; Enriched CRM</span>
+            <h3>gmail-sender-intel</h3>
+            <p>Converts sent mail or search queries into a ranked <code>crm_contacts.csv</code> (stripping bots and noreply addresses) alongside pre-meeting briefs enriched with 80+ company datapoints, titles, and Google/Trustpilot reviews.</p>
+          </article>
+
+          <article class="skill-card skill-card-highlight">
+            <span class="skill-tag">03 &middot; Zero-Bounce Outreach</span>
+            <h3>gmail-verified-outreach</h3>
+            <p>Targets ICP prospects, runs work-email waterfalls with mandatory SMTP + catch-all verification, pulls live review hooks, scores deliverability 0&ndash;100, and stages clean Gmail drafts.</p>
+          </article>
+
+          <article class="skill-card">
+            <span class="skill-tag">04 &middot; Thread Context</span>
+            <h3>gmail-reply-copilot</h3>
+            <p>Ingests full conversation threads and attachments, identifies overdue sent threads via Follow-Up Radar, audits tone and accidental commitments, and saves in-thread drafts for sign-off.</p>
+          </article>
+
+          <article class="skill-card">
+            <span class="skill-tag">05 &middot; Fast Onboarding</span>
+            <h3>gmail-setup-doctor</h3>
+            <p>Guides new installations through <code>npx @sar333/gmail-mcp-server setup</code>, Google Cloud Test Users, OAuth health checks, and client JSON configs across macOS, Windows, and Linux.</p>
+          </article>
+        </div>
+
+        <div class="bezel-outer" data-reveal>
+          <div class="agensi-cta-bar">
+            <div>
+              <strong>One-time purchase &middot; Instant Agensi MCP updates &middot; Money-back guarantee</strong>
+              <p>Runs immediately in Standalone Mode on CSVs, threads, or domain lists, and unlocks full inbox automation with free <code>gmail-mcp-server</code>. Test our deterministic PII &amp; injection shield free via <code>npx skills add neutral-Stage/gmail-mcp-server</code> or on Agensi.</p>
+            </div>
+            <div class="cta-btn-group">
+              <a href="https://www.agensi.io/r/ANIRBANROY?to=/skills/gmail-command-center-inbox-enriched-crm-outreach-suite&utm_source=docs" target="_blank" rel="noopener" class="btn btn-accent">
+                <span>Get 5-Skill Pack ($8.49)</span>
+                <span class="btn-chip" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </span>
+              </a>
+              <a href="https://www.agensi.io/r/ANIRBANROY?to=/skills/gmail-privacy-shield-mcp-setup-doctor-free&utm_source=docs" target="_blank" rel="noopener" class="btn btn-ghost-dark">Try Privacy Shield Free</a>
+              <a href="https://apify.com/sar333/email-guardrail-mcp-actor" target="_blank" rel="noopener" class="btn btn-ghost-dark">Apify Guardrail MCP</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pillars & Capabilities (Surface Section) -->
+    <section class="section section-surface" id="features">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <h2 class="section-title">Engineered for autonomous agents, not toy demos.</h2>
+          <p class="section-subtitle">22 TypeScript MCP tools built around strict Zod schemas, parallel batch safety, and zero remote token storage.</p>
+        </div>
+
+        <div class="pillars-row" data-reveal>
+          <div class="pillar-cell">
+            <span class="pillar-num">01 / PROVISIONING</span>
+            <h3>Zero-Config Wizard</h3>
+            <p>Detects macOS, Windows, and Linux MCP client paths automatically and wires valid JSON configs on first run.</p>
+          </div>
+          <div class="pillar-cell">
+            <span class="pillar-num">02 / EXECUTION</span>
+            <h3>Dry-Run Batch Controls</h3>
+            <p><code>advanced_filter</code> defaults to <code>dryRun: true</code> so agents inspect exact match counts before modifying up to 1,000 messages.</p>
+          </div>
+          <div class="pillar-cell">
+            <span class="pillar-num">03 / CUSTODY</span>
+            <h3>100% Local OAuth</h3>
+            <p>Credentials remain on your workstation at <code>~/.gmail-mcp/token.json</code> with <code>gmail.modify</code> scope only &mdash; no permanent delete.</p>
+          </div>
+        </div>
+
+        <div class="capabilities-grid" data-reveal>
+          <div class="cap-item">
+            <span class="cap-code">SEARCH</span>
+            <h3>Full Query Syntax</h3>
+            <p>Filter by sender, subject, labels, date bounds, attachments, and paginated cursor tokens.</p>
+          </div>
+          <div class="cap-item">
+            <span class="cap-code">THREADS</span>
+            <h3>Full Thread Context</h3>
+            <p>Inspect decoded MIME bodies, headers, and entire multi-turn email conversations.</p>
+          </div>
+          <div class="cap-item">
+            <span class="cap-code">DRAFTS</span>
+            <h3>Thread-Bound Compose</h3>
+            <p>Save properly threaded drafts, reply, reply-all, or forward with optional prepended notes.</p>
+          </div>
+          <div class="cap-item">
+            <span class="cap-code">TAXONOMY</span>
+            <h3>Nested Labels</h3>
+            <p>Create hierarchical <code>/</code> labels, list unread counts, archive, star, or toggle read state.</p>
+          </div>
+          <div class="cap-item">
+            <span class="cap-code">BULK OPS</span>
+            <h3>1,000-Message Batches</h3>
+            <p>Apply batch label mutations or recoverable Trash moves in high-throughput single calls.</p>
+          </div>
+          <div class="cap-item">
+            <span class="cap-code">FILES</span>
+            <h3>On-Demand Payloads</h3>
+            <p>Fetch base64 attachment contents selectively for invoices, PDFs, and contracts.</p>
+          </div>
+          <div class="cap-item">
+            <span class="cap-code">CONTACTS</span>
+            <h3>Address Extraction</h3>
+            <p>Deduplicate sender/recipient lists from queries and rank your top 50 frequent contacts.</p>
+          </div>
+          <div class="cap-item">
+            <span class="cap-code">FORMAT</span>
+            <h3>Structured Outputs</h3>
+            <p>Render clean JSON arrays, Markdown tables, or compact summaries tailored for context budgets.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- All 22 MCP Tools Index -->
+    <section class="section" id="tools">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div class="eyebrow">
+            <span class="eyebrow-bar" aria-hidden="true"></span>
+            <span>Zod Validated &middot; Strict JSON &middot; 22 Endpoints</span>
+          </div>
+          <h2 class="section-title">Complete MCP tool reference</h2>
+          <p class="section-subtitle">Every tool validates inputs via Zod and returns actionable diagnostic messages on auth or quota errors.</p>
+        </div>
+
+        <div class="tools-grid" data-reveal>
+          <div class="tool-group">
+            <h3 class="tool-group-title">01 &middot; Search &amp; Read (4)</h3>
+            <div class="tool-item"><code>search_emails</code><span>Gmail query search with pagination</span></div>
+            <div class="tool-item"><code>get_email</code><span>Full message headers, body &amp; attachments</span></div>
+            <div class="tool-item"><code>get_thread</code><span>Complete multi-message conversation thread</span></div>
+            <div class="tool-item"><code>get_attachment</code><span>Fetch decoded attachment payload</span></div>
+          </div>
+
+          <div class="tool-group">
+            <h3 class="tool-group-title">02 &middot; Compose &amp; Drafts (4)</h3>
+            <div class="tool-item"><code>create_draft</code><span>Save draft (optionally bound to thread)</span></div>
+            <div class="tool-item"><code>send_email</code><span>Send plain-text or HTML message</span></div>
+            <div class="tool-item"><code>reply_email</code><span>Reply or reply-all keeping headers</span></div>
+            <div class="tool-item"><code>forward_email</code><span>Forward with prepended operator note</span></div>
+          </div>
+
+          <div class="tool-group">
+            <h3 class="tool-group-title">03 &middot; Organize &amp; Bulk (7)</h3>
+            <div class="tool-item"><code>modify_email</code><span>Add or remove label IDs on one message</span></div>
+            <div class="tool-item"><code>batch_modify_emails</code><span>Batch label update up to 1,000 messages</span></div>
+            <div class="tool-item"><code>advanced_filter</code><span>Query + bulk action with dry-run default</span></div>
+            <div class="tool-item"><code>trash_email</code><span>Move to 30-day recoverable Trash</span></div>
+            <div class="tool-item"><code>untrash_email</code><span>Restore message from Trash</span></div>
+            <div class="tool-item"><code>batch_trash_emails</code><span>Bulk trash up to 1,000 messages</span></div>
+            <div class="tool-item"><code>mark_spam</code><span>Quarantine message(s) into Spam</span></div>
+          </div>
+
+          <div class="tool-group">
+            <h3 class="tool-group-title">04 &middot; Labels, Extract &amp; Profile (7)</h3>
+            <div class="tool-item"><code>list_labels</code><span>All system/user labels &amp; unread counts</span></div>
+            <div class="tool-item"><code>create_label</code><span>Create label with nested <code>/</code> paths</span></div>
+            <div class="tool-item"><code>delete_label</code><span>Remove user-created label</span></div>
+            <div class="tool-item"><code>extract_addresses</code><span>Extract deduplicated query addresses</span></div>
+            <div class="tool-item"><code>format_emails</code><span>Render query output as JSON or table</span></div>
+            <div class="tool-item"><code>get_profile</code><span>Authenticated mailbox &amp; thread counts</span></div>
+            <div class="tool-item"><code>get_frequent_contacts</code><span>Top 50 contacts ranked from sent mail</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison Matrix -->
+    <section class="section section-surface" id="compare">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <h2 class="section-title">How it compares against fragmented SaaS stacks</h2>
+          <p class="section-subtitle">Replace $150&ndash;$400+/mo in separate lookup, verification, and sequencing subscriptions with local Gmail control plus pay-per-hit data.</p>
+        </div>
+
+        <div class="table-scroll" data-reveal>
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th>Fragmented SaaS Stack<small>Apollo + Hunter + ZeroBounce + Gmail</small></th>
+                <th>Generic Prompt Packs<small>Prompt-only wrappers</small></th>
+                <th class="highlight-col">Gmail MCP + Command Center</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Direct Gmail reading, labels &amp; drafts</td>
+                <td>Manual copy-paste or cloud OAuth proxy</td>
+                <td>No &mdash; text chat only</td>
+                <td class="highlight-col"><strong>Yes &mdash; 22 local MCP tools</strong></td>
+              </tr>
+              <tr>
+                <td>Work-email waterfall + SMTP &amp; catch-all verify</td>
+                <td>3+ separate subscriptions &amp; keys</td>
+                <td>No &mdash; guesses first@domain</td>
+                <td class="highlight-col"><strong>Built-in via Agensi (zero API keys)</strong></td>
+              </tr>
+              <tr>
+                <td>Company enrichment &amp; customer reviews</td>
+                <td>Extra enrichment &amp; scraping seats</td>
+                <td>Hallucinates milestones</td>
+                <td class="highlight-col"><strong>80+ datapoints, Google &amp; Trustpilot</strong></td>
+              </tr>
+              <tr>
+                <td>PII shield &amp; prompt-injection defense</td>
+                <td>Not engineered for agent prompts</td>
+                <td>Probabilistic prompt instructions</td>
+                <td class="highlight-col"><strong>Deterministic Python pre-screener</strong></td>
+              </tr>
+              <tr>
+                <td>Pre-send deliverability &amp; placeholder gate</td>
+                <td>Manual eye review</td>
+                <td>Inconsistent LLM self-checks</td>
+                <td class="highlight-col"><strong>Deterministic 0&ndash;100 SEND/REVISE/HOLD</strong></td>
+              </tr>
+              <tr>
+                <td>Cost structure</td>
+                <td>$150&ndash;$400+/month recurring seats</td>
+                <td>One-time text prompt</td>
+                <td class="highlight-col"><strong>Free local MCP + $8.49 pack + per-hit data</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Step Setup + Client Configs -->
+    <section class="section" id="setup">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <h2 class="section-title">Set up locally in 3 steps</h2>
+          <p class="section-subtitle">Authorize directly against Google's Gmail API and connect any MCP client with one command.</p>
+        </div>
+
+        <div class="steps" data-reveal>
+          <div class="step">
+            <div class="step-number">01</div>
+            <div class="step-content">
+              <h3>Google Cloud Project &amp; OAuth Consent</h3>
+              <p>Open <a href="https://console.cloud.google.com/" target="_blank" rel="noopener">Google Cloud Console</a>, create a project, enable the <strong>Gmail API</strong>, and add your own Gmail address as a Test User under OAuth Consent Screen.</p>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-number">02</div>
+            <div class="step-content">
+              <h3>Save Desktop App Credentials</h3>
+              <p>Create an <strong>OAuth Client ID</strong> (Desktop app) and save the downloaded file locally as <code>~/.gmail-mcp/credentials.json</code>.</p>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-number">03</div>
+            <div class="step-content">
+              <h3>Run the Automated Setup Wizard</h3>
+              <div class="step-code">
+                <code>npx @sar333/gmail-mcp-server setup</code>
+                <button class="copy-small" type="button" onclick="copyText('npx @sar333/gmail-mcp-server setup', this)">Copy</button>
+              </div>
+              <p>Configures your MCP client automatically, completes local OAuth authentication, and verifies status via <code>npx @sar333/gmail-mcp-server doctor</code>.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bezel-outer" data-reveal>
+          <div class="bezel-inner-dark">
+            <div class="tab-buttons" role="tablist" aria-label="MCP client configurations">
+              <button class="tab-btn active" type="button" role="tab" aria-selected="true" onclick="switchTab('claude-desktop', this)">Claude Desktop</button>
+              <button class="tab-btn" type="button" role="tab" aria-selected="false" onclick="switchTab('claude-code', this)">Claude Code</button>
+              <button class="tab-btn" type="button" role="tab" aria-selected="false" onclick="switchTab('cursor', this)">Cursor</button>
+            </div>
+
+            <div class="tab-content" id="tab-claude-desktop">
+              <div class="config-path">~/Library/Application Support/Claude/claude_desktop_config.json</div>
+              <pre><code>{
+  "mcpServers": {
+    "gmail": {
+      "command": "npx",
+      "args": ["-y", "@sar333/gmail-mcp-server"]
+    }
+  }
+}</code></pre>
+            </div>
+
+            <div class="tab-content hidden" id="tab-claude-code">
+              <div class="config-path">~/.claude/mcp.json</div>
+              <pre><code>{
+  "mcpServers": {
+    "gmail": {
+      "command": "npx",
+      "args": ["-y", "@sar333/gmail-mcp-server"]
+    }
+  }
+}</code></pre>
+            </div>
+
+            <div class="tab-content hidden" id="tab-cursor">
+              <div class="config-path">.cursor/mcp.json</div>
+              <pre><code>{
+  "mcpServers": {
+    "gmail": {
+      "command": "npx",
+      "args": ["-y", "@sar333/gmail-mcp-server"]
+    }
+  }
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-surface" id="faq">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <h2 class="section-title">Frequently asked questions</h2>
+          <p class="section-subtitle">Technical clarity on OAuth custody, managed Agensi keys, Standalone Mode, and client compatibility.</p>
+        </div>
+
+        <div class="faq-list" data-reveal>
+          <details class="faq-item" open>
+            <summary>How do I connect Gmail to Claude Desktop, Claude Code, or Cursor?</summary>
+            <p>Install Node.js 18+, download a Desktop OAuth <code>credentials.json</code> from Google Cloud Console with the Gmail API enabled (adding yourself as a Test User), and run <code>npx @sar333/gmail-mcp-server setup</code>. The wizard writes the client config and completes local OAuth automatically.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>What is the difference between Gmail MCP Server and the Gmail Command Center skill pack on Agensi.io?</summary>
+            <p><strong>Gmail MCP Server</strong> is the free MIT-licensed MCP server exposing 22 Gmail API tools. <strong>Gmail Command Center</strong> on Agensi.io is a 5-skill AI agent pack + 3 deterministic Python guardrail scripts orchestrating inbox triage, CRM exports, verified outreach, and thread replies across local Gmail MCP and Agensi live data tools.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Do I need separate Apollo, Hunter, ZeroBounce, or BounceBan API keys?</summary>
+            <p>No. When running Gmail Command Center through Agensi.io, email finding, SMTP/catch-all verification, company enrichment, and Google/Trustpilot lookups execute on Agensi's managed keys per call from one balance, and failed lookups cost nothing.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Is Gmail MCP Server safe and private? Does it ever auto-send emails?</summary>
+            <p>Yes. Gmail MCP Server runs 100% locally with zero third-party proxy servers or telemetry, stores tokens at <code>~/.gmail-mcp/token.json</code>, and requests only <code>gmail.modify</code> scope (no permanent delete). Command Center adds metadata-first PII/injection screening and draft-first outreach so nothing sends without explicit approval.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can I use Gmail Command Center before connecting local Gmail MCP?</summary>
+            <p>Yes. Every skill supports Standalone Mode on pasted messages, conversation threads, domain lists, or CSV exports using live Agensi tools and deterministic local scripts &mdash; and includes <code>gmail-setup-doctor</code> to connect local Gmail MCP in under 3 minutes.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Which AI agents and coding assistants are supported?</summary>
+            <p>Gmail MCP Server supports Claude Desktop, Claude Code, Cursor, Windsurf, Codex CLI, Gemini CLI, and any compliant MCP client. Gmail Command Center follows the open <code>SKILL.md</code> format across 20+ agents connected to Agensi MCP including Claude, ChatGPT, Cursor, Claude Code, Codex CLI, Gemini CLI, and OpenClaw.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Architectural Obsidian Footer -->
   <footer class="footer">
     <div class="container">
       <div class="footer-content">
         <div class="footer-left">
-          <span class="footer-logo">📧 Gmail MCP Server</span>
-          <span class="footer-copy">Built by <a href="https://github.com/neutral-Stage" target="_blank" rel="noopener"
-              style="color: inherit; text-decoration: underline; text-underline-offset: 4px;">neutral-Stage</a> · MIT
-            License · Open Source</span>
+          <span class="footer-logo">
+            <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <rect width="64" height="64" rx="14" fill="#1A2029" />
+              <path d="M13 20.5C13 18.8431 14.3431 17.5 16 17.5H27.5V46.5H16C14.3431 46.5 13 45.1569 13 43.5V20.5Z" fill="#F5F6F7" />
+              <path d="M36.5 17.5H48C49.6569 17.5 51 18.8431 51 20.5V43.5C51 45.1569 49.6569 46.5 48 46.5H36.5V17.5Z" fill="#F5F6F7" fill-opacity="0.9" />
+              <path d="M13 21.5L27.5 31.8V36.4L13 26.1V21.5Z" fill="#1A2029" />
+              <path d="M51 21.5L36.5 31.8V36.4L51 26.1V21.5Z" fill="#1A2029" />
+              <rect x="30" y="13" width="4" height="38" rx="1" fill="#C93B2B" />
+            </svg>
+            <span>Gmail MCP Server</span>
+          </span>
+          <span class="footer-copy">Built by <a href="https://github.com/neutral-Stage" target="_blank" rel="noopener" style="text-decoration: underline; text-underline-offset: 4px;">neutral-Stage</a> &middot; MIT License &middot; Open Source</span>
         </div>
+
         <div class="footer-right">
           <a href="gmail-prompt-injection-shield.html">Privacy Shield Guide</a>
           <a href="gmail-cold-outreach-mcp.html">Verified Outreach Guide</a>

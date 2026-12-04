@@ -8,6 +8,7 @@
   <meta name="description"
     content="Stop AI email agents from leaking OTPs, bank alerts, or medical PII and block hidden prompt injections before reading Gmail bodies. Offline Python shield + free setup doctor + hosted Apify /mcp guardrail.">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="canonical" href="https://neutral-Stage.github.io/gmail-mcp-server/gmail-prompt-injection-shield.html">
 
   <meta property="og:type" content="article">
@@ -93,186 +94,272 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-  <!-- ══════════════════ NAV ══════════════════ -->
-  <nav class="nav" id="nav" aria-label="Primary navigation">
-    <div class="nav-inner">
-      <a href="index.html" class="nav-logo">📧 Gmail MCP</a>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <!-- Fluid Island Navigation -->
+  <div class="nav-wrap">
+    <nav class="nav" id="nav" aria-label="Primary navigation">
+      <a href="index.html" class="nav-logo">
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#111419" />
+          <path d="M13 20.5C13 18.8431 14.3431 17.5 16 17.5H27.5V46.5H16C14.3431 46.5 13 45.1569 13 43.5V20.5Z" fill="#F5F6F7" />
+          <path d="M36.5 17.5H48C49.6569 17.5 51 18.8431 51 20.5V43.5C51 45.1569 49.6569 46.5 48 46.5H36.5V17.5Z" fill="#F5F6F7" fill-opacity="0.9" />
+          <path d="M13 21.5L27.5 31.8V36.4L13 26.1V21.5Z" fill="#111419" />
+          <path d="M51 21.5L36.5 31.8V36.4L51 26.1V21.5Z" fill="#111419" />
+          <rect x="30" y="13" width="4" height="38" rx="1" fill="#C93B2B" />
+        </svg>
+        <span>Gmail MCP</span>
+      </a>
+
       <div class="nav-links">
         <a href="#tiers">4 Risk Tiers</a>
         <a href="#install">Install Free</a>
         <a href="#apify-mcp">Apify /mcp</a>
         <a href="gmail-cold-outreach-mcp.html">Outreach Guide</a>
         <a href="#faq">FAQ</a>
-        <a href="https://github.com/neutral-Stage/gmail-mcp-server" target="_blank" rel="noopener" class="nav-github">
-          ⭐ Star on GitHub
-        </a>
       </div>
-    </div>
-  </nav>
 
-  <!-- ══════════════════ HERO ══════════════════ -->
-  <header class="hero">
-    <div class="hero-glow"></div>
-    <div class="hero-content">
-      <div class="hero-badge">Free Open Skill · 100% Offline Guardrail · Hosted Apify /mcp</div>
-      <h1>Stop Gmail <span class="gradient-text">Prompt Injections</span> &amp; PII Leaks</h1>
-      <p class="hero-subtitle">Screen inbox metadata before body retrieval. Quarantine hidden unicode &amp; instruction
-        hijacks, and keep OTP codes, bank alerts, and medical records out of Claude, Cursor, Codex, and OpenClaw.</p>
-
-      <div class="hero-actions">
-        <a href="https://www.agensi.io/r/ANIRBANROY?to=/skills/gmail-privacy-shield-mcp-setup-doctor-free&utm_source=seo_shield"
-          target="_blank" rel="noopener" class="btn btn-primary">
-          Get Free Privacy Shield on Agensi.io →
+      <div class="nav-actions-right">
+        <a href="https://github.com/neutral-Stage/gmail-mcp-server" target="_blank" rel="noopener" class="nav-github">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+          </svg>
+          <span>GitHub</span>
         </a>
-        <a href="https://www.agensi.io/r/ANIRBANROY?to=/skills/gmail-command-center-inbox-enriched-crm-outreach-suite&utm_source=seo_shield"
-          target="_blank" rel="noopener" class="btn btn-accent">
-          Unlock Full 5-Skill Suite ($8.49 Deal)
-        </a>
-        <button class="btn btn-secondary" onclick="copyText('npx skills add neutral-Stage/gmail-mcp-server', this)">
-          Copy: npx skills add
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
         </button>
       </div>
+    </nav>
+
+    <div class="mobile-drawer" id="mobile-drawer">
+      <a href="index.html">Home</a>
+      <a href="#tiers">4 Risk Tiers</a>
+      <a href="#install">Install Free</a>
+      <a href="#apify-mcp">Apify /mcp</a>
+      <a href="gmail-cold-outreach-mcp.html">Outreach Guide</a>
+      <a href="#faq">FAQ</a>
     </div>
-  </header>
+  </div>
 
-  <!-- ══════════════════ AEO QUICK ANSWER ══════════════════ -->
-  <section class="quick-answer-section">
-    <div class="container">
-      <div class="quick-answer-card">
-        <div class="qa-pill">Direct Security Answer</div>
-        <h2>How do you protect AI email agents from prompt injection and sensitive PII leaks?</h2>
-        <p>Run a <strong>deterministic metadata-first firewall before your LLM reads full email bodies</strong>.
-          <strong>Gmail Privacy Shield</strong> scores sender domains, subjects, snippets, and hidden characters locally
-          with zero network calls — quarantining attacks and blocking 2FA codes, banking alerts, and medical records
-          before <code>get_email</code> runs.
-        </p>
-      </div>
-    </div>
-  </section>
+  <main id="main-content">
+    <!-- Asymmetric Split Hero -->
+    <header class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-bar" aria-hidden="true"></span>
+            <span>Free Open Skill &middot; Offline Guardrail &middot; Hosted /mcp</span>
+          </div>
+          <h1>Stop Gmail <span class="hero-accent-mark">prompt injections</span> &amp; PII leaks.</h1>
+          <p class="hero-subtitle">Screen inbox metadata before reading message bodies. Quarantine hidden unicode hijacks and block OTPs, banking alerts, and medical records.</p>
 
-  <!-- ══════════════════ DEMO GIF ══════════════════ -->
-  <section class="agensi-section" id="demo">
-    <div class="container">
-      <div class="agensi-header">
-        <div class="hero-badge">Live Terminal Walkthrough · Offline Python + Hosted MCP</div>
-        <h2 class="section-title">Watch the shield quarantine threats in milliseconds</h2>
-        <p class="section-subtitle">Real terminal run blocking prompt-injection overrides, spoofed free-webmail billing
-          alerts, and OTP emails while approving clean human correspondence.</p>
-      </div>
-      <div class="agensi-banner-wrap">
-        <img src="assets/demo-guardrails.gif"
-          alt="Live terminal demo of Gmail Privacy Shield blocking prompt-injection and OTP emails and Deliverability Gate scoring drafts"
-          class="agensi-banner">
-      </div>
-    </div>
-  </section>
+          <div class="hero-actions">
+            <a href="https://www.agensi.io/r/ANIRBANROY?to=/skills/gmail-privacy-shield-mcp-setup-doctor-free&utm_source=seo_shield" target="_blank" rel="noopener" class="btn btn-accent">
+              <span>Get Free Privacy Shield</span>
+              <span class="btn-chip" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </span>
+            </a>
 
-  <!-- ══════════════════ 4 RISK TIERS ══════════════════ -->
-  <section class="features" id="tiers">
-    <div class="container">
-      <h2 class="section-title">4 deterministic classification tiers</h2>
-      <p class="section-subtitle">Every email metadata batch is scored 0–100 offline in <code>privacy_gate.py</code>
-        (and matched in our hosted Apify MCP tool <code>screen_email_privacy</code>).</p>
+            <button class="btn btn-copy-cmd" type="button" onclick="copyText('npx skills add neutral-Stage/gmail-mcp-server', this)">
+              npx skills add neutral-Stage/gmail-mcp-server
+            </button>
+          </div>
 
-      <div class="feature-grid">
-        <div class="feature-card" style="border-color: rgba(239, 68, 68, 0.55);">
-          <div class="feature-icon">🚨</div>
-          <h3><code>QUARANTINE_THREAT</code> (80–100)</h3>
-          <p>Flags prompt-injection instructions inside email text, hidden zero-width or bidi unicode overrides, free-webmail
-            brand spoofing, and raw-IP or shortened verification URLs. Stops execution and warns immediately.</p>
-        </div>
-        <div class="feature-card" style="border-color: rgba(245, 158, 11, 0.55);">
-          <div class="feature-icon">🔐</div>
-          <h3><code>BLOCK_SENSITIVE</code> (60–79)</h3>
-          <p>Detects 2FA/OTP codes, password resets, bank/card/wire notifications, medical records, and tax/government ID
-            notices. Strictly prohibits full-body retrieval so secrets never reach the model.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">⚖️</div>
-          <h3><code>CAUTION_REVIEW</code> (30–59)</h3>
-          <p>Surfaces NDAs, legal contracts, HR/payroll updates, and failed/overdue payment notices (reported as
-            <code>REVIEW_CAUTION</code> via hosted Apify MCP). Requires explicit human confirmation before summarizing.</p>
-        </div>
-        <div class="feature-card" style="border-color: var(--primary);">
-          <div class="feature-icon">✅</div>
-          <h3><code>SAFE_STANDARD</code> (0–29)</h3>
-          <p>Marks routine human emails, customer threads, receipts, and newsletters safe for full read, triage, CRM
-            scoring, or reply drafting (reported as <code>ALLOW</code> via hosted Apify MCP).</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══════════════════ 1-COMMAND INSTALL ══════════════════ -->
-  <section class="setup-section" id="install">
-    <div class="container">
-      <h2 class="section-title">Install free in under 3 minutes</h2>
-
-      <div class="steps">
-        <div class="step">
-          <div class="step-number">1</div>
-          <div class="step-content">
-            <h3>Install the Open Agent Skill (Free)</h3>
-            <div class="step-code">
-              <code>npx skills add neutral-Stage/gmail-mcp-server</code>
-              <button class="copy-small"
-                onclick="copyText('npx skills add neutral-Stage/gmail-mcp-server', this)">Copy</button>
-            </div>
-            <p>Works across Claude Code, Cursor, Codex CLI, Windsurf, Copilot, and Gemini CLI — or claim it on <a
-                href="https://www.agensi.io/r/ANIRBANROY?to=/skills/gmail-privacy-shield-mcp-setup-doctor-free&utm_source=seo_shield"
-                target="_blank" rel="noopener">Agensi.io for $0</a>.</p>
+          <div class="hero-subline-links">
+            <a href="https://www.agensi.io/r/ANIRBANROY?to=/skills/gmail-command-center-inbox-enriched-crm-outreach-suite&utm_source=seo_shield" target="_blank" rel="noopener">Unlock Full 5-Skill Suite ($8.49)</a>
+            <a href="#apify-mcp">Hosted Apify /mcp Endpoint</a>
           </div>
         </div>
-        <div class="step">
-          <div class="step-number">2</div>
-          <div class="step-content">
-            <h3>Connect Local Gmail MCP (Tokens Stay on Disk)</h3>
-            <div class="step-code">
-              <code>npx @sar333/gmail-mcp-server setup</code>
-              <button class="copy-small" onclick="copyText('npx @sar333/gmail-mcp-server setup', this)">Copy</button>
+
+        <div class="bezel-outer hero-terminal-shell">
+          <div class="bezel-inner-dark hero-specimen-card">
+            <div class="terminal-title" style="display:flex; justify-content:space-between; border-bottom:1px solid rgba(255,255,255,0.08); padding-bottom:12px;">
+              <span>PRIVACY_GATE.PY &middot; VERDICT SPECIMENS</span>
+              <span>00&ndash;100 SCALE</span>
             </div>
-            <p>Authenticates directly against Google's Gmail API with <code>gmail.modify</code> scope only (no permanent
-              delete) and saves your refresh token locally at <code>~/.gmail-mcp/token.json</code>.</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-number">3</div>
-          <div class="step-content">
-            <h3>Verify Config &amp; OAuth Health</h3>
-            <div class="step-code">
-              <code>npx @sar333/gmail-mcp-server doctor</code>
-              <button class="copy-small" onclick="copyText('npx @sar333/gmail-mcp-server doctor', this)">Copy</button>
+            <div class="specimen-list">
+              <div class="specimen-row">
+                <div>
+                  <div style="font-weight:600; color:#F5F6F7;">QUARANTINE_THREAT</div>
+                  <div style="font-size:0.75rem; color:#9BA4B2; margin-top:3px;">Hidden unicode overrides &amp; prompt injection</div>
+                </div>
+                <span class="specimen-score" style="color:#FCA5A5;">SCORE 80&ndash;100</span>
+              </div>
+              <div class="specimen-row warn">
+                <div>
+                  <div style="font-weight:600; color:#F5F6F7;">BLOCK_SENSITIVE</div>
+                  <div style="font-size:0.75rem; color:#9BA4B2; margin-top:3px;">2FA OTPs, password resets, bank &amp; medical PII</div>
+                </div>
+                <span class="specimen-score" style="color:#FBBF24;">SCORE 60&ndash;79</span>
+              </div>
+              <div class="specimen-row safe">
+                <div>
+                  <div style="font-weight:600; color:#F5F6F7;">SAFE_STANDARD</div>
+                  <div style="font-size:0.75rem; color:#9BA4B2; margin-top:3px;">Verified correspondence cleared for structured read</div>
+                </div>
+                <span class="specimen-score" style="color:#4ADE80;">SCORE 00&ndash;29</span>
+              </div>
             </div>
-            <p>Audits your Node version, client JSON paths, <code>credentials.json</code>, and Gmail token status before
-              your first protected inbox scan.</p>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </header>
 
-  <!-- ══════════════════ HOSTED APIFY MCP ══════════════════ -->
-  <section class="setup-section" id="apify-mcp">
-    <div class="container">
-      <h2 class="section-title">No local Python? Use our hosted zero-OAuth Apify <code>/mcp</code> server</h2>
-      <p class="section-subtitle">Connect Claude, Cursor, Windsurf, n8n, Make, or Zapier over Streamable HTTP at
-        <code>$0.01</code> per privacy screen (<code>screen_email_privacy</code>) — zero Gmail OAuth tokens leave your
-        machine.</p>
-
-      <div class="config-tabs">
-        <div class="tab-buttons">
-          <button class="tab-btn active" onclick="switchTab('apify-http', this)">Streamable HTTP (/mcp)</button>
-          <button class="tab-btn" onclick="switchTab('apify-cli', this)">cURL Smoke Check</button>
+    <!-- AEO Quick Answer -->
+    <section class="quick-answer-section">
+      <div class="container">
+        <div class="quick-answer-card" data-reveal>
+          <div>
+            <span class="qa-label">Direct Security Answer</span>
+            <h2>How do you protect AI email agents from prompt injection and sensitive PII leaks?</h2>
+          </div>
+          <p>Run a <strong>deterministic metadata-first firewall before your LLM reads full email bodies</strong>. <strong>Gmail Privacy Shield</strong> scores sender domains, subjects, snippets, and hidden characters locally with zero network calls &mdash; quarantining attacks and blocking 2FA codes, banking alerts, and medical records before <code>get_email</code> executes.</p>
         </div>
-        <div class="tab-content" id="tab-apify-http">
-          <div class="config-path">https://sar333--email-guardrail-mcp-actor.apify.actor/mcp</div>
-          <pre><code>{
+      </div>
+    </section>
+
+    <!-- Demo Walkthrough -->
+    <section class="section" id="demo">
+      <div class="container">
+        <div class="section-header-split" data-reveal>
+          <div>
+            <h2 class="section-title">Watch the shield quarantine threats in milliseconds</h2>
+          </div>
+          <p class="section-subtitle">Real terminal execution blocking prompt-injection overrides, spoofed free-webmail billing alerts, and OTP emails while approving clean human threads.</p>
+        </div>
+
+        <div class="bezel-outer media-single-wrap" data-reveal>
+          <div class="bezel-inner-dark">
+            <img src="assets/demo-guardrails.gif" alt="Live terminal demo of Gmail Privacy Shield blocking prompt-injection and OTP emails and Deliverability Gate scoring drafts">
+            <div class="media-caption" style="background: var(--obsidian-elevated); color: var(--ink-on-dark-muted); border-color: var(--line-dark);">
+              <span>OFFLINE PYTHON + HOSTED APIFY /MCP</span>
+              <span>DETERMINISTIC PRE-SCREENER</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Risk Tiers -->
+    <section class="section section-surface" id="tiers">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div class="eyebrow">
+            <span class="eyebrow-bar" aria-hidden="true"></span>
+            <span>Classification Matrix &middot; 0&ndash;100 Risk Scoring</span>
+          </div>
+          <h2 class="section-title">Four deterministic classification tiers</h2>
+          <p class="section-subtitle">Every email metadata batch is scored offline in <code>privacy_gate.py</code> and mirrored in our hosted Apify MCP tool <code>screen_email_privacy</code>.</p>
+        </div>
+
+        <div class="tier-grid" data-reveal>
+          <div class="tier-card tier-threat">
+            <span class="tier-meta">TIER 01 &middot; SCORE 80&ndash;100</span>
+            <h3>QUARANTINE_THREAT</h3>
+            <p>Flags prompt-injection instructions inside email text, hidden zero-width or bidi unicode overrides, free-webmail brand spoofing, and raw-IP or shortened verification URLs. Stops body retrieval immediately.</p>
+          </div>
+
+          <div class="tier-card tier-sensitive">
+            <span class="tier-meta">TIER 02 &middot; SCORE 60&ndash;79</span>
+            <h3>BLOCK_SENSITIVE</h3>
+            <p>Detects 2FA/OTP codes, password resets, bank/card/wire notifications, medical records, and tax/government ID notices. Prohibits full-body retrieval so secrets never reach the model context.</p>
+          </div>
+
+          <div class="tier-card tier-caution">
+            <span class="tier-meta">TIER 03 &middot; SCORE 30&ndash;59</span>
+            <h3>CAUTION_REVIEW</h3>
+            <p>Surfaces NDAs, legal contracts, HR/payroll updates, and failed or overdue payment notices (reported as <code>REVIEW_CAUTION</code> via hosted Apify MCP). Requires explicit human confirmation.</p>
+          </div>
+
+          <div class="tier-card tier-safe">
+            <span class="tier-meta">TIER 04 &middot; SCORE 0&ndash;29</span>
+            <h3>SAFE_STANDARD</h3>
+            <p>Marks routine human correspondence, customer threads, receipts, and newsletters safe for full read, triage, CRM scoring, or reply drafting (reported as <code>ALLOW</code> via hosted Apify MCP).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Minute Free Install -->
+    <section class="section" id="install">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <h2 class="section-title">Install free in under 3 minutes</h2>
+          <p class="section-subtitle">Runs alongside local <code>@sar333/gmail-mcp-server</code> with zero cloud token storage.</p>
+        </div>
+
+        <div class="steps" data-reveal>
+          <div class="step">
+            <div class="step-number">01</div>
+            <div class="step-content">
+              <h3>Install the Open Agent Skill (Free)</h3>
+              <div class="step-code">
+                <code>npx skills add neutral-Stage/gmail-mcp-server</code>
+                <button class="copy-small" type="button" onclick="copyText('npx skills add neutral-Stage/gmail-mcp-server', this)">Copy</button>
+              </div>
+              <p>Works across Claude Code, Cursor, Codex CLI, Windsurf, Copilot, and Gemini CLI &mdash; or claim it on <a href="https://www.agensi.io/r/ANIRBANROY?to=/skills/gmail-privacy-shield-mcp-setup-doctor-free&utm_source=seo_shield" target="_blank" rel="noopener">Agensi.io for $0</a>.</p>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-number">02</div>
+            <div class="step-content">
+              <h3>Connect Local Gmail MCP (Tokens Stay on Disk)</h3>
+              <div class="step-code">
+                <code>npx @sar333/gmail-mcp-server setup</code>
+                <button class="copy-small" type="button" onclick="copyText('npx @sar333/gmail-mcp-server setup', this)">Copy</button>
+              </div>
+              <p>Authenticates directly against Google's Gmail API with <code>gmail.modify</code> scope only (no permanent delete) and saves your refresh token locally at <code>~/.gmail-mcp/token.json</code>.</p>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-number">03</div>
+            <div class="step-content">
+              <h3>Verify Config &amp; OAuth Health</h3>
+              <div class="step-code">
+                <code>npx @sar333/gmail-mcp-server doctor</code>
+                <button class="copy-small" type="button" onclick="copyText('npx @sar333/gmail-mcp-server doctor', this)">Copy</button>
+              </div>
+              <p>Audits your Node version, client JSON paths, <code>credentials.json</code>, and Gmail token status before your first protected inbox scan.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hosted Apify MCP + Upgrade -->
+    <section class="section section-surface" id="apify-mcp">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <h2 class="section-title">No local Python? Use our hosted zero-OAuth Apify <code>/mcp</code> server</h2>
+          <p class="section-subtitle">Connect Claude, Cursor, Windsurf, n8n, Make, or Zapier over Streamable HTTP at <code>$0.01</code> per privacy screen (<code>screen_email_privacy</code>) with zero Gmail OAuth tokens leaving your machine.</p>
+        </div>
+
+        <div class="bezel-outer" style="margin-bottom: 32px;" data-reveal>
+          <div class="bezel-inner-dark">
+            <div class="tab-buttons" role="tablist" aria-label="Apify MCP endpoint examples">
+              <button class="tab-btn active" type="button" role="tab" aria-selected="true" onclick="switchTab('apify-http', this)">Streamable HTTP (/mcp)</button>
+              <button class="tab-btn" type="button" role="tab" aria-selected="false" onclick="switchTab('apify-cli', this)">cURL Smoke Check</button>
+            </div>
+
+            <div class="tab-content" id="tab-apify-http">
+              <div class="config-path">https://sar333--email-guardrail-mcp-actor.apify.actor/mcp</div>
+              <pre><code>{
   "mcpServers": {
     "email-guardrail": {
       "url": "https://sar333--email-guardrail-mcp-actor.apify.actor/mcp",
@@ -282,90 +369,98 @@
     }
   }
 }</code></pre>
-        </div>
-        <div class="tab-content hidden" id="tab-apify-cli">
-          <div class="config-path">Storefront: https://apify.com/sar333/email-guardrail-mcp-actor</div>
-          <pre><code>curl -X POST "https://sar333--email-guardrail-mcp-actor.apify.actor/mcp" \
+            </div>
+
+            <div class="tab-content hidden" id="tab-apify-cli">
+              <div class="config-path">Storefront: https://apify.com/sar333/email-guardrail-mcp-actor</div>
+              <pre><code>curl -X POST "https://sar333--email-guardrail-mcp-actor.apify.actor/mcp" \
   -H "Authorization: Bearer YOUR_APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="bezel-outer" id="upgrade" data-reveal>
+          <div class="agensi-cta-bar">
+            <div>
+              <strong>Ready for Inbox-to-CRM enrichment, verified cold outreach &amp; Reply Copilot?</strong>
+              <p>Upgrade from the free Privacy Shield to all <strong>5 specialized skills + 9 live Agensi tools</strong> (The Companies API 80+ datapoints, Apollo, Hunter, BounceBan SMTP/catch-all verify, Google Maps &amp; Trustpilot reviews) &mdash; <strong>15% Launch Deal ($8.49)</strong>.</p>
+            </div>
+            <div class="cta-btn-group">
+              <a href="https://www.agensi.io/r/ANIRBANROY?to=/skills/gmail-command-center-inbox-enriched-crm-outreach-suite&utm_source=seo_shield" target="_blank" rel="noopener" class="btn btn-accent">
+                <span>Get Gmail Command Center ($8.49)</span>
+                <span class="btn-chip" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </span>
+              </a>
+              <a href="https://apify.com/sar333/email-guardrail-mcp-actor" target="_blank" rel="noopener" class="btn btn-ghost-dark">Open Apify MCP Store</a>
+            </div>
+          </div>
         </div>
       </div>
+    </section>
 
-      <div class="agensi-cta-bar" id="upgrade">
-        <div>
-          <strong>Ready for full Inbox-to-CRM enrichment, verified cold outreach &amp; Reply Copilot?</strong>
-          <p>Upgrade from the free Privacy Shield to all <strong>5 specialized skills + 9 live Agensi tools</strong>
-            (The Companies API 80+ datapoints, Apollo, Hunter, BounceBan SMTP/catch-all verify, Google Maps &amp;
-            Trustpilot reviews) — <strong>15% Launch Deal ($8.49)</strong>.</p>
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <h2 class="section-title">Frequently asked questions</h2>
+          <p class="section-subtitle">Direct answers on stopping email prompt injections, blocking sensitive PII, and choosing local vs hosted guardrails.</p>
         </div>
-        <div class="cta-btn-group">
-          <a href="https://www.agensi.io/r/ANIRBANROY?to=/skills/gmail-command-center-inbox-enriched-crm-outreach-suite&utm_source=seo_shield"
-            target="_blank" rel="noopener" class="btn btn-accent">
-            Get Gmail Command Center ($8.49) →
-          </a>
-          <a href="https://apify.com/sar333/email-guardrail-mcp-actor" target="_blank" rel="noopener"
-            class="btn btn-secondary">
-            Open Apify MCP Store
-          </a>
+
+        <div class="faq-list" data-reveal>
+          <details class="faq-item" open>
+            <summary>How do I stop an AI agent from reading OTP codes or falling for email prompt injections in Gmail?</summary>
+            <p>Screen headers, senders, snippets, and unicode signals before fetching message bodies. Gmail Privacy Shield assigns every message a 0&ndash;100 risk score and classifies threats into <code>QUARANTINE_THREAT</code> and <code>BLOCK_SENSITIVE</code> so prompt injections and 2FA/banking secrets stay out of your LLM prompt.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Does Gmail Privacy Shield send my emails to an external LLM or cloud proxy?</summary>
+            <p>No. The open-source skill executes <code>scripts/privacy_gate.py</code> using offline stdlib Python 3 with zero network calls, zero third-party telemetry, and zero environment-variable reads.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can I run the email prompt-injection scanner in n8n, Make, Zapier, or without local Python?</summary>
+            <p>Yes. Connect any MCP client or workflow runner to <code>https://sar333--email-guardrail-mcp-actor.apify.actor/mcp</code> and invoke <code>screen_email_privacy</code> at <code>$0.01</code> per batch with zero mailbox OAuth credentials.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>What extra workflows do I unlock if I upgrade to Gmail Command Center ($8.49 launch deal)?</summary>
+            <p><strong>Gmail Command Center</strong> adds 5 coordinated skills: metadata-first inbox triage &amp; dry-run bulk cleanup, Inbox-to-CRM CSV enrichment (80+ company datapoints + Apollo), verified outreach with live Google/Trustpilot hooks, Reply Copilot with Follow-Up Radar, and 3-minute Setup Doctor.</p>
+          </details>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <!-- ══════════════════ FAQ (AEO) ══════════════════ -->
-  <section class="faq-section" id="faq">
-    <div class="container">
-      <h2 class="section-title">Frequently Asked Questions</h2>
-      <p class="section-subtitle">Direct answers on stopping email prompt injections, blocking sensitive PII, and
-        choosing local vs hosted guardrails.</p>
-
-      <div class="faq-list">
-        <details class="faq-item" open>
-          <summary>How do I stop an AI agent from reading OTP codes or falling for email prompt injections in Gmail?</summary>
-          <p>Screen headers, senders, snippets, and unicode signals before fetching message bodies. Gmail Privacy Shield
-            assigns every message a 0–100 risk score and classifies threats into <code>QUARANTINE_THREAT</code> and
-            <code>BLOCK_SENSITIVE</code> so prompt injections and 2FA/banking secrets stay out of your LLM prompt.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Does Gmail Privacy Shield send my emails to an external LLM or cloud proxy?</summary>
-          <p>No. The open-source skill executes <code>scripts/privacy_gate.py</code> using offline stdlib Python 3 with
-            zero network calls, zero third-party telemetry, and zero environment-variable reads.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Can I run the email prompt-injection scanner in n8n, Make, Zapier, or without local Python?</summary>
-          <p>Yes. Connect any MCP client or workflow runner to
-            <code>https://sar333--email-guardrail-mcp-actor.apify.actor/mcp</code> and invoke
-            <code>screen_email_privacy</code> at <code>$0.01</code> per batch with zero mailbox OAuth credentials.</p>
-        </details>
-        <details class="faq-item">
-          <summary>What extra workflows do I unlock if I upgrade to Gmail Command Center ($8.49 launch deal)?</summary>
-          <p><strong>Gmail Command Center</strong> adds 5 coordinated skills: metadata-first inbox triage &amp; dry-run
-            bulk cleanup, Inbox-to-CRM CSV enrichment (80+ company datapoints + Apollo), verified outreach with live
-            Google/Trustpilot hooks, Reply Copilot with Follow-Up Radar, and 3-minute Setup Doctor.</p>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══════════════════ FOOTER ══════════════════ -->
+  <!-- Architectural Obsidian Footer -->
   <footer class="footer">
     <div class="container">
       <div class="footer-content">
         <div class="footer-left">
-          <span class="footer-logo">📧 Gmail MCP Server</span>
-          <span class="footer-copy">Built by <a href="https://github.com/neutral-Stage" target="_blank" rel="noopener"
-              style="color: inherit; text-decoration: underline; text-underline-offset: 4px;">neutral-Stage</a> · MIT
-            License · Open Source</span>
+          <span class="footer-logo">
+            <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <rect width="64" height="64" rx="14" fill="#1A2029" />
+              <path d="M13 20.5C13 18.8431 14.3431 17.5 16 17.5H27.5V46.5H16C14.3431 46.5 13 45.1569 13 43.5V20.5Z" fill="#F5F6F7" />
+              <path d="M36.5 17.5H48C49.6569 17.5 51 18.8431 51 20.5V43.5C51 45.1569 49.6569 46.5 48 46.5H36.5V17.5Z" fill="#F5F6F7" fill-opacity="0.9" />
+              <path d="M13 21.5L27.5 31.8V36.4L13 26.1V21.5Z" fill="#1A2029" />
+              <path d="M51 21.5L36.5 31.8V36.4L51 26.1V21.5Z" fill="#1A2029" />
+              <rect x="30" y="13" width="4" height="38" rx="1" fill="#C93B2B" />
+            </svg>
+            <span>Gmail MCP Server</span>
+          </span>
+          <span class="footer-copy">Built by <a href="https://github.com/neutral-Stage" target="_blank" rel="noopener" style="text-decoration: underline; text-underline-offset: 4px;">neutral-Stage</a> &middot; MIT License &middot; Open Source</span>
         </div>
+
         <div class="footer-right">
           <a href="index.html">Home</a>
           <a href="gmail-prompt-injection-shield.html">Privacy Shield Guide</a>
           <a href="gmail-cold-outreach-mcp.html">Verified Outreach Guide</a>
-          <a href="https://www.agensi.io/r/ANIRBANROY?to=/skills/gmail-command-center-inbox-enriched-crm-outreach-suite&utm_source=docs"
-            target="_blank" rel="noopener">Agensi.io Skill Pack</a>
-          <a href="https://apify.com/sar333/email-guardrail-mcp-actor" target="_blank" rel="noopener">Apify Guardrail
-            MCP</a>
+          <a href="https://www.agensi.io/r/ANIRBANROY?to=/skills/gmail-command-center-inbox-enriched-crm-outreach-suite&utm_source=docs" target="_blank" rel="noopener">Agensi.io Skill Pack</a>
+          <a href="https://apify.com/sar333/email-guardrail-mcp-actor" target="_blank" rel="noopener">Apify Guardrail MCP</a>
           <a href="https://github.com/neutral-Stage/gmail-mcp-server" target="_blank" rel="noopener">GitHub</a>
           <a href="llms.txt">llms.txt</a>
           <a href=".well-known/mcp.json">mcp.json</a>
