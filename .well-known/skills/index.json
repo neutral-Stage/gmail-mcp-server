@@ -8,6 +8,15 @@
         "references/gmail-setup-cheatsheet.md",
         "scripts/privacy_gate.py"
       ]
+    },
+    {
+      "name": "email-deliverability-gate",
+      "description": "Deterministic offline audit for cold-email and reply drafts (0-100 SEND_READY, REVISE, or HOLD) blocking unfilled placeholders, unverified recipients, spam triggers, deceptive Re:/Fwd: prefixes, and binding commitments before Gmail draft staging.",
+      "files": [
+        "SKILL.md",
+        "references/deliverability-rubric.md",
+        "scripts/deliverability_gate.py"
+      ]
     }
   ]
 }
