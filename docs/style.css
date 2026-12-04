@@ -806,11 +806,16 @@ html.js-ready [data-reveal].is-visible {
   flex-direction: column;
 }
 
-.media-frame img {
+.media-frame img,
+.media-frame video {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.media-frame video {
+  background: var(--obsidian);
 }
 
 .media-single-wrap {

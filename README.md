@@ -4,41 +4,42 @@
   <img src="docs/assets/og-banner.jpg" alt="Gmail MCP Server and Gmail Command Center AI Agent Skill Pack" width="840" />
 </p>
 
-<h1 align="center">📧 Gmail MCP Server</h1>
+<h1 align="center">Gmail MCP Server</h1>
 
 <p align="center">
   <strong>Open-source, 100% local Gmail MCP server (22 tools) for AI agents</strong> — search, read, draft, send, label, and organize Gmail via Claude Desktop, Claude Code, Cursor, Codex CLI, Windsurf, VS Code Copilot, and Gemini CLI.
 </p>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/@sar333/gmail-mcp-server"><img src="https://img.shields.io/npm/v/@sar333/gmail-mcp-server?color=%2300d4aa&style=flat-square" alt="npm version" /></a>
-  <a href="https://github.com/neutral-Stage/gmail-mcp-server/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/neutral-Stage/gmail-mcp-server/ci.yml?branch=main&style=flat-square&label=CI" alt="CI Status" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="MIT License" /></a>
-  <a href="https://nodejs.org"><img src="https://img.shields.io/badge/node-%3E%3D18-brightgreen?style=flat-square" alt="Node.js >= 18" /></a>
-  <a href="server.json"><img src="https://img.shields.io/badge/MCP_Registry-22_tools-purple?style=flat-square" alt="Official MCP Registry Compatible" /></a>
-  <a href="https://www.agensi.io/r/ANIRBANROY?to=/skills/gmail-command-center-inbox-enriched-crm-outreach-suite&utm_source=github"><img src="https://img.shields.io/badge/Agensi.io-5--Skill_Pack_%248.49-00d4aa?style=flat-square" alt="Gmail Command Center on Agensi.io ($8.49 Launch Deal)" /></a>
-  <a href="https://skills.sh/neutral-stage/gmail-mcp-server/gmail-privacy-shield"><img src="https://img.shields.io/badge/skills.sh-Free_Privacy_Shield-3b82f6?style=flat-square" alt="Install free Gmail Privacy Shield via npx skills add" /></a>
-  <a href="https://apify.com/sar333/email-guardrail-mcp-actor"><img src="https://img.shields.io/badge/Apify_Store-Guardrail_MCP-ff9013?style=flat-square" alt="Email Guardrail MCP Actor on Apify Store" /></a>
+  <a href="https://www.npmjs.com/package/@sar333/gmail-mcp-server"><img src="https://img.shields.io/npm/v/@sar333/gmail-mcp-server?color=111419&style=flat-square" alt="npm version" /></a>
+  <a href="https://github.com/neutral-Stage/gmail-mcp-server/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/neutral-Stage/gmail-mcp-server/ci.yml?branch=main&style=flat-square&label=CI&color=111419" alt="CI Status" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-111419?style=flat-square" alt="MIT License" /></a>
+  <a href="https://nodejs.org"><img src="https://img.shields.io/badge/node-%3E%3D18-111419?style=flat-square" alt="Node.js >= 18" /></a>
+  <a href="server.json"><img src="https://img.shields.io/badge/MCP_Registry-22_tools-111419?style=flat-square" alt="Official MCP Registry Compatible" /></a>
+  <a href="https://www.agensi.io/r/ANIRBANROY?to=/skills/gmail-command-center-inbox-enriched-crm-outreach-suite&utm_source=github"><img src="https://img.shields.io/badge/Agensi.io-5--Skill_Pack_%248.49-C93B2B?style=flat-square" alt="Gmail Command Center on Agensi.io ($8.49 Launch Deal)" /></a>
+  <a href="https://skills.sh/neutral-stage/gmail-mcp-server/gmail-privacy-shield"><img src="https://img.shields.io/badge/skills.sh-Free_Privacy_Shield-111419?style=flat-square" alt="Install free Gmail Privacy Shield via npx skills add" /></a>
+  <a href="https://apify.com/sar333/email-guardrail-mcp-actor"><img src="https://img.shields.io/badge/Apify_Store-Guardrail_MCP-111419?style=flat-square" alt="Email Guardrail MCP Actor on Apify Store" /></a>
   <a href="https://glama.ai/mcp/servers/neutral-Stage/gmail-mcp-server"><img src="https://glama.ai/mcp/servers/neutral-Stage/gmail-mcp-server/badges/score.svg" alt="Glama MCP Server Quality Score" /></a>
 </p>
 
 <p align="center">
   <a href="#-quick-start">Quick Start</a> ·
-  <a href="#-companion-ai-agent-skills-free-via-skillssh--full-suite-on-agensiio">Agent Skills</a> ·
+  <a href="#companion-ai-agent-skills-free-via-skillssh--full-suite-on-agensiio">Agent Skills</a> ·
   <a href="#-tools-22-tools">22 Tools</a> ·
   <a href="#%EF%B8%8F-client-configuration-8-ai-clients">8 AI Clients</a> ·
-  <a href="#-frequently-asked-questions">FAQ</a> ·
+  <a href="https://neutral-Stage.github.io/gmail-mcp-server/gmail-prompt-injection-shield.html">Privacy Shield Guide</a> ·
+  <a href="https://neutral-Stage.github.io/gmail-mcp-server/gmail-cold-outreach-mcp.html">Outreach Guide</a> ·
   <a href="https://neutral-Stage.github.io/gmail-mcp-server/">Docs Site</a> ·
   <a href="llms.txt">llms.txt</a>
 </p>
 
 <p align="center">
-  <strong>⭐ If you find this project useful, please star the repo on GitHub so other developers and AI builders can discover it! ⭐</strong>
+  <strong>If you find this project useful, please star the repository so other developers and AI builders can discover it.</strong>
 </p>
 
 ---
 
-## 🎯 Companion AI Agent Skills (Free via `skills.sh` + Full Suite on Agensi.io)
+## Companion AI Agent Skills (Free via `skills.sh` + Full Suite on Agensi.io)
 
 **Gmail MCP Server** gives your AI agent 22 low-level Gmail tools for free.  
 Pair it with our open-standard `SKILL.md` skills for turnkey, guardrailed workflows across Claude Code, Cursor, Codex CLI, Windsurf, Copilot, and Gemini CLI:
