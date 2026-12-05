@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gmail Inbox-to-CRM Enrichment &amp; Lead Scoring MCP | No Apollo or Clay Keys</title>
+  <meta name="description"
+    content="Turn Gmail sent history into an enriched Tier 1-4 crm_contacts.csv using @sar333/gmail-mcp-server + Gmail Command Center. Strips bots & internal teammates, adds 80+ company datapoints, Apollo profiles, and Trustpilot/Google review briefs with zero monthly subscriptions.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="canonical" href="https://neutral-Stage.github.io/gmail-mcp-server/gmail-inbox-to-crm-mcp.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Gmail Inbox-to-CRM Enrichment &amp; Lead Scoring MCP | No Apollo or Clay Keys">
+  <meta property="og:description"
+    content="5-step deterministic pipeline: extract Gmail sent contacts, strip noreply bots & teammates, score Tier 1-4 relationships, enrich with 80+ company datapoints & reviews, and export crm_contacts.csv.">
+  <meta property="og:url" content="https://neutral-Stage.github.io/gmail-mcp-server/gmail-inbox-to-crm-mcp.html">
+  <meta property="og:image" content="https://neutral-Stage.github.io/gmail-mcp-server/assets/og-banner.jpg">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Gmail Inbox-to-CRM Enrichment &amp; Lead Scoring MCP | No Apollo or Clay Keys">
+  <meta name="twitter:description"
+    content="Extract your warm Gmail Sent relationships into an enriched Tier 1-4 CRM CSV with 80+ company datapoints — $8.49 launch deal, zero Apollo/Clay API keys.">
+  <meta name="twitter:image" content="https://neutral-Stage.github.io/gmail-mcp-server/assets/og-banner.jpg">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "HowTo",
+        "name": "How to Turn Gmail Sent Mail Into an Enriched Tier 1-4 CRM CSV with Gmail MCP",
+        "description": "Use local @sar333/gmail-mcp-server with gmail-sender-intel (inside Gmail Command Center on Agensi.io) to deduplicate Gmail contacts, strip automated bots and internal teammates, score Tier 1-4 relationship strength, enrich corporate domains with 80+ datapoints, and export crm_contacts.csv.",
+        "totalTime": "PT4M",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Extract Sent History or Query Contacts",
+            "text": "Run get_frequent_contacts or extract_addresses locally via @sar333/gmail-mcp-server, or import a raw contact list/CSV in Standalone Mode."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Deterministically Strip Bots & Internal Teammates",
+            "text": "Pass extracted addresses through offline crm_scorer.py to drop noreply@, notifications@, mailer-daemon bots, invalid addresses, and internal @yourcompany.com domains."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Rank Relationships Into Tiers 1 through 4",
+            "text": "Group deduplicated human contacts by corporate domain and score each contact into Tier 1 (Core), Tier 2 (Warm), Tier 3 (Occasional), or Tier 4 (Single-touch) before spending any enrichment credits."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 4,
+            "name": "Enrich Top Corporate Domains with 80+ Datapoints & Review Briefs",
+            "text": "After human confirmation on the domain batch, pull 80+ firmographic attributes (The Companies API), executive roles (Apollo), and live Google Maps & Trustpilot reputation summaries through Agensi managed keys."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 5,
+            "name": "Export Clean RFC 4180 crm_contacts.csv",
+            "text": "Save a ready-to-import crm_contacts.csv compatible with HubSpot, Pipedrive, Notion, Airtable, and Google Sheets — with formula-injection safe quoting and zero manual cleanup."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does Gmail Inbox-to-CRM work without connecting gmail-mcp-server first (Standalone Mode)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Both gmail-sender-intel inside Gmail Command Center ($8.49 launch deal on Agensi.io) and score_crm_contacts on the hosted Apify MCP Actor accept pasted email lists, JSON arrays, or raw CSV exports directly in Standalone Mode, scoring Tier 1-4 contacts and outputting clean RFC 4180 CSV immediately."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need my own Apollo, Clay, Clearbit, or The Companies API keys?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. When running Gmail Command Center on Agensi.io, all 9 live enrichment and verification tools execute through Agensi managed keys pay-per-hit from one balance — zero separate SaaS subscriptions or API keys needed, and failed lookups cost $0."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can n8n, Make, Zapier, or autonomous agents run the CRM contact scorer over HTTP MCP?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Call the score_crm_contacts tool ($0.015 per batch up to 1,000 contacts) on the stateless hosted Apify Streamable HTTP MCP server at https://sar333--email-guardrail-mcp-actor.apify.actor/mcp with optional myDomain exclusion and includeCsv: true — zero Gmail OAuth tokens required."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is included in the $8.49 Gmail Command Center launch deal?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You get all 5 open-standard SKILL.md workflows (gmail-inbox-triage, gmail-sender-intel, gmail-verified-outreach, gmail-reply-copilot, gmail-setup-doctor), 3 deterministic offline Python guardrail scripts, and 9 pre-wired live Agensi enrichment and verification tools at 15% off $9.99."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <!-- Fluid Island Navigation -->
+  <div class="nav-wrap">
+    <nav class="nav" id="nav" aria-label="Primary navigation">
+      <a href="index.html" class="nav-logo">
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#111419" />
+          <path d="M13 20.5C13 18.8431 14.3431 17.5 16 17.5H27.5V46.5H16C14.3431 46.5 13 45.1569 13 43.5V20.5Z" fill="#F5F6F7" />
+          <path d="M36.5 17.5H48C49.6569 17.5 51 18.8431 51 20.5V43.5C51 45.1569 49.6569 46.5 48 46.5H36.5V17.5Z" fill="#F5F6F7" fill-opacity="0.9" />
+          <path d="M13 21.5L27.5 31.8V36.4L13 26.1V21.5Z" fill="#111419" />
+          <path d="M51 21.5L36.5 31.8V36.4L51 26.1V21.5Z" fill="#111419" />
+          <rect x="30" y="13" width="4" height="38" rx="1" fill="#C93B2B" />
+        </svg>
+        <span>Gmail MCP</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#pipeline">5-Step CRM Pipeline</a>
+        <a href="#preview">CSV Preview</a>
+        <a href="#compare">Clay vs Local MCP</a>
+        <a href="gmail-cold-outreach-mcp.html">Outreach Guide</a>
+        <a href="#faq">FAQ</a>
+      </div>
+
+      <div class="nav-actions-right">
+        <a href="https://github.com/neutral-Stage/gmail-mcp-server" target="_blank" rel="noopener" class="nav-github">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+          </svg>
+          <span>GitHub</span>
+        </a>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mobile-drawer" id="mobile-drawer">
+      <a href="index.html">Home</a>
+      <a href="#pipeline">5-Step CRM Pipeline</a>
+      <a href="#preview">CSV Preview</a>
+      <a href="#compare">Clay vs Local MCP</a>
+      <a href="gmail-prompt-injection-shield.html">Privacy Shield</a>
+      <a href="gmail-cold-outreach-mcp.html">Outreach Guide</a>
+      <a href="#faq">FAQ</a>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- Asymmetric Split Hero -->
+    <header class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-bar" aria-hidden="true"></span>
+            <span>Inbox-to-CRM CSV &middot; 80+ Company Datapoints &middot; $8.49 Deal</span>
+          </div>
+          <h1>Turn Gmail Sent mail into an <span class="hero-accent-mark">enriched CRM.</span></h1>
+          <p class="hero-subtitle">Extract warm contacts via Claude, Cursor, or Codex, strip bots deterministically, enrich top corporate domains, and export Tier 1&ndash;4 <code>crm_contacts.csv</code> without Apollo or Clay subscriptions.</p>
+
+          <div class="hero-actions">
+            <a href="https://www.agensi.io/r/ANIRBANROY?to=/skills/gmail-command-center-inbox-enriched-crm-outreach-suite&utm_source=docs_crm_guide" target="_blank" rel="noopener" class="btn btn-accent">
+              <span>Get Command Center &mdash; $8.49</span>
+              <span class="btn-chip" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </span>
+            </a>
+
+            <a href="https://www.agensi.io/r/ANIRBANROY?to=/skills/gmail-privacy-shield-mcp-setup-doctor-free&utm_source=docs_crm_guide" target="_blank" rel="noopener" class="btn btn-surface">
+              Try Free Privacy Shield First
+            </a>
+          </div>
+
+          <div class="hero-subline-links">
+            <a href="https://apify.com/sar333/email-guardrail-mcp-actor" target="_blank" rel="noopener">Hosted Apify CRM Scorer /mcp</a>
+            <a href="gmail-cold-outreach-mcp.html">Verified Outreach Guide</a>
+          </div>
+        </div>
+
+        <div class="bezel-outer hero-terminal-shell">
+          <div class="bezel-inner-dark hero-specimen-card">
+            <div class="terminal-title" style="display:flex; justify-content:space-between; border-bottom:1px solid rgba(255,255,255,0.08); padding-bottom:12px;">
+              <span>CRM_SCORER.PY &middot; TIERED CLASSIFICATION</span>
+              <span>RFC 4180 CSV</span>
+            </div>
+            <div class="specimen-list">
+              <div class="specimen-row safe">
+                <div>
+                  <div style="font-weight:600; color:#F5F6F7;">TIER 1 &amp; 2 &middot; WARM CORPORATE</div>
+                  <div style="font-size:0.75rem; color:#9BA4B2; margin-top:3px;">Corporate domains ranked &rarr; queued for 80+ datapoint enrichment</div>
+                </div>
+                <span class="specimen-score" style="color:#4ADE80;">ENRICH READY</span>
+              </div>
+              <div class="specimen-row warn">
+                <div>
+                  <div style="font-weight:600; color:#F5F6F7;">TIER 3 &amp; 4 &middot; OCCASIONAL / WEBMAIL</div>
+                  <div style="font-size:0.75rem; color:#9BA4B2; margin-top:3px;">Saved in CSV cleanly without wasting company lookup credits</div>
+                </div>
+                <span class="specimen-score" style="color:#FBBF24;">SKIPPED PAID</span>
+              </div>
+              <div class="specimen-row">
+                <div>
+                  <div style="font-weight:600; color:#F5F6F7;">EXCLUDED &middot; BOTS &amp; TEAMMATES</div>
+                  <div style="font-size:0.75rem; color:#9BA4B2; margin-top:3px;">noreply@, notifications@, bounce@, and @yourcompany.com removed</div>
+                </div>
+                <span class="specimen-score" style="color:#FCA5A5;">STRIPPED</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- AEO Quick Answer -->
+    <section class="quick-answer-section">
+      <div class="container">
+        <div class="quick-answer-card" data-reveal>
+          <div>
+            <span class="qa-label">Inbox-to-CRM Architecture</span>
+            <h2>How do you turn Gmail sent history into an enriched CRM spreadsheet with Claude or Cursor?</h2>
+          </div>
+          <p><strong>Gmail Command Center</strong> pairs local <strong><code>@sar333/gmail-mcp-server</code></strong> tools (<code>get_frequent_contacts</code> and <code>extract_addresses</code>) with offline Python filtering (<code>crm_scorer.py</code>) and Agensi managed enrichment keys &mdash; stripping bots and teammates, scoring contacts into Tiers 1&ndash;4, adding 80+ company datapoints plus Google/Trustpilot reviews only after confirmation, and outputting <code>crm_contacts.csv</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Terminal / CSV Output Preview -->
+    <section class="section" id="preview">
+      <div class="container">
+        <div class="section-header-split" data-reveal>
+          <div>
+            <h2 class="section-title">Inspect clean Tier 1&ndash;4 CRM output</h2>
+          </div>
+          <p class="section-subtitle"><code>crm_scorer.py</code> runs deterministically offline so LLMs never drop rows, miscount sent touches, or enrich <code>noreply@</code> addresses.</p>
+        </div>
+
+        <div class="bezel-outer media-single-wrap" data-reveal>
+          <div class="bezel-inner-dark">
+            <div class="terminal-header">
+              <div class="terminal-leds" aria-hidden="true">
+                <span class="terminal-led active"></span>
+                <span class="terminal-led"></span>
+                <span class="terminal-led"></span>
+              </div>
+              <span class="terminal-title">gmail-sender-intel &mdash; crm_contacts.csv (Tiered + Enriched)</span>
+            </div>
+            <div class="terminal-body" style="min-height: auto;">
+              <div class="terminal-line">
+                <span class="terminal-prompt">$</span>
+                <span>python3 crm_scorer.py --my-domain neutralstage.io --max-enrich 25 --csv crm_contacts.csv</span>
+              </div>
+              <div class="terminal-line terminal-output" style="display:flex;">
+                <div><span class="terminal-success">INCLUDED: 48 human contacts</span> across 31 unique corporate domains</div>
+                <div><span class="terminal-warn">EXCLUDED: 29 noise rows</span> (19 automated noreply/billing bots, 6 internal @neutralstage.io teammates, 4 invalid)</div>
+                <div style="margin-top:8px; color:#9BA4B2;">tier,name,email,domain,touches,company_size,industry,trustpilot_score</div>
+                <div>1,"Elena Rostova",elena@northwindops.com,northwindops.com,14,"51-200","Logistics SaaS","4.7/5 (184 reviews)"</div>
+                <div>1,"Marcus Chen",marcus@kestrelfintech.io,kestrelfintech.io,11,"201-500","B2B Payments","4.5/5 (92 reviews)"</div>
+                <div>2,"Priya Nair",priya@veridianhealth.co,veridianhealth.co,6,"11-50","Digital Health","4.8/5 (410 reviews)"</div>
+                <div>3,"Alex Mercer",alex.mercer@gmail.com,gmail.com,3,"Personal webmail","Skipped paid lookup","n/a"</div>
+              </div>
+            </div>
+            <div class="media-caption" style="background: var(--obsidian-elevated); color: var(--ink-on-dark-muted); border-color: var(--line-dark);">
+              <span>STDLIB PYTHON 3 &middot; ZERO EXTERNAL PACKAGES</span>
+              <span>HUMAN CONFIRMATION BEFORE ENRICHMENT SPEND</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5-Step CRM Pipeline -->
+    <section class="section section-surface" id="pipeline">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div class="eyebrow">
+            <span class="eyebrow-bar" aria-hidden="true"></span>
+            <span>Deterministic Extraction &rarr; Managed Enrichment</span>
+          </div>
+          <h2 class="section-title">The 5-step Gmail Inbox-to-CRM pipeline</h2>
+          <p class="section-subtitle">Keeps mailbox metadata strictly local, spends lookup credits only on verified corporate domains you approve, and exports clean RFC 4180 CSV.</p>
+        </div>
+
+        <div class="steps" data-reveal>
+          <div class="step">
+            <div class="step-number">01</div>
+            <div class="step-content">
+              <h3>Extract Sent History or Specific Search Threads Locally</h3>
+              <p>Calls <code>get_frequent_contacts</code> (up to 500 sent threads) or <code>extract_addresses</code> on any Gmail search query inside <code>@sar333/gmail-mcp-server</code> &mdash; or accepts CSVs/JSON directly in Standalone Mode.</p>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-number">02</div>
+            <div class="step-content">
+              <h3>Deterministic Bot, Bounce &amp; Teammate Filtering</h3>
+              <p>Offline <code>crm_scorer.py</code> automatically removes <code>noreply@</code>, <code>notifications@</code>, calendar bots, bounced addresses, and internal teammates matching your company domain.</p>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-number">03</div>
+            <div class="step-content">
+              <h3>Score Relationships Tier 1&ndash;4 &amp; Preview Enrichment Batch</h3>
+              <p>Ranks contacts by interaction frequency and separates personal webmail (Gmail/Outlook/Yahoo) from corporate domains so you approve the exact enrichment list before paying a cent.</p>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-number">04</div>
+            <div class="step-content">
+              <h3>80+ Company Datapoints, People Profiles &amp; Review Briefs</h3>
+              <p>Queries The Companies API (80+ firmographics), Apollo reverse people lookup, and Trustpilot / Google Maps reputation scores through Agensi managed keys &mdash; failed hits cost <code>$0</code>.</p>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-number">05</div>
+            <div class="step-content">
+              <h3>Export Formula-Safe RFC 4180 <code>crm_contacts.csv</code></h3>
+              <p>Writes a sorted CRM spreadsheet ready for HubSpot, Pipedrive, Attio, Notion, Airtable, or immediate follow-up handoff into <code>gmail-verified-outreach</code> and <code>gmail-reply-copilot</code>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison Table -->
+    <section class="section" id="compare">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <h2 class="section-title">Skip $150&ndash;$500/mo CRM enrichment seats</h2>
+          <p class="section-subtitle">Compare Clay/Apollo/Clearbit seat subscriptions against one $8.49 local skill pack + pay-per-hit lookups.</p>
+        </div>
+
+        <div class="table-scroll" data-reveal>
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Workflow Requirement</th>
+                <th>Monthly Enrichment Stack<small>Clay + Apollo + Clearbit + Sync Tool</small></th>
+                <th>Manual Gmail Search &amp; Spreadsheets</th>
+                <th class="highlight-col">Gmail MCP + Command Center ($8.49)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Access sent-folder relationship graph</td>
+                <td>Requires cloud inbox OAuth sync</td>
+                <td>Hours of copy-pasting addresses</td>
+                <td class="highlight-col"><strong>Local <code>get_frequent_contacts</code> tool</strong></td>
+              </tr>
+              <tr>
+                <td>Strip bots, aliases &amp; teammates</td>
+                <td>Complex table formulas &amp; credits burned first</td>
+                <td>Manual spreadsheet cleanup</td>
+                <td class="highlight-col"><strong>Offline deterministic <code>crm_scorer.py</code></strong></td>
+              </tr>
+              <tr>
+                <td>Company firmographics &amp; tech stack</td>
+                <td>$149+/mo multi-tier subscription</td>
+                <td>Missing or outdated LinkedIn copy-paste</td>
+                <td class="highlight-col"><strong>80+ datapoints pay-per-hit (fails = $0)</strong></td>
+              </tr>
+              <tr>
+                <td>Live customer sentiment hooks</td>
+                <td>Separate review scraping actor required</td>
+                <td>Manual Google/Trustpilot tab checking</td>
+                <td class="highlight-col"><strong>Google Maps &amp; Trustpilot built in</strong></td>
+              </tr>
+              <tr>
+                <td>Automation / n8n / Make endpoint</td>
+                <td>Custom webhook glue per vendor</td>
+                <td>Not automatable</td>
+                <td class="highlight-col"><strong>Apify <code>score_crm_contacts</code> /mcp ($0.015)</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hosted Apify MCP + Upgrade -->
+    <section class="section section-surface" id="apify-mcp">
+      <div class="container">
+        <div class="bezel-outer" data-reveal>
+          <div class="agensi-cta-bar">
+            <div>
+              <strong>Running headless pipelines in n8n, Make, Zapier, or custom agents?</strong>
+              <p>Call <code>score_crm_contacts</code> (<code>$0.015</code> for up to 1,000 contacts with <code>includeCsv: true</code> and <code>myDomain</code> exclusion) statelessly over Streamable HTTP at <code>https://sar333--email-guardrail-mcp-actor.apify.actor/mcp</code>.</p>
+            </div>
+            <div class="cta-btn-group">
+              <a href="https://www.agensi.io/r/ANIRBANROY?to=/skills/gmail-command-center-inbox-enriched-crm-outreach-suite&utm_source=docs_crm_guide" target="_blank" rel="noopener" class="btn btn-accent">
+                <span>Get 5-Skill Pack &mdash; $8.49</span>
+                <span class="btn-chip" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </span>
+              </a>
+              <a href="https://apify.com/sar333/email-guardrail-mcp-actor" target="_blank" rel="noopener" class="btn btn-ghost-dark">Inspect Apify MCP Actor</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <h2 class="section-title">Frequently asked questions</h2>
+          <p class="section-subtitle">How Gmail Inbox-to-CRM extraction, deterministic scoring, and Agensi enrichment work.</p>
+        </div>
+
+        <div class="faq-list" data-reveal>
+          <details class="faq-item" open>
+            <summary>Does Gmail Inbox-to-CRM work without connecting gmail-mcp-server first (Standalone Mode)?</summary>
+            <p>Yes. Both <code>gmail-sender-intel</code> inside <strong>Gmail Command Center</strong> on Agensi.io and <code>score_crm_contacts</code> on the hosted Apify MCP Actor accept pasted emails, JSON contact arrays, or raw CSV exports right away in Standalone Mode.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Do I need my own Apollo, Clay, Clearbit, or The Companies API keys?</summary>
+            <p>No. On Agensi.io, all 9 live enrichment and verification tools run through Agensi managed keys pay-per-hit from one balance &mdash; zero separate SaaS subscriptions needed, and failed lookups cost $0.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can n8n, Make, Zapier, or autonomous agents run the CRM contact scorer over HTTP MCP?</summary>
+            <p>Yes. Point any MCP client or workflow runner to <code>https://sar333--email-guardrail-mcp-actor.apify.actor/mcp</code> and call <code>score_crm_contacts</code> (<code>$0.015</code> for up to 1,000 contacts) with optional <code>myDomain</code> exclusion and <code>includeCsv: true</code> without exposing Gmail OAuth tokens.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>What does the $8.49 Gmail Command Center launch deal include?</summary>
+            <p>You unlock all 5 coordinated skills (<code>gmail-inbox-triage</code>, <code>gmail-sender-intel</code>, <code>gmail-verified-outreach</code>, <code>gmail-reply-copilot</code>, <code>gmail-setup-doctor</code>), 3 offline Python guardrail scripts, and 9 pre-wired live Agensi enrichment &amp; verification tools at 15% off $9.99.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Architectural Obsidian Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-left">
+          <span class="footer-logo">
+            <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <rect width="64" height="64" rx="14" fill="#1A2029" />
+              <path d="M13 20.5C13 18.8431 14.3431 17.5 16 17.5H27.5V46.5H16C14.3431 46.5 13 45.1569 13 43.5V20.5Z" fill="#F5F6F7" />
+              <path d="M36.5 17.5H48C49.6569 17.5 51 18.8431 51 20.5V43.5C51 45.1569 49.6569 46.5 48 46.5H36.5V17.5Z" fill="#F5F6F7" fill-opacity="0.9" />
+              <path d="M13 21.5L27.5 31.8V36.4L13 26.1V21.5Z" fill="#1A2029" />
+              <path d="M51 21.5L36.5 31.8V36.4L51 26.1V21.5Z" fill="#1A2029" />
+              <rect x="30" y="13" width="4" height="38" rx="1" fill="#C93B2B" />
+            </svg>
+            <span>Gmail MCP Server</span>
+          </span>
+          <span class="footer-copy">Built by <a href="https://github.com/neutral-Stage" target="_blank" rel="noopener" style="text-decoration: underline; text-underline-offset: 4px;">neutral-Stage</a> &middot; MIT License &middot; Open Source</span>
+        </div>
+
+        <div class="footer-right">
+          <a href="index.html">Home</a>
+          <a href="gmail-prompt-injection-shield.html">Privacy Shield Guide</a>
+          <a href="gmail-cold-outreach-mcp.html">Verified Outreach Guide</a>
+          <a href="gmail-inbox-to-crm-mcp.html">Inbox-to-CRM Guide</a>
+          <a href="https://www.agensi.io/r/ANIRBANROY?to=/skills/gmail-command-center-inbox-enriched-crm-outreach-suite&utm_source=docs" target="_blank" rel="noopener">Agensi.io Skill Pack</a>
+          <a href="https://apify.com/sar333/email-guardrail-mcp-actor" target="_blank" rel="noopener">Apify Guardrail MCP</a>
+          <a href="https://github.com/neutral-Stage/gmail-mcp-server" target="_blank" rel="noopener">GitHub</a>
+          <a href="llms.txt">llms.txt</a>
+          <a href=".well-known/mcp.json">mcp.json</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
