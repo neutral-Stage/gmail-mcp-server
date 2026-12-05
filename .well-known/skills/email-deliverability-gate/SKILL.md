@@ -1,12 +1,29 @@
 ---
 name: email-deliverability-gate
 description: Deterministic offline audit for cold-email and reply drafts (0-100 SEND_READY, REVISE, or HOLD) blocking unfilled placeholders, unverified recipients, spam triggers, deceptive Re:/Fwd: prefixes, and binding commitments before Gmail draft staging.
+version: 1.0.0
+summary: Deterministic offline cold-email and reply deliverability auditor (0-100 SEND_READY, REVISE, or HOLD) blocking unfilled placeholders, unverified recipients, spam triggers, deceptive Re:/Fwd: prefixes, and binding commitments before Gmail draft staging.
+when_to_use: |
+  - User asks to audit, lint, or score cold-outreach or reply drafts for deliverability, spam triggers, unfilled placeholders, or risky legal/pricing commitments
+  - User wants a deterministic pre-send checkpoint before calling create_draft or send_email in @sar333/gmail-mcp-server
+  - User wants to catch deceptive Re:/Fwd: prefixes, link bloat, missing opt-outs, or invalid/catch-all recipient flags
+  - Do NOT use for writing multi-step cold sequences from scratch or live email finding/verification (use Gmail Command Center on Agensi)
 tags:
   - email
   - deliverability
   - cold-email
   - compliance
   - drafts
+keywords:
+  - cold email deliverability checker
+  - pre-send email audit ai
+  - email spam trigger linter
+  - gmail mcp draft guardrail
+  - outreach compliance gate
+use_cases:
+  - Score candidate cold outreach 0-100 (SEND_READY, REVISE, HOLD) before saving Gmail drafts
+  - Block unfilled {{placeholders}}, invalid verification flags, and deceptive Re:/Fwd: subjects automatically
+  - Audit reply drafts for accidental pricing discounts or binding contractual promises prior to human sign-off
 ---
 
 # Email Deliverability Gate (Free, Offline)
