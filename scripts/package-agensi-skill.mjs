@@ -3,6 +3,7 @@
  * Validates and packages the free companion skills into:
  *   dist-skill/gmail-privacy-shield-free.zip
  *   dist-skill/email-deliverability-gate-free.zip
+ *   dist-skill/email-crm-contact-scorer-free.zip
  * and syncs docs/.well-known/skills/index.json for RFC 8615 agent skill discovery.
  *
  * Enforces Agensi packaging rules, YAML frontmatter checks, script size limits (<20 KB),
@@ -40,6 +41,14 @@ const PACKAGES = [
     label: "Free Deliverability Skill (Email Deliverability Gate)",
     srcDir: join(ROOT, "skills", "email-deliverability-gate"),
     zipName: "email-deliverability-gate-free.zip",
+    minSkills: 1,
+    maxSkills: 1,
+    publishWellKnown: true,
+  },
+  {
+    label: "Free CRM Scorer Skill (Email CRM Contact Scorer)",
+    srcDir: join(ROOT, "skills", "email-crm-contact-scorer"),
+    zipName: "email-crm-contact-scorer-free.zip",
     minSkills: 1,
     maxSkills: 1,
     publishWellKnown: true,

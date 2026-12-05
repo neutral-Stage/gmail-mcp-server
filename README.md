@@ -58,6 +58,7 @@ npx skills add neutral-Stage/gmail-mcp-server
 |---|---|---|---|
 | **[Gmail Privacy Shield & MCP Setup Doctor](skills/gmail-privacy-shield/SKILL.md)** | **Free ($0)** | `npx skills add neutral-Stage/gmail-mcp-server` or [Agensi.io](https://www.agensi.io/r/ANIRBANROY?to=/skills/gmail-privacy-shield-mcp-setup-doctor-free&utm_source=github) | Read-only offline metadata PII & prompt-injection scanner (`0–100` risk score, blocks OTPs/bank/medical alerts) + 3-minute guided local `gmail-mcp-server` setup & OAuth diagnostics. Zero paid tool calls. |
 | **[Email Deliverability Gate](skills/email-deliverability-gate/SKILL.md)** | **Free ($0)** | `npx skills add neutral-Stage/gmail-mcp-server` | Offline pre-send cold-email & reply auditor (`0–100` `SEND_READY`/`REVISE`/`HOLD` gate) blocking `{{placeholders}}`, deceptive `Re:/Fwd:`, invalid addresses, spam triggers, and accidental commitments. |
+| **[Email CRM Contact Scorer](skills/email-crm-contact-scorer/SKILL.md)** | **Free ($0)** | `npx skills add neutral-Stage/gmail-mcp-server` | Deterministic offline Gmail inbox-to-CRM deduplicator & Tier 1–4 relationship scorer stripping `noreply@` bots and internal teammates before exporting formula-safe `crm_contacts.csv`. |
 | **[Gmail Command Center (5-Skill Pack)](https://www.agensi.io/r/ANIRBANROY?to=/skills/gmail-command-center-inbox-enriched-crm-outreach-suite&utm_source=github)** | **$8.49 Launch Deal** (15% off $9.99) | [Agensi.io](https://www.agensi.io/r/ANIRBANROY?to=/skills/gmail-command-center-inbox-enriched-crm-outreach-suite&utm_source=github) | **5 specialized skills** (`gmail-inbox-triage`, `gmail-sender-intel`, `gmail-verified-outreach`, `gmail-reply-copilot`, `gmail-setup-doctor`) + **3 offline Python guardrail scripts** + **9 live Agensi data tools** (work-email waterfall, SMTP & catch-all verification, 80+ company datapoints, Apollo profiles, Google Maps & Trustpilot reviews — **zero extra API keys**). |
 | **[Email Guardrail MCP Actor](https://apify.com/sar333/email-guardrail-mcp-actor)** | Pay-per-event ($0.01–$0.02/call) | [Apify Store](https://apify.com/sar333/email-guardrail-mcp-actor) (`https://sar333--email-guardrail-mcp-actor.apify.actor/mcp`) | Hosted zero-OAuth MCP server & Actor for Claude, Cursor, n8n, Make & Zapier: prompt-injection/PII screening, cold-email deliverability gating, CRM contact scoring, and combined inbound+reply workflow audits. |
 
@@ -83,7 +84,7 @@ Details & pricing: [Email Guardrail MCP Actor on Apify Store](https://apify.com/
 
 </details>
 
-> **Package the free companion skill ZIPs & sync `.well-known/skills/index.json` locally:** `npm run package:skill` validates frontmatter, security hygiene, and Python unit tests, outputting `dist-skill/gmail-privacy-shield-free.zip` and `dist-skill/email-deliverability-gate-free.zip`.
+> **Package all 3 free companion skill ZIPs & sync `.well-known/skills/index.json` locally:** `npm run package:skill` validates frontmatter, security hygiene, and Python unit tests, outputting `dist-skill/gmail-privacy-shield-free.zip`, `dist-skill/email-deliverability-gate-free.zip`, and `dist-skill/email-crm-contact-scorer-free.zip`.
 
 ---
 

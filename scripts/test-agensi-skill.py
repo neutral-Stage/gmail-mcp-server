@@ -104,7 +104,65 @@ def test_free_deliverability_gate() -> None:
     print("✓ skills/email-deliverability-gate/scripts/deliverability_gate.py passed all assertions")
 
 
+def test_free_crm_scorer() -> None:
+    import csv
+    import tempfile
+
+    crm_script = ROOT / "skills" / "email-crm-contact-scorer" / "scripts" / "crm_scorer.py"
+    with tempfile.NamedTemporaryFile("w", suffix=".csv", delete=False) as tmp:
+        csv_path = Path(tmp.name)
+
+    try:
+        sample = {
+            "contacts": [
+                {"email": "elena@northwindops.example", "name": "Elena Rostova", "count": 11},
+                {"email": "ELENA@northwindops.example", "name": "", "count": 2},
+                {"email": "priya@veridianhealth.example", "name": "=CMD('calc')", "count": 5},
+                {"email": "alex@gmail.com", "name": "Alex Mercer", "count": 3},
+                {"email": "teammate@mycompany.example", "name": "Internal User", "count": 20},
+                {"email": "noreply@vendor.example", "name": "Vendor Updates", "count": 9},
+                {"email": "not-an-email", "name": "Bad Row", "count": 1},
+            ]
+        }
+        proc = subprocess.run(
+            [
+                sys.executable, "-B", str(crm_script),
+                "--my-domain", "mycompany.example",
+                "--max-enrich", "10",
+                "--csv-out", str(csv_path),
+            ],
+            input=json.dumps(sample),
+            text=True,
+            capture_output=True,
+            check=True,
+        )
+        res = json.loads(proc.stdout)
+        summary = res["summary"]
+        assert summary["clean_human_contacts"] == 3, summary
+        assert summary["corporate_contacts"] == 2, summary
+        assert summary["personal_webmail_contacts"] == 1, summary
+        assert summary["excluded_internal"] == 1, summary
+        assert summary["excluded_automated"] == 1, summary
+        assert summary["excluded_invalid"] == 1, summary
+        assert res["recommended_company_enrichment_batch"] == [
+            "northwindops.example",
+            "veridianhealth.example",
+        ], res["recommended_company_enrichment_batch"]
+        assert res["contacts"][0]["email"] == "elena@northwindops.example"
+        assert res["contacts"][0]["touch_count"] == 13
+        assert res["contacts"][0]["relationship_tier"] == "Tier 1 - Core"
+
+        with csv_path.open("r", encoding="utf-8", newline="") as fh:
+            rows = list(csv.DictReader(fh))
+        priya_row = next(r for r in rows if r["email"] == "priya@veridianhealth.example")
+        assert priya_row["name"] == "'=CMD(calc)", priya_row
+        print("✓ skills/email-crm-contact-scorer/scripts/crm_scorer.py passed all assertions")
+    finally:
+        csv_path.unlink(missing_ok=True)
+
+
 if __name__ == "__main__":
     test_free_privacy_gate()
     test_free_deliverability_gate()
+    test_free_crm_scorer()
     print("\nAll open-source companion skill tests passed!")
