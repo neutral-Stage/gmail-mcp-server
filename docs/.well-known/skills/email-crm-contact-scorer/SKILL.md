@@ -1,12 +1,29 @@
 ---
 name: email-crm-contact-scorer
 description: Deterministic offline Gmail inbox-to-CRM contact deduplicator, Tier 1-4 relationship scorer, and formula-safe RFC 4180 CSV exporter. Strips automated noreply bots, internal teammates, and webmail noise from extract_addresses or get_frequent_contacts exports before enrichment or outreach.
+version: 1.0.0
+summary: Deterministic offline Gmail inbox-to-CRM contact deduplicator, Tier 1-4 scorer, and formula-safe CSV exporter stripping automated noreply bots and internal teammates before enrichment or outreach.
+when_to_use: |
+  - User asks to extract, clean, deduplicate, or rank contacts from Gmail sent history (get_frequent_contacts / extract_addresses) or raw JSON/CSV exports
+  - User wants to strip noreply@ bots, notification aliases, invalid strings, and internal teammates into a clean Tier 1-4 CRM spreadsheet
+  - User needs a confirmed unique corporate domain batch before spending company enrichment credits
+  - Do NOT use for querying external company/person APIs or creating Gmail drafts (use Gmail Command Center on Agensi)
 tags:
   - email
   - crm
   - contacts
   - deduplication
   - lead-scoring
+keywords:
+  - gmail inbox to crm csv
+  - gmail sent contacts extractor
+  - ai crm contact deduplicator
+  - lead relationship scorer
+  - gmail mcp crm pipeline
+use_cases:
+  - Deduplicate lowercase email exports and merge sent-thread touch counts into Tier 1-4 priority tiers
+  - Strip noreply@, billing@, mailer-daemon bots and internal @yourcompany.com teammates deterministically offline
+  - Separate personal webmail domains from corporate domains and export formula-safe RFC 4180 crm_contacts.csv
 ---
 
 # Email CRM Contact Scorer (Free, Offline)
