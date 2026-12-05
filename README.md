@@ -29,6 +29,7 @@
   <a href="#%EF%B8%8F-client-configuration-8-ai-clients">8 AI Clients</a> ·
   <a href="https://neutral-Stage.github.io/gmail-mcp-server/gmail-prompt-injection-shield.html">Privacy Shield Guide</a> ·
   <a href="https://neutral-Stage.github.io/gmail-mcp-server/gmail-cold-outreach-mcp.html">Outreach Guide</a> ·
+  <a href="https://neutral-Stage.github.io/gmail-mcp-server/gmail-inbox-to-crm-mcp.html">Inbox-to-CRM Guide</a> ·
   <a href="https://neutral-Stage.github.io/gmail-mcp-server/">Docs Site</a> ·
   <a href="llms.txt">llms.txt</a>
 </p>
