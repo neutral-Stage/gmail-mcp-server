@@ -4,7 +4,7 @@
 > Repository: https://github.com/neutral-Stage/gmail-mcp-server
 > Homepage: https://neutral-Stage.github.io/gmail-mcp-server/
 > npm Package: https://www.npmjs.com/package/@sar333/gmail-mcp-server
-> Official MCP Registry IDs: `io.github.neutral-Stage/gmail-mcp-server` (local stdio, v2.0.0) | `io.github.neutral-Stage/email-guardrail-mcp` (remote Streamable HTTP, v1.0.0)
+> Official MCP Registry IDs: `io.github.neutral-Stage/gmail-mcp-server` (local stdio, v2.0.1) | `io.github.neutral-Stage/email-guardrail-mcp` (remote Streamable HTTP, v1.0.0)
 > License: MIT | Runtime: Node.js >= 18 | Transport: stdio (local) & Streamable HTTP (hosted) | Scope: `https://www.googleapis.com/auth/gmail.modify`
 
 ---

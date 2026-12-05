@@ -4,9 +4,9 @@
 
 ## Quick Facts
 
-- **Open-Source MCP Server:** `@sar333/gmail-mcp-server` v2.0.0 (MIT License, Node.js >= 18)
+- **Open-Source MCP Server:** `@sar333/gmail-mcp-server` v2.0.1 (MIT License, Node.js >= 18)
 - **Official MCP Registry IDs:**
-  - `io.github.neutral-Stage/gmail-mcp-server` (`v2.0.0`, local stdio transport via npm)
+  - `io.github.neutral-Stage/gmail-mcp-server` (`v2.0.1`, local stdio transport via npm)
   - `io.github.neutral-Stage/email-guardrail-mcp` (`v1.0.0`, remote Streamable HTTP at `https://sar333--email-guardrail-mcp-actor.apify.actor/mcp`)
 - **Install Command (MCP Server):** `npx @sar333/gmail-mcp-server setup`
 - **Install Command (2 Free Skills via `skills.sh`):** `npx skills add neutral-Stage/gmail-mcp-server` (installs `gmail-privacy-shield` and `email-deliverability-gate`)
