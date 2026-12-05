@@ -17,6 +17,15 @@
         "references/deliverability-rubric.md",
         "scripts/deliverability_gate.py"
       ]
+    },
+    {
+      "name": "email-crm-contact-scorer",
+      "description": "Deterministic offline Gmail inbox-to-CRM contact deduplicator, Tier 1-4 relationship scorer, and formula-safe RFC 4180 CSV exporter. Strips automated noreply bots, internal teammates, and webmail noise from extract_addresses or get_frequent_contacts exports before enrichment or outreach.",
+      "files": [
+        "SKILL.md",
+        "references/crm-scoring-rubric.md",
+        "scripts/crm_scorer.py"
+      ]
     }
   ]
 }

@@ -9,13 +9,14 @@
   - `io.github.neutral-Stage/gmail-mcp-server` (`v2.0.1`, local stdio transport via npm)
   - `io.github.neutral-Stage/email-guardrail-mcp` (`v1.0.0`, remote Streamable HTTP at `https://sar333--email-guardrail-mcp-actor.apify.actor/mcp`)
 - **Install Command (MCP Server):** `npx @sar333/gmail-mcp-server setup`
-- **Install Command (2 Free Skills via `skills.sh`):** `npx skills add neutral-Stage/gmail-mcp-server` (installs `gmail-privacy-shield` and `email-deliverability-gate`)
+- **Install Command (3 Free Skills via `skills.sh`):** `npx skills add neutral-Stage/gmail-mcp-server` (installs `gmail-privacy-shield`, `email-deliverability-gate`, and `email-crm-contact-scorer`)
 - **Gmail Tool Count:** 22 tools across Search, Read, Attachments, Compose, Organize, Labels, Extract, and Profile
 - **Privacy Architecture:** 100% local execution, OAuth token stored at `~/.gmail-mcp/token.json`, scope restricted to `gmail.modify` (no permanent delete or admin privileges), zero telemetry
 - **Companion AI Agent Skill Pack (Paid):** **Gmail Command Center** on Agensi.io ($8.49 launch deal, 15% off $9.99 — 5 SKILL.md skills + 3 deterministic stdlib Python scripts + 9 live Agensi data tools; zero external API keys required)
 - **Companion Free Skills (`skills.sh` & Agensi.io):**
   - `gmail-privacy-shield`: Read-only offline PII, phishing & prompt-injection scanner + 3-minute local Gmail MCP setup wizard (zero paid tool calls)
   - `email-deliverability-gate`: Deterministic offline 0-100 SEND_READY/REVISE/HOLD outbound & reply draft auditor
+  - `email-crm-contact-scorer`: Deterministic offline Gmail inbox-to-CRM deduplicator, Tier 1-4 scorer, and formula-safe RFC 4180 CSV exporter
 - **Supported AI Clients:** Claude Desktop, Claude Code, Cursor, Codex CLI, Windsurf, Gemini CLI, ChatGPT (via Agensi MCP), VS Code Copilot, OpenClaw
 
 ## Canonical Links
@@ -31,6 +32,7 @@
 - [Gmail Command Center on Agensi.io (5-Skill Paid Pack)](https://www.agensi.io/skills/gmail-command-center-inbox-enriched-crm-outreach-suite)
 - [Gmail Privacy Shield on Agensi.io (Free Companion Skill)](https://www.agensi.io/skills/gmail-privacy-shield-mcp-setup-doctor-free)
 - [Email Deliverability Gate Free Skill (`skills.sh` / Repo)](https://github.com/neutral-Stage/gmail-mcp-server/blob/main/skills/email-deliverability-gate/SKILL.md)
+- [Email CRM Contact Scorer Free Skill (`skills.sh` / Repo)](https://github.com/neutral-Stage/gmail-mcp-server/blob/main/skills/email-crm-contact-scorer/SKILL.md)
 - [Email Guardrail MCP Actor on Apify Store (Pay-Per-Event Hosted MCP)](https://apify.com/sar333/email-guardrail-mcp-actor)
 
 ## 5 Skills Included in Gmail Command Center (Agensi.io)
