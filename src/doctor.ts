@@ -92,6 +92,8 @@ export async function runDoctor(): Promise<void> {
   console.error("");
   if (allGood) {
     console.error(`  ${green("🎉 All checks passed! Your Gmail MCP server is ready.")}\n`);
+    console.error(`  ${dim("Tip: Add free offline PII/prompt-injection guardrails: npx skills add neutral-Stage/gmail-mcp-server")}`);
+    console.error(`  ${dim("Full 5-skill Gmail CRM & verified outreach suite: https://neutral-Stage.github.io/gmail-mcp-server/#agensi-pack")}\n`);
   } else {
     console.error(`  ${yellow("⚠  Some checks failed. Fix the issues above and run doctor again.")}\n`);
   }

@@ -215,6 +215,8 @@ async function runSetup() {
     rl.close();
     await runAuthFlow();
     console.error(`\n${green("🎉 Setup complete!")} Restart your AI client to start using Gmail tools.\n`);
+    console.error(`  ${dim("Tip: Add free offline PII/prompt-injection guardrails: npx skills add neutral-Stage/gmail-mcp-server")}`);
+    console.error(`  ${dim("Full 5-skill Gmail CRM & verified outreach suite: https://neutral-Stage.github.io/gmail-mcp-server/#agensi-pack")}\n`);
   } else {
     console.error(`\n  Run ${cyan(`npx ${PACKAGE_NAME} auth`)} when you're ready.`);
     console.error(`  Then restart your AI client.\n`);
