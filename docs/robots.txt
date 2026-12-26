@@ -25,5 +25,5 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://neutral-Stage.github.io/gmail-mcp-server/sitemap.xml
-# LLM-readable summary: https://neutral-Stage.github.io/gmail-mcp-server/llms.txt
+Sitemap: https://neutral-stage.github.io/gmail-mcp-server/sitemap.xml
+# LLM-readable summary: https://neutral-stage.github.io/gmail-mcp-server/llms.txt
